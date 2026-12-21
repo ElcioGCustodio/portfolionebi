@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEBI — Núcleo de Ensino Bíblico | Primeira Igreja em Mogi das Cruzes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #1b365d;
+      --primary-dark: #10233f;
+      --primary-light: #e8eef6;
+      --accent: #c59b27;
+      --accent-hover: #ad851b;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --whatsapp: #25d366;
+      --whatsapp-dark: #1da851;
+      --danger: #dc2626;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #fff;
+      padding: 2.5rem 1.5rem 3.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: rgba(197, 155, 39, 0.12);
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 1.15rem;
+      display: grid;
+      place-items: center;
+      letter-spacing: -0.5px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .brand-text h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .admin-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .admin-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .hero-copy h2 {
+      font-size: clamp(1.65rem, 3vw, 2.3rem);
+      font-weight: 800;
+      margin-bottom: 0.6rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-copy p {
+      max-width: 680px;
+      color: #dbe4f0;
+      font-size: 1rem;
+    }
+
+    /* Controls / Filters */
+    .controls-wrap {
+      margin-top: -1.75rem;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .controls-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      border: 1px solid var(--border);
+    }
+
+    .controls-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.65rem 1rem 0.65rem 2.4rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: var(--surface-alt);
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(27, 54, 93, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.8rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .pill {
+      padding: 0.48rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Main Grid */
+    main {
+      flex: 1;
+      padding: 2rem 1.5rem 3.5rem;
+    }
+
+    .results-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-badges {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .cat-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .cat-tag[data-cat="Escola da Família"] { background: #fef3c7; color: #92400e; }
+    .cat-tag[data-cat="Escola da Mente"] { background: #e0e7ff; color: #3730a3; }
+    .cat-tag[data-cat="Clube do Livro"] { background: #dcfce7; color: #166534; }
+    .cat-tag[data-cat="Conectados"] { background: #fce7f3; color: #9d174d; }
+    .cat-tag[data-cat="Batismo"] { background: #e0f2fe; color: #075985; }
+
+    .status-dot {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--success);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .status-dot.closed { color: var(--text-muted); }
+
+    .card h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-meta {
+      margin-top: auto;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text);
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 0.55rem;
+      margin-top: 0.35rem;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 0.6rem 0.85rem;
+      border-radius: 9px;
+      border: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-outline {
+      background: var(--surface-alt);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover { background: var(--primary-light); }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #fff;
+    }
+
+    .btn-whatsapp:hover { background: var(--whatsapp-dark); }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: var(--danger);
+    }
+
+    .btn-danger:hover { background: #fecaca; }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 3.5rem 1.5rem;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+      color: var(--text-muted);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 16px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      padding: 1.75rem;
+      position: relative;
+      animation: fadeUp 0.2s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.1rem;
+      right: 1.1rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+    }
+
+    .modal-close:hover { background: #e2e8f0; color: var(--text); }
+
+    .modal h2 {
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.4rem;
+      padding-right: 2.2rem;
+    }
+
+    .detail-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 1rem;
+      margin: 1rem 0;
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.9rem;
+    }
+
+    .teacher-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.4rem;
+    }
+
+    .teacher-chip {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .teacher-chip a {
+      color: var(--whatsapp-dark);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* Admin Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .form-group.full { grid-column: 1 / -1; }
+
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 0.58rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    .admin-course-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.7rem 0.85rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.85rem;
+    }
+
+    footer {
+      background: var(--primary-dark);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .card-actions { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-badge">NEBI</div>
+          <div class="brand-text">
+            <h1>Núcleo de Ensino Bíblico</h1>
+            <span>Primeira Igreja em Mogi das Cruzes</span>
+          </div>
+        </div>
+        <button class="admin-btn" id="openAdminBtn" type="button">
+          🔒 Área Administrativa
+        </button>
+      </div>
+      <div class="hero-copy">
+        <h2>Portfólio de Cursos e Turmas</h2>
+        <p>Explore as trilhas de formação bíblica, teológica, família e desenvolvimento pessoal. Clique em qualquer curso para ver detalhes, docentes, guia em PDF e contato direto via WhatsApp.</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="controls-wrap">
+    <div class="container">
+      <div class="controls-card">
+        <div class="controls-row">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="Buscar por curso, professor ou palavra-chave..." />
+          </div>
+          <select id="semesterFilter" class="pill" style="font-family:inherit;">
+            <option value="all">Todos os semestres</option>
+            <option value="2026.2">2026.2</option>
+            <option value="2027.1">2027.1</option>
+          </select>
+        </div>
+        <div class="filter-pills" id="categoryFilters">
+          <button class="pill active" data-cat="Todos">Todos</button>
+          <button class="pill" data-cat="Teológico">Teológico</button>
+          <button class="pill" data-cat="Escola da Família">Escola da Família</button>
+          <button class="pill" data-cat="Escola da Mente">Escola da Mente</button>
+          <button class="pill" data-cat="Clube do Livro">Clube do Livro</button>
+          <button class="pill" data-cat="Conectados">Conectados</button>
+          <button class="pill" data-cat="Batismo">Batismo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="container">
+      <div class="results-meta">
+        <span id="resultsCount">Carregando cursos...</span>
+        <span style="font-size:0.8rem;">Dados salvos localmente no navegador</span>
+      </div>
+      <div class="grid" id="coursesGrid"></div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>NEBI — Núcleo de Ensino Bíblico</strong> • Primeira Igreja em Mogi das Cruzes, SP<br>
+      Página otimizada para hospedagem gratuita no GitHub Pages.
+    </div>
+  </footer>
+
+  <!-- Modal: Detalhes do Curso -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal">
+      <button class="modal-close" type="button" onclick="closeModal('detailModal')">&times;</button>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Login Admin -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal" style="max-width:420px;">
+      <button class="modal-close" type="button" onclick="closeModal('loginModal')">&times;</button>
+      <h2>Acesso Administrativo</h2>
+      <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:1rem;">
+        Digite a senha de gestão do NEBI para cadastrar, editar ou ativar/desativar cursos.<br>
+        <small>(Senha padrão inicial: <strong>nebi2026</strong>)</small>
+      </p>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="adminPassInput">Senha</label>
+          <input type="password" id="adminPassInput" required placeholder="Digite a senha..." />
+        </div>
+        <div id="loginError" style="color:var(--danger);font-size:0.82rem;margin-top:0.5rem;display:none;">
+          Senha incorreta. Tente novamente.
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:1rem;">Entrar no Painel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Painel Admin -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal" style="max-width:780px;">
+      <button class="modal-close" type="button" onclick="closeModal('adminModal')">&times;</button>
+      <h2>Painel Administrativo — NEBI</h2>
+      <p style="font-size:0.86rem;color:var(--text-muted);">
+        Gerencie os cursos exibidos na vitrine. As alterações ficam salvas no <em>localStorage</em> deste navegador.
+        Use o botão de exportar JSON para fazer backup.
+      </p>
+
+      <form id="courseForm" class="form-grid">
+        <input type="hidden" id="editId" />
+        <div class="form-group full">
+          <label for="cTitle">Título do Curso *</label>
+          <input type="text" id="cTitle" required placeholder="Ex: Panorama do Novo Testamento" />
+        </div>
+        <div class="form-group">
+          <label for="cCategory">Categoria *</label>
+          <select id="cCategory" required>
+            <option value="Teológico">Teológico</option>
+            <option value="Escola da Família">Escola da Família</option>
+            <option value="Escola da Mente">Escola da Mente</option>
+            <option value="Clube do Livro">Clube do Livro</option>
+            <option value="Conectados">Conectados</option>
+            <option value="Batismo">Batismo</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="cSemester">Semestre *</label>
+          <input type="text" id="cSemester" required value="2027.1" placeholder="Ex: 2027.1" />
+        </div>
+        <div class="form-group">
+          <label for="cSchedule">Dias e Horário *</label>
+          <input type="text" id="cSchedule" required placeholder="Ex: Domingos, 09h30 às 11h" />
+        </div>
+        <div class="form-group">
+          <label for="cDates">Período / Datas</label>
+          <input type="text" id="cDates" placeholder="Ex: 07/02 a 27/06" />
+        </div>
+        <div class="form-group">
+          <label for="cTeachers">Professor(es) (separe por vírgula)</label>
+          <input type="text" id="cTeachers" placeholder="Ex: Pr. João Silva, Maria Souza" />
+        </div>
+        <div class="form-group">
+          <label for="cWhatsapp">WhatsApp do Responsável (com DDD)</label>
+          <input type="text" id="cWhatsapp" placeholder="Ex: 5511999999999" />
+        </div>
+        <div class="form-group">
+          <label for="cEnrollUrl">Link de Inscrição</label>
+          <input type="url" id="cEnrollUrl" placeholder="https://..." />
+        </div>
+        <div class="form-group">
+          <label for="cPdfUrl">Link do Guia em PDF</label>
+          <input type="url" id="cPdfUrl" placeholder="https://..." />
+        </div>
+        <div class="form-group full">
+          <label for="cDesc">Descrição Completa *</label>
+          <textarea id="cDesc" rows="3" required placeholder="Descreva os objetivos, conteúdo e público-alvo do curso..."></textarea>
+        </div>
+        <div class="form-group">
+          <label style="flex-direction:row;align-items:center;gap:0.45rem;cursor:pointer;">
+            <input type="checkbox" id="cActive" checked style="width:auto;" />
+            Inscrições abertas / Curso ativo na vitrine
+          </label>
+        </div>
+        <div class="form-group" style="flex-direction:row;gap:0.5rem;justify-content:flex-end;">
+          <button type="button" class="btn btn-outline" onclick="resetCourseForm()">Limpar</button>
+          <button type="submit" class="btn btn-primary">Salvar Curso</button>
+        </div>
+      </form>
+
+      <hr style="margin:1.5rem 0;border:none;border-top:1px solid var(--border);" />
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;flex-wrap:wrap;gap:0.5rem;">
+        <h3 style="font-size:1rem;">Cursos Cadastrados</h3>
+        <div style="display:flex;gap:0.45rem;">
+          <button type="button" class="btn btn-outline" onclick="exportCoursesJSON()">Exportar JSON</button>
+          <button type="button" class="btn btn-danger" onclick="restoreDefaultCourses()">Restaurar Padrão</button>
+        </div>
+      </div>
+      <div id="adminCourseList"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'nebi_portfolio_courses_v1';
+    const ADMIN_PASSWORD = 'nebi2026';
+
+    const DEFAULT_COURSES = [
+      {
+        id: '1',
+        title: 'Panorama do Antigo Testamento',
+        category: 'Teológico',
+        semester: '2027.1',
+        schedule: 'Domingos, 09h30 às 11h00',
+        dates: 'Fev a Jun',
+        teachers: ['Equipe Teológica NEBI'],
+        whatsapp: '5511999999999',
+        enrollUrl: '#',
+        pdfUrl: '',
+        description: 'Uma jornada pelos livros históricos, poéticos e proféticos do Antigo Testamento, compreendendo o contexto cultural, teológico e a conexão redentiva com o Novo Testamento.',
+        active: true
+      },
+      {
+        id: '2',
+        title: 'Casamento à Luz das Escrituras',
+        category: 'Escola da Família',
+        semester: '2027.1',
+        schedule: 'Quartas-feiras, 20h00 às 21h30',
+        dates: 'Mar a Mai',
+        teachers: ['Casais Mentores'],
+        whatsapp: '5511999999999',
+        enrollUrl: '#',
+        pdfUrl: '',
+        description: 'Princípios bíblicos práticos para fortalecer o diálogo, a unidade, a gestão financeira do lar e a caminhada espiritual a dois.',
+        active: true
+      },
+      {
+        id: '3',
+        title: 'Saúde Emocional e Fé Cristã',
+        category: 'Escola da Mente',
+        semester: '2027.1',
+        schedule: 'Terças-feiras, 20h00 às 21h30',
+        dates: 'Mar a Jun',
+        teachers: ['Equipe Escola da Mente'],
+        whatsapp: '5511999999999',
+        enrollUrl: '#',
+        pdfUrl: '',
+        description: 'Integração entre sabedoria bíblica e cuidados emocionais para lidar com ansiedade, estresse e reconstrução de hábitos saudáveis.',
+        active: true
+      },
+      {
+        id: '4',
+        title: 'Clube do Livro: Cristianismo Puro e Simples',
+        category: 'Clube do Livro',
+        semester: '2027.1',
+        schedule: 'Quintas-feiras (quinzenal), 20h00',
+        dates: 'Abr a Jun',
+        teachers: ['Mediadores NEBI'],
+        whatsapp: '5511999999999',
+        enrollUrl: '#',
+        pdfUrl: '',
+        description: 'Encontros de leitura guiada e debate reflexivo sobre a clássica obra de C. S. Lewis, aprofundando os fundamentos da fé cristã.',
+        active: true
+      },
+      {
+        id: '5',
+        title: 'Conectados — Primeiros Passos',
+        category: 'Conectados',
+        semester: '2027.1',
+        schedule: 'Domingos, 11h00 às 12h00',
+        dates: 'Turmas mensais',
+        teachers: ['Equipe de Acolhimento'],
+        whatsapp: '5511999999999',
+        enrollUrl: '#',
+        pdfUrl: '',
+        description: 'Apresentação da visão, valores e ministérios da Primeira Igreja em Mogi das Cruzes para novos visitantes e membros.',
+        active: true
+      },
+      {
+        id: '6',
+        title: 'Classe de Batismo',
+        category: 'Batismo',
+        semester: '2027.1',
+        schedule: 'Domingos, 09h30 às 10h45',
+        dates: 'Ciclo de 4 encontros',
+        teachers: ['Pastores NEBI'],
+        whatsapp: '5511999999999',
+        enrollUrl: '#',
+        pdfUrl: '',
+        description: 'Preparação bíblica e discipulado para aqueles que desejam professar publicamente sua fé por meio do batismo.',
+        active: true
+      }
+    ];
+
+    let courses = loadCourses();
+    let currentCategory = 'Todos';
+
+    function loadCourses() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return [...DEFAULT_COURSES];
+    }
+
+    function saveCourses() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(courses));
+    }
+
+    function sanitizePhone(phone) {
+      return (phone || '').replace(/\D/g, '');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    function renderCourses() {
+      const grid = document.getElementById('coursesGrid');
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const semester = document.getElementById('semesterFilter').value;
+
+      const filtered = courses.filter(c => {
+        if (!c.active) return false;
+        if (currentCategory !== 'Todos' && c.category !== currentCategory) return false;
+        if (semester !== 'all' && c.semester !== semester) return false;
+        if (query) {
+          const hay = [c.title, c.category, c.description, c.schedule, ...(c.teachers || [])].join(' ').toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('resultsCount').textContent =
+        filtered.length === 1 ? '1 curso disponível' : `${filtered.length} cursos disponíveis`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">
+          <strong>Nenhum curso encontrado</strong><br>
+          Tente limpar a busca ou escolher outra categoria.
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(c => {
+        const waPhone = sanitizePhone(c.whatsapp);
+        const waLink = waPhone
+          ? `https://wa.me/${waPhone}?text=${encodeURIComponent('Olá! Gostaria de mais informações sobre o curso: ' + c.title)}`
+          : '';
+        return `
+          <article class="card">
+            <div class="card-badges">
+              <span class="cat-tag" data-cat="${escapeHtml(c.category)}">${escapeHtml(c.category)}</span>
+              <span class="status-dot">● ${escapeHtml(c.semester)}</span>
+            </div>
+            <h3>${escapeHtml(c.title)}</h3>
+            <p class="card-desc">${escapeHtml(c.description)}</p>
+            <div class="card-meta">
+              <div>📅 <strong>${escapeHtml(c.schedule)}</strong>${c.dates ? ' • ' + escapeHtml(c.dates) : ''}</div>
+              <div>👥 ${(c.teachers && c.teachers.length) ? escapeHtml(c.teachers.join(', ')) : 'A confirmar'}</div>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-primary" type="button" onclick="openDetail('${escapeHtml(c.id)}')">Ver detalhes</button>
+              ${waLink ? `<a class="btn btn-whatsapp" href="${waLink}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openDetail(id) {
+      const c = courses.find(x => x.id === id);
+      if (!c) return;
+      const waPhone = sanitizePhone(c.whatsapp);
+      const waLink = waPhone
+        ? `https://wa.me/${waPhone}?text=${encodeURIComponent('Olá! Gostaria de informações sobre o curso "' + c.title + '" (' + c.semester + ').')}`
+        : '';
+
+      const teachersHtml = (c.teachers && c.teachers.length)
+        ? c.teachers.map(t => `<span class="teacher-chip">👤 ${escapeHtml(t)}${waLink ? ` <a href="${waLink}" target="_blank" rel="noopener">WhatsApp</a>` : ''}</span>`).join('')
+        : '<span class="teacher-chip">A definir</span>';
+
+      document.getElementById('detailContent').innerHTML = `
+        <span class="cat-tag" data-cat="${escapeHtml(c.category)}">${escapeHtml(c.category)}</span>
+        <h2 style="margin-top:0.55rem;">${escapeHtml(c.title)}</h2>
+        <p style="font-size:0.95rem;color:var(--text);margin-top:0.5rem;">${escapeHtml(c.description)}</p>
+        <div class="detail-box">
+          <div><strong>Semestre:</strong> ${escapeHtml(c.semester)}</div>
+          <div><strong>Dias e Horário:</strong> ${escapeHtml(c.schedule)}</div>
+          ${c.dates ? `<div><strong>Período:</strong> ${escapeHtml(c.dates)}</div>` : ''}
+          <div>
+            <strong>Docentes / Responsáveis:</strong>
+            <div class="teacher-list">${teachersHtml}</div>
+          </div>
+        </div>
+        <div class="card-actions" style="flex-wrap:wrap;">
+          ${c.enrollUrl && c.enrollUrl !== '#' ? `<a class="btn btn-primary" href="${escapeHtml(c.enrollUrl)}" target="_blank" rel="noopener">Fazer Inscrição</a>` : ''}
+          ${c.pdfUrl ? `<a class="btn btn-outline" href="${escapeHtml(c.pdfUrl)}" target="_blank" rel="noopener">📄 Guia em PDF</a>` : ''}
+          ${waLink ? `<a class="btn btn-whatsapp" href="${waLink}" target="_blank" rel="noopener">Falar no WhatsApp</a>` : ''}
+        </div>
+      `;
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    // Filters
+    document.getElementById('categoryFilters').addEventListener('click', e => {
+      if (!e.target.classList.contains('pill')) return;
+      document.querySelectorAll('#categoryFilters .pill').forEach(p => p.classList.remove('active'));
+      e.target.classList.add('active');
+      currentCategory = e.target.dataset.cat;
+      renderCourses();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', renderCourses);
+    document.getElementById('semesterFilter').addEventListener('change', renderCourses);
+
+    // Admin Access
+    document.getElementById('openAdminBtn').addEventListener('click', () => {
+      document.getElementById('loginError').style.display = 'none';
+      document.getElementById('adminPassInput').value = '';
+      document.getElementById('loginModal').classList.add('open');
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      if (document.getElementById('adminPassInput').value === ADMIN_PASSWORD) {
+        closeModal('loginModal');
+        renderAdminList();
+        document.getElementById('adminModal').classList.add('open');
+      } else {
+        document.getElementById('loginError').style.display = 'block';
+      }
+    });
+
+    function renderAdminList() {
+      const container = document.getElementById('adminCourseList');
+      if (!courses.length) {
+        container.innerHTML = '<p style="font-size:0.85rem;color:var(--text-muted);">Nenhum curso cadastrado.</p>';
+        return;
+      }
+      container.innerHTML = courses.map(c => `
+        <div class="admin-course-item">
+          <div>
+            <strong>${escapeHtml(c.title)}</strong>
+            <div style="font-size:0.78rem;color:var(--text-muted);">
+              ${escapeHtml(c.category)} • ${escapeHtml(c.semester)} • ${c.active ? 'Ativo' : 'Oculto'}
+            </div>
+          </div>
+          <div style="display:flex;gap:0.4rem;">
+            <button type="button" class="btn btn-outline" style="flex:none;padding:0.4rem 0.65rem;" onclick="editCourse('${escapeHtml(c.id)}')">Editar</button>
+            <button type="button" class="btn btn-danger" style="flex:none;padding:0.4rem 0.65rem;" onclick="deleteCourse('${escapeHtml(c.id)}')">Excluir</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('courseForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const id = document.getElementById('editId').value || String(Date.now());
+      const item = {
+        id,
+        title: document.getElementById('cTitle').value.trim(),
+        category: document.getElementById('cCategory').value,
+        semester: document.getElementById('cSemester').value.trim(),
+        schedule: document.getElementById('cSchedule').value.trim(),
+        dates: document.getElementById('cDates').value.trim(),
+        teachers: document.getElementById('cTeachers').value.split(',').map(s => s.trim()).filter(Boolean),
+        whatsapp: document.getElementById('cWhatsapp').value.trim(),
+        enrollUrl: document.getElementById('cEnrollUrl').value.trim(),
+        pdfUrl: document.getElementById('cPdfUrl').value.trim(),
+        description: document.getElementById('cDesc').value.trim(),
+        active: document.getElementById('cActive').checked
+      };
+      const idx = courses.findIndex(x => x.id === id);
+      if (idx >= 0) courses[idx] = item;
+      else courses.unshift(item);
+
+      saveCourses();
+      renderCourses();
+      renderAdminList();
+      resetCourseForm();
+    });
+
+    function editCourse(id) {
+      const c = courses.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById('editId').value = c.id;
+      document.getElementById('cTitle').value = c.title;
+      document.getElementById('cCategory').value = c.category;
+      document.getElementById('cSemester').value = c.semester;
+      document.getElementById('cSchedule').value = c.schedule;
+      document.getElementById('cDates').value = c.dates || '';
+      document.getElementById('cTeachers').value = (c.teachers || []).join(', ');
+      document.getElementById('cWhatsapp').value = c.whatsapp || '';
+      document.getElementById('cEnrollUrl').value = c.enrollUrl || '';
+      document.getElementById('cPdfUrl').value = c.pdfUrl || '';
+      document.getElementById('cDesc').value = c.description;
+      document.getElementById('cActive').checked = !!c.active;
+    }
+
+    function deleteCourse(id) {
+      if (!confirm('Deseja realmente excluir este curso?')) return;
+      courses = courses.filter(x => x.id !== id);
+      saveCourses();
+      renderCourses();
+      renderAdminList();
+    }
+
+    function resetCourseForm() {
+      document.getElementById('courseForm').reset();
+      document.getElementById('editId').value = '';
+      document.getElementById('cActive').checked = true;
+    }
+
+    function exportCoursesJSON() {
+      const blob = new Blob([JSON.stringify(courses, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'nebi-cursos-backup.json';
+      a.click();
+    }
+
+    function restoreDefaultCourses() {
+      if (!confirm('Restaurar a lista de cursos padrão? Isso substituirá as alterações locais.')) return;
+      courses = [...DEFAULT_COURSES];
+      saveCourses();
+      renderCourses();
+      renderAdminList();
+    }
+
+    // Close modal on backdrop click
+    document.querySelectorAll('.modal-backdrop').forEach(b => {
+      b.addEventListener('click', e => { if (e.target === b) b.classList.remove('open'); });
+    });
+
+    renderCourses();
+  </script>
+</body>
+</html>
