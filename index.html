@@ -1,1064 +1,5121 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEBI — Núcleo de Ensino Bíblico | Primeira Igreja em Mogi das Cruzes</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #f4f6f9;
-      --surface: #ffffff;
-      --surface-alt: #f8fafc;
-      --primary: #1b365d;
-      --primary-dark: #10233f;
-      --primary-light: #e8eef6;
-      --accent: #c59b27;
-      --accent-hover: #ad851b;
-      --text: #1e293b;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-      --success: #16a34a;
-      --whatsapp: #25d366;
-      --whatsapp-dark: #1da851;
-      --danger: #dc2626;
-      --radius: 14px;
-      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
-      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.14);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Header */
-    header {
-      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
-      color: #fff;
-      padding: 2.5rem 1.5rem 3.25rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    header::after {
-      content: "";
-      position: absolute;
-      right: -80px;
-      top: -80px;
-      width: 320px;
-      height: 320px;
-      border-radius: 50%;
-      background: rgba(197, 155, 39, 0.12);
-      pointer-events: none;
-    }
-
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      width: 100%;
-    }
-
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 1.75rem;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-    }
-
-    .brand-badge {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: var(--accent);
-      color: var(--primary-dark);
-      font-weight: 800;
-      font-size: 1.15rem;
-      display: grid;
-      place-items: center;
-      letter-spacing: -0.5px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-    }
-
-    .brand-text h1 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      line-height: 1.2;
-    }
-
-    .brand-text span {
-      font-size: 0.85rem;
-      color: #cbd5e1;
-    }
-
-    .admin-btn {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 0.55rem 1rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .admin-btn:hover {
-      background: rgba(255, 255, 255, 0.22);
-    }
-
-    .hero-copy h2 {
-      font-size: clamp(1.65rem, 3vw, 2.3rem);
-      font-weight: 800;
-      margin-bottom: 0.6rem;
-      letter-spacing: -0.02em;
-    }
-
-    .hero-copy p {
-      max-width: 680px;
-      color: #dbe4f0;
-      font-size: 1rem;
-    }
-
-    /* Controls / Filters */
-    .controls-wrap {
-      margin-top: -1.75rem;
-      padding: 0 1.5rem;
-      position: relative;
-      z-index: 10;
-    }
-
-    .controls-card {
-      background: var(--surface);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 1.15rem 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      border: 1px solid var(--border);
-    }
-
-    .controls-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-    }
-
-    .search-box {
-      flex: 1 1 260px;
-      position: relative;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 0.65rem 1rem 0.65rem 2.4rem;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.92rem;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-      background: var(--surface-alt);
-    }
-
-    .search-box input:focus {
-      border-color: var(--primary);
-      background: #fff;
-      box-shadow: 0 0 0 3px rgba(27, 54, 93, 0.12);
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 0.8rem;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      pointer-events: none;
-    }
-
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .pill {
-      padding: 0.48rem 0.95rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .pill:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .pill.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    /* Main Grid */
-    main {
-      flex: 1;
-      padding: 2rem 1.5rem 3.5rem;
-    }
-
-    .results-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1.25rem;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 1.35rem;
-    }
-
-    .card {
-      background: var(--surface);
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      padding: 1.35rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-lg);
-    }
-
-    .card-badges {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .cat-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      background: var(--primary-light);
-      color: var(--primary);
-    }
-
-    .cat-tag[data-cat="Escola da Família"] { background: #fef3c7; color: #92400e; }
-    .cat-tag[data-cat="Escola da Mente"] { background: #e0e7ff; color: #3730a3; }
-    .cat-tag[data-cat="Clube do Livro"] { background: #dcfce7; color: #166534; }
-    .cat-tag[data-cat="Conectados"] { background: #fce7f3; color: #9d174d; }
-    .cat-tag[data-cat="Batismo"] { background: #e0f2fe; color: #075985; }
-
-    .status-dot {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--success);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-    }
-
-    .status-dot.closed { color: var(--text-muted); }
-
-    .card h3 {
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: var(--primary-dark);
-      line-height: 1.3;
-    }
-
-    .card-desc {
-      font-size: 0.89rem;
-      color: var(--text-muted);
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .card-meta {
-      margin-top: auto;
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--border);
-      font-size: 0.82rem;
-      color: var(--text);
-      display: grid;
-      gap: 0.35rem;
-    }
-
-    .card-actions {
-      display: flex;
-      gap: 0.55rem;
-      margin-top: 0.35rem;
-    }
-
-    .btn {
-      flex: 1;
-      padding: 0.6rem 0.85rem;
-      border-radius: 9px;
-      border: none;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      transition: all 0.2s;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-primary:hover { background: var(--primary-dark); }
-
-    .btn-outline {
-      background: var(--surface-alt);
-      color: var(--primary);
-      border: 1px solid var(--border);
-    }
-
-    .btn-outline:hover { background: var(--primary-light); }
-
-    .btn-whatsapp {
-      background: var(--whatsapp);
-      color: #fff;
-    }
-
-    .btn-whatsapp:hover { background: var(--whatsapp-dark); }
-
-    .btn-danger {
-      background: #fee2e2;
-      color: var(--danger);
-    }
-
-    .btn-danger:hover { background: #fecaca; }
-
-    /* Empty State */
-    .empty-state {
-      text-align: center;
-      padding: 3.5rem 1.5rem;
-      background: var(--surface);
-      border-radius: var(--radius);
-      border: 1px dashed var(--border);
-      color: var(--text-muted);
-    }
-
-    /* Modals */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.58);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1.25rem;
-      z-index: 1000;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal {
-      background: var(--surface);
-      border-radius: 16px;
-      max-width: 680px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      box-shadow: var(--shadow-lg);
-      padding: 1.75rem;
-      position: relative;
-      animation: fadeUp 0.2s ease-out;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 1.1rem;
-      right: 1.1rem;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      font-size: 1.1rem;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      color: var(--text-muted);
-    }
-
-    .modal-close:hover { background: #e2e8f0; color: var(--text); }
-
-    .modal h2 {
-      font-size: 1.35rem;
-      color: var(--primary-dark);
-      margin-bottom: 0.4rem;
-      padding-right: 2.2rem;
-    }
-
-    .detail-box {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 1rem;
-      margin: 1rem 0;
-      display: grid;
-      gap: 0.55rem;
-      font-size: 0.9rem;
-    }
-
-    .teacher-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 0.4rem;
-    }
-
-    .teacher-chip {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 0.35rem 0.75rem;
-      font-size: 0.82rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .teacher-chip a {
-      color: var(--whatsapp-dark);
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    /* Admin Form */
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.85rem;
-      margin-top: 1rem;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
-    }
-
-    .form-group.full { grid-column: 1 / -1; }
-
-    .form-group label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      padding: 0.58rem 0.75rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.88rem;
-    }
-
-    .admin-course-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.7rem 0.85rem;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      gap: 0.75rem;
-      margin-bottom: 0.5rem;
-      font-size: 0.85rem;
-    }
-
-    footer {
-      background: var(--primary-dark);
-      color: #cbd5e1;
-      text-align: center;
-      padding: 1.5rem;
-      font-size: 0.84rem;
-    }
-
-    @media (max-width: 640px) {
-      .form-grid { grid-template-columns: 1fr; }
-      .card-actions { flex-direction: column; }
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <div class="container">
-      <div class="header-top">
-        <div class="brand">
-          <div class="brand-badge">NEBI</div>
-          <div class="brand-text">
-            <h1>Núcleo de Ensino Bíblico</h1>
-            <span>Primeira Igreja em Mogi das Cruzes</span>
-          </div>
-        </div>
-        <button class="admin-btn" id="openAdminBtn" type="button">
-          🔒 Área Administrativa
-        </button>
-      </div>
-      <div class="hero-copy">
-        <h2>Portfólio de Cursos e Turmas</h2>
-        <p>Explore as trilhas de formação bíblica, teológica, família e desenvolvimento pessoal. Clique em qualquer curso para ver detalhes, docentes, guia em PDF e contato direto via WhatsApp.</p>
-      </div>
-    </div>
-  </header>
-
-  <section class="controls-wrap">
-    <div class="container">
-      <div class="controls-card">
-        <div class="controls-row">
-          <div class="search-box">
-            <span class="search-icon">🔍</span>
-            <input type="text" id="searchInput" placeholder="Buscar por curso, professor ou palavra-chave..." />
-          </div>
-          <select id="semesterFilter" class="pill" style="font-family:inherit;">
-            <option value="all">Todos os semestres</option>
-            <option value="2026.2">2026.2</option>
-            <option value="2027.1">2027.1</option>
-          </select>
-        </div>
-        <div class="filter-pills" id="categoryFilters">
-          <button class="pill active" data-cat="Todos">Todos</button>
-          <button class="pill" data-cat="Teológico">Teológico</button>
-          <button class="pill" data-cat="Escola da Família">Escola da Família</button>
-          <button class="pill" data-cat="Escola da Mente">Escola da Mente</button>
-          <button class="pill" data-cat="Clube do Livro">Clube do Livro</button>
-          <button class="pill" data-cat="Conectados">Conectados</button>
-          <button class="pill" data-cat="Batismo">Batismo</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <main>
-    <div class="container">
-      <div class="results-meta">
-        <span id="resultsCount">Carregando cursos...</span>
-        <span style="font-size:0.8rem;">Dados salvos localmente no navegador</span>
-      </div>
-      <div class="grid" id="coursesGrid"></div>
-    </div>
-  </main>
-
-  <footer>
-    <div class="container">
-      <strong>NEBI — Núcleo de Ensino Bíblico</strong> • Primeira Igreja em Mogi das Cruzes, SP<br>
-      Página otimizada para hospedagem gratuita no GitHub Pages.
-    </div>
-  </footer>
-
-  <!-- Modal: Detalhes do Curso -->
-  <div class="modal-backdrop" id="detailModal">
-    <div class="modal">
-      <button class="modal-close" type="button" onclick="closeModal('detailModal')">&times;</button>
-      <div id="detailContent"></div>
-    </div>
-  </div>
-
-  <!-- Modal: Login Admin -->
-  <div class="modal-backdrop" id="loginModal">
-    <div class="modal" style="max-width:420px;">
-      <button class="modal-close" type="button" onclick="closeModal('loginModal')">&times;</button>
-      <h2>Acesso Administrativo</h2>
-      <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:1rem;">
-        Digite a senha de gestão do NEBI para cadastrar, editar ou ativar/desativar cursos.<br>
-        <small>(Senha padrão inicial: <strong>nebi2026</strong>)</small>
-      </p>
-      <form id="loginForm">
-        <div class="form-group">
-          <label for="adminPassInput">Senha</label>
-          <input type="password" id="adminPassInput" required placeholder="Digite a senha..." />
-        </div>
-        <div id="loginError" style="color:var(--danger);font-size:0.82rem;margin-top:0.5rem;display:none;">
-          Senha incorreta. Tente novamente.
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:1rem;">Entrar no Painel</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal: Painel Admin -->
-  <div class="modal-backdrop" id="adminModal">
-    <div class="modal" style="max-width:780px;">
-      <button class="modal-close" type="button" onclick="closeModal('adminModal')">&times;</button>
-      <h2>Painel Administrativo — NEBI</h2>
-      <p style="font-size:0.86rem;color:var(--text-muted);">
-        Gerencie os cursos exibidos na vitrine. As alterações ficam salvas no <em>localStorage</em> deste navegador.
-        Use o botão de exportar JSON para fazer backup.
-      </p>
-
-      <form id="courseForm" class="form-grid">
-        <input type="hidden" id="editId" />
-        <div class="form-group full">
-          <label for="cTitle">Título do Curso *</label>
-          <input type="text" id="cTitle" required placeholder="Ex: Panorama do Novo Testamento" />
-        </div>
-        <div class="form-group">
-          <label for="cCategory">Categoria *</label>
-          <select id="cCategory" required>
-            <option value="Teológico">Teológico</option>
-            <option value="Escola da Família">Escola da Família</option>
-            <option value="Escola da Mente">Escola da Mente</option>
-            <option value="Clube do Livro">Clube do Livro</option>
-            <option value="Conectados">Conectados</option>
-            <option value="Batismo">Batismo</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="cSemester">Semestre *</label>
-          <input type="text" id="cSemester" required value="2027.1" placeholder="Ex: 2027.1" />
-        </div>
-        <div class="form-group">
-          <label for="cSchedule">Dias e Horário *</label>
-          <input type="text" id="cSchedule" required placeholder="Ex: Domingos, 09h30 às 11h" />
-        </div>
-        <div class="form-group">
-          <label for="cDates">Período / Datas</label>
-          <input type="text" id="cDates" placeholder="Ex: 07/02 a 27/06" />
-        </div>
-        <div class="form-group">
-          <label for="cTeachers">Professor(es) (separe por vírgula)</label>
-          <input type="text" id="cTeachers" placeholder="Ex: Pr. João Silva, Maria Souza" />
-        </div>
-        <div class="form-group">
-          <label for="cWhatsapp">WhatsApp do Responsável (com DDD)</label>
-          <input type="text" id="cWhatsapp" placeholder="Ex: 5511999999999" />
-        </div>
-        <div class="form-group">
-          <label for="cEnrollUrl">Link de Inscrição</label>
-          <input type="url" id="cEnrollUrl" placeholder="https://..." />
-        </div>
-        <div class="form-group">
-          <label for="cPdfUrl">Link do Guia em PDF</label>
-          <input type="url" id="cPdfUrl" placeholder="https://..." />
-        </div>
-        <div class="form-group full">
-          <label for="cDesc">Descrição Completa *</label>
-          <textarea id="cDesc" rows="3" required placeholder="Descreva os objetivos, conteúdo e público-alvo do curso..."></textarea>
-        </div>
-        <div class="form-group">
-          <label style="flex-direction:row;align-items:center;gap:0.45rem;cursor:pointer;">
-            <input type="checkbox" id="cActive" checked style="width:auto;" />
-            Inscrições abertas / Curso ativo na vitrine
-          </label>
-        </div>
-        <div class="form-group" style="flex-direction:row;gap:0.5rem;justify-content:flex-end;">
-          <button type="button" class="btn btn-outline" onclick="resetCourseForm()">Limpar</button>
-          <button type="submit" class="btn btn-primary">Salvar Curso</button>
-        </div>
-      </form>
-
-      <hr style="margin:1.5rem 0;border:none;border-top:1px solid var(--border);" />
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;flex-wrap:wrap;gap:0.5rem;">
-        <h3 style="font-size:1rem;">Cursos Cadastrados</h3>
-        <div style="display:flex;gap:0.45rem;">
-          <button type="button" class="btn btn-outline" onclick="exportCoursesJSON()">Exportar JSON</button>
-          <button type="button" class="btn btn-danger" onclick="restoreDefaultCourses()">Restaurar Padrão</button>
-        </div>
-      </div>
-      <div id="adminCourseList"></div>
-    </div>
-  </div>
-
-  <script>
-    const STORAGE_KEY = 'nebi_portfolio_courses_v1';
-    const ADMIN_PASSWORD = 'nebi2026';
-
-    const DEFAULT_COURSES = [
-      {
-        id: '1',
-        title: 'Panorama do Antigo Testamento',
-        category: 'Teológico',
-        semester: '2027.1',
-        schedule: 'Domingos, 09h30 às 11h00',
-        dates: 'Fev a Jun',
-        teachers: ['Equipe Teológica NEBI'],
-        whatsapp: '5511999999999',
-        enrollUrl: '#',
-        pdfUrl: '',
-        description: 'Uma jornada pelos livros históricos, poéticos e proféticos do Antigo Testamento, compreendendo o contexto cultural, teológico e a conexão redentiva com o Novo Testamento.',
-        active: true
-      },
-      {
-        id: '2',
-        title: 'Casamento à Luz das Escrituras',
-        category: 'Escola da Família',
-        semester: '2027.1',
-        schedule: 'Quartas-feiras, 20h00 às 21h30',
-        dates: 'Mar a Mai',
-        teachers: ['Casais Mentores'],
-        whatsapp: '5511999999999',
-        enrollUrl: '#',
-        pdfUrl: '',
-        description: 'Princípios bíblicos práticos para fortalecer o diálogo, a unidade, a gestão financeira do lar e a caminhada espiritual a dois.',
-        active: true
-      },
-      {
-        id: '3',
-        title: 'Saúde Emocional e Fé Cristã',
-        category: 'Escola da Mente',
-        semester: '2027.1',
-        schedule: 'Terças-feiras, 20h00 às 21h30',
-        dates: 'Mar a Jun',
-        teachers: ['Equipe Escola da Mente'],
-        whatsapp: '5511999999999',
-        enrollUrl: '#',
-        pdfUrl: '',
-        description: 'Integração entre sabedoria bíblica e cuidados emocionais para lidar com ansiedade, estresse e reconstrução de hábitos saudáveis.',
-        active: true
-      },
-      {
-        id: '4',
-        title: 'Clube do Livro: Cristianismo Puro e Simples',
-        category: 'Clube do Livro',
-        semester: '2027.1',
-        schedule: 'Quintas-feiras (quinzenal), 20h00',
-        dates: 'Abr a Jun',
-        teachers: ['Mediadores NEBI'],
-        whatsapp: '5511999999999',
-        enrollUrl: '#',
-        pdfUrl: '',
-        description: 'Encontros de leitura guiada e debate reflexivo sobre a clássica obra de C. S. Lewis, aprofundando os fundamentos da fé cristã.',
-        active: true
-      },
-      {
-        id: '5',
-        title: 'Conectados — Primeiros Passos',
-        category: 'Conectados',
-        semester: '2027.1',
-        schedule: 'Domingos, 11h00 às 12h00',
-        dates: 'Turmas mensais',
-        teachers: ['Equipe de Acolhimento'],
-        whatsapp: '5511999999999',
-        enrollUrl: '#',
-        pdfUrl: '',
-        description: 'Apresentação da visão, valores e ministérios da Primeira Igreja em Mogi das Cruzes para novos visitantes e membros.',
-        active: true
-      },
-      {
-        id: '6',
-        title: 'Classe de Batismo',
-        category: 'Batismo',
-        semester: '2027.1',
-        schedule: 'Domingos, 09h30 às 10h45',
-        dates: 'Ciclo de 4 encontros',
-        teachers: ['Pastores NEBI'],
-        whatsapp: '5511999999999',
-        enrollUrl: '#',
-        pdfUrl: '',
-        description: 'Preparação bíblica e discipulado para aqueles que desejam professar publicamente sua fé por meio do batismo.',
-        active: true
-      }
-    ];
-
-    let courses = loadCourses();
-    let currentCategory = 'Todos';
-
-    function loadCourses() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (e) {}
-      return [...DEFAULT_COURSES];
-    }
-
-    function saveCourses() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(courses));
-    }
-
-    function sanitizePhone(phone) {
-      return (phone || '').replace(/\D/g, '');
-    }
-
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, s => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[s]));
-    }
-
-    function renderCourses() {
-      const grid = document.getElementById('coursesGrid');
-      const query = document.getElementById('searchInput').value.trim().toLowerCase();
-      const semester = document.getElementById('semesterFilter').value;
-
-      const filtered = courses.filter(c => {
-        if (!c.active) return false;
-        if (currentCategory !== 'Todos' && c.category !== currentCategory) return false;
-        if (semester !== 'all' && c.semester !== semester) return false;
-        if (query) {
-          const hay = [c.title, c.category, c.description, c.schedule, ...(c.teachers || [])].join(' ').toLowerCase();
-          if (!hay.includes(query)) return false;
-        }
-        return true;
-      });
-
-      document.getElementById('resultsCount').textContent =
-        filtered.length === 1 ? '1 curso disponível' : `${filtered.length} cursos disponíveis`;
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">
-          <strong>Nenhum curso encontrado</strong><br>
-          Tente limpar a busca ou escolher outra categoria.
-        </div>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(c => {
-        const waPhone = sanitizePhone(c.whatsapp);
-        const waLink = waPhone
-          ? `https://wa.me/${waPhone}?text=${encodeURIComponent('Olá! Gostaria de mais informações sobre o curso: ' + c.title)}`
-          : '';
-        return `
-          <article class="card">
-            <div class="card-badges">
-              <span class="cat-tag" data-cat="${escapeHtml(c.category)}">${escapeHtml(c.category)}</span>
-              <span class="status-dot">● ${escapeHtml(c.semester)}</span>
-            </div>
-            <h3>${escapeHtml(c.title)}</h3>
-            <p class="card-desc">${escapeHtml(c.description)}</p>
-            <div class="card-meta">
-              <div>📅 <strong>${escapeHtml(c.schedule)}</strong>${c.dates ? ' • ' + escapeHtml(c.dates) : ''}</div>
-              <div>👥 ${(c.teachers && c.teachers.length) ? escapeHtml(c.teachers.join(', ')) : 'A confirmar'}</div>
-            </div>
-            <div class="card-actions">
-              <button class="btn btn-primary" type="button" onclick="openDetail('${escapeHtml(c.id)}')">Ver detalhes</button>
-              ${waLink ? `<a class="btn btn-whatsapp" href="${waLink}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    function openDetail(id) {
-      const c = courses.find(x => x.id === id);
-      if (!c) return;
-      const waPhone = sanitizePhone(c.whatsapp);
-      const waLink = waPhone
-        ? `https://wa.me/${waPhone}?text=${encodeURIComponent('Olá! Gostaria de informações sobre o curso "' + c.title + '" (' + c.semester + ').')}`
-        : '';
-
-      const teachersHtml = (c.teachers && c.teachers.length)
-        ? c.teachers.map(t => `<span class="teacher-chip">👤 ${escapeHtml(t)}${waLink ? ` <a href="${waLink}" target="_blank" rel="noopener">WhatsApp</a>` : ''}</span>`).join('')
-        : '<span class="teacher-chip">A definir</span>';
-
-      document.getElementById('detailContent').innerHTML = `
-        <span class="cat-tag" data-cat="${escapeHtml(c.category)}">${escapeHtml(c.category)}</span>
-        <h2 style="margin-top:0.55rem;">${escapeHtml(c.title)}</h2>
-        <p style="font-size:0.95rem;color:var(--text);margin-top:0.5rem;">${escapeHtml(c.description)}</p>
-        <div class="detail-box">
-          <div><strong>Semestre:</strong> ${escapeHtml(c.semester)}</div>
-          <div><strong>Dias e Horário:</strong> ${escapeHtml(c.schedule)}</div>
-          ${c.dates ? `<div><strong>Período:</strong> ${escapeHtml(c.dates)}</div>` : ''}
-          <div>
-            <strong>Docentes / Responsáveis:</strong>
-            <div class="teacher-list">${teachersHtml}</div>
-          </div>
-        </div>
-        <div class="card-actions" style="flex-wrap:wrap;">
-          ${c.enrollUrl && c.enrollUrl !== '#' ? `<a class="btn btn-primary" href="${escapeHtml(c.enrollUrl)}" target="_blank" rel="noopener">Fazer Inscrição</a>` : ''}
-          ${c.pdfUrl ? `<a class="btn btn-outline" href="${escapeHtml(c.pdfUrl)}" target="_blank" rel="noopener">📄 Guia em PDF</a>` : ''}
-          ${waLink ? `<a class="btn btn-whatsapp" href="${waLink}" target="_blank" rel="noopener">Falar no WhatsApp</a>` : ''}
-        </div>
-      `;
-      document.getElementById('detailModal').classList.add('open');
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
-
-    // Filters
-    document.getElementById('categoryFilters').addEventListener('click', e => {
-      if (!e.target.classList.contains('pill')) return;
-      document.querySelectorAll('#categoryFilters .pill').forEach(p => p.classList.remove('active'));
-      e.target.classList.add('active');
-      currentCategory = e.target.dataset.cat;
-      renderCourses();
-    });
-
-    document.getElementById('searchInput').addEventListener('input', renderCourses);
-    document.getElementById('semesterFilter').addEventListener('change', renderCourses);
-
-    // Admin Access
-    document.getElementById('openAdminBtn').addEventListener('click', () => {
-      document.getElementById('loginError').style.display = 'none';
-      document.getElementById('adminPassInput').value = '';
-      document.getElementById('loginModal').classList.add('open');
-    });
-
-    document.getElementById('loginForm').addEventListener('submit', e => {
-      e.preventDefault();
-      if (document.getElementById('adminPassInput').value === ADMIN_PASSWORD) {
-        closeModal('loginModal');
-        renderAdminList();
-        document.getElementById('adminModal').classList.add('open');
-      } else {
-        document.getElementById('loginError').style.display = 'block';
-      }
-    });
-
-    function renderAdminList() {
-      const container = document.getElementById('adminCourseList');
-      if (!courses.length) {
-        container.innerHTML = '<p style="font-size:0.85rem;color:var(--text-muted);">Nenhum curso cadastrado.</p>';
-        return;
-      }
-      container.innerHTML = courses.map(c => `
-        <div class="admin-course-item">
-          <div>
-            <strong>${escapeHtml(c.title)}</strong>
-            <div style="font-size:0.78rem;color:var(--text-muted);">
-              ${escapeHtml(c.category)} • ${escapeHtml(c.semester)} • ${c.active ? 'Ativo' : 'Oculto'}
-            </div>
-          </div>
-          <div style="display:flex;gap:0.4rem;">
-            <button type="button" class="btn btn-outline" style="flex:none;padding:0.4rem 0.65rem;" onclick="editCourse('${escapeHtml(c.id)}')">Editar</button>
-            <button type="button" class="btn btn-danger" style="flex:none;padding:0.4rem 0.65rem;" onclick="deleteCourse('${escapeHtml(c.id)}')">Excluir</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    document.getElementById('courseForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const id = document.getElementById('editId').value || String(Date.now());
-      const item = {
-        id,
-        title: document.getElementById('cTitle').value.trim(),
-        category: document.getElementById('cCategory').value,
-        semester: document.getElementById('cSemester').value.trim(),
-        schedule: document.getElementById('cSchedule').value.trim(),
-        dates: document.getElementById('cDates').value.trim(),
-        teachers: document.getElementById('cTeachers').value.split(',').map(s => s.trim()).filter(Boolean),
-        whatsapp: document.getElementById('cWhatsapp').value.trim(),
-        enrollUrl: document.getElementById('cEnrollUrl').value.trim(),
-        pdfUrl: document.getElementById('cPdfUrl').value.trim(),
-        description: document.getElementById('cDesc').value.trim(),
-        active: document.getElementById('cActive').checked
-      };
-      const idx = courses.findIndex(x => x.id === id);
-      if (idx >= 0) courses[idx] = item;
-      else courses.unshift(item);
-
-      saveCourses();
-      renderCourses();
-      renderAdminList();
-      resetCourseForm();
-    });
-
-    function editCourse(id) {
-      const c = courses.find(x => x.id === id);
-      if (!c) return;
-      document.getElementById('editId').value = c.id;
-      document.getElementById('cTitle').value = c.title;
-      document.getElementById('cCategory').value = c.category;
-      document.getElementById('cSemester').value = c.semester;
-      document.getElementById('cSchedule').value = c.schedule;
-      document.getElementById('cDates').value = c.dates || '';
-      document.getElementById('cTeachers').value = (c.teachers || []).join(', ');
-      document.getElementById('cWhatsapp').value = c.whatsapp || '';
-      document.getElementById('cEnrollUrl').value = c.enrollUrl || '';
-      document.getElementById('cPdfUrl').value = c.pdfUrl || '';
-      document.getElementById('cDesc').value = c.description;
-      document.getElementById('cActive').checked = !!c.active;
-    }
-
-    function deleteCourse(id) {
-      if (!confirm('Deseja realmente excluir este curso?')) return;
-      courses = courses.filter(x => x.id !== id);
-      saveCourses();
-      renderCourses();
-      renderAdminList();
-    }
-
-    function resetCourseForm() {
-      document.getElementById('courseForm').reset();
-      document.getElementById('editId').value = '';
-      document.getElementById('cActive').checked = true;
-    }
-
-    function exportCoursesJSON() {
-      const blob = new Blob([JSON.stringify(courses, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'nebi-cursos-backup.json';
-      a.click();
-    }
-
-    function restoreDefaultCourses() {
-      if (!confirm('Restaurar a lista de cursos padrão? Isso substituirá as alterações locais.')) return;
-      courses = [...DEFAULT_COURSES];
-      saveCourses();
-      renderCourses();
-      renderAdminList();
-    }
-
-    // Close modal on backdrop click
-    document.querySelectorAll('.modal-backdrop').forEach(b => {
-      b.addEventListener('click', e => { if (e.target === b) b.classList.remove('open'); });
-    });
-
-    renderCourses();
-  </script>
-</body>
-</html>
+<!DOCTYPE html> 
+
+<html lang="pt-BR" class="scroll-smooth"> 
+
+<head> 
+
+  <meta charset="UTF-8" /> 
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> 
+
+  <title>PORTFOLIONEBI | NEBI — Núcleo de Ensino Bíblico • Primeira Igreja em Mogi das Cruzes</title> 
+
+  <meta name="description" content="Portfólio anual de cursos modulares e clubes do livro do NEBI — Núcleo de Ensino Bíblico da Primeira Igreja em Mogi das Cruzes." /> 
+
+  <meta property="og:title" content="PORTFOLIONEBI — Núcleo de Ensino Bíblico" /> 
+
+  <meta property="og:description" content="Conheça os cursos modulares e clubes do livro do NEBI da Primeira Igreja em Mogi das Cruzes." /> 
+
+  <meta property="og:url" content="https://portfolionebi.vercel.app" /> 
+
+  <link rel="canonical" href="https://portfolionebi.vercel.app" /> 
+
+  
+
+  <!-- Tailwind CSS via CDN --> 
+
+  <script src="https://cdn.tailwindcss.com"></script> 
+
+  
+
+  <!-- Google Fonts: Inter & Merriweather --> 
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"> 
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> 
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"> 
+
+  
+
+  <!-- Font Awesome --> 
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" /> 
+
+  
+
+  <script> 
+
+    tailwind.config = { 
+
+      theme: { 
+
+        extend: { 
+
+          fontFamily: { 
+
+            sans: ['Inter', 'sans-serif'], 
+
+            serif: ['Merriweather', 'serif'], 
+
+          }, 
+
+          colors: { 
+
+            nebi: { 
+
+              navy: '#0F2537', 
+
+              navyLight: '#1A3A54', 
+
+              gold: '#C8963E', 
+
+              goldHover: '#B0802D', 
+
+              goldSoft: '#FDF8EE', 
+
+              cream: '#F8F9FA', 
+
+            } 
+
+          } 
+
+        } 
+
+      } 
+
+    } 
+
+  </script> 
+
+  
+
+  <style> 
+
+    @keyframes popIn { 
+
+      0% { opacity: 0; transform: scale(0.95) translateY(10px); } 
+
+      100% { opacity: 1; transform: scale(1) translateY(0); } 
+
+    } 
+
+    .speech-bubble-anim { 
+
+      animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; 
+
+    } 
+
+    .bubble-pointer::before { 
+
+      content: ''; 
+
+      position: absolute; 
+
+      top: -12px; 
+
+      left: 36px; 
+
+      border-width: 0 12px 12px 12px; 
+
+      border-style: solid; 
+
+      border-color: transparent transparent #ffffff transparent; 
+
+      filter: drop-shadow(0 -2px 2px rgba(15, 37, 55, 0.06)); 
+
+    } 
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; } 
+
+    ::-webkit-scrollbar-track { background: #F1F5F9; } 
+
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; } 
+
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; } 
+
+  </style> 
+
+</head> 
+
+<body class="bg-nebi-cream text-slate-800 font-sans antialiased flex flex-col min-h-screen selection:bg-nebi-gold selection:text-white"> 
+
+  
+
+  <!-- Notificações Toast --> 
+
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div> 
+
+  
+
+  <!-- ===================================================================== --> 
+
+  <!-- CABEÇALHO INSTITUCIONAL                                               --> 
+
+  <!-- ===================================================================== --> 
+
+  <header class="bg-nebi-navy text-white shadow-lg relative overflow-hidden"> 
+
+    <div class="absolute inset-0 opacity-10 pointer-events-none"> 
+
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-nebi-gold blur-3xl"></div> 
+
+      <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-sky-400 blur-3xl"></div> 
+
+    </div> 
+
+  
+
+    <div class="border-b border-white/10 relative z-10"> 
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3"> 
+
+        <div class="flex items-center gap-3"> 
+
+          <div class="w-10 h-10 rounded-xl bg-nebi-gold/20 border border-nebi-gold/50 flex items-center justify-center text-nebi-gold shadow-inner"> 
+
+            <i class="fa-solid fa-book-bible text-lg"></i> 
+
+          </div> 
+
+          <div> 
+
+            <span class="text-xs uppercase tracking-widest text-nebi-gold font-semibold block">Primeira Igreja em Mogi das Cruzes</span> 
+
+            <span class="text-sm font-medium text-slate-200">Educação Cristã &amp; Formação Bíblica</span> 
+
+          </div> 
+
+        </div> 
+
+  
+
+        <div class="flex items-center gap-2 sm:gap-3"> 
+
+          <span id="db-status-badge" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-full bg-white/10 text-slate-200 border border-white/10" title="Status do armazenamento"> 
+
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> 
+
+            <span id="db-status-text">Sincronizado</span> 
+
+          </span> 
+
+          <a href="#contato" class="text-xs sm:text-sm text-slate-200 hover:text-nebi-gold transition px-3 py-2 rounded-lg hover:bg-white/5"> 
+
+            <i class="fa-regular fa-envelope mr-1.5"></i>Contato 
+
+          </a> 
+
+          <button onclick="openAdminGate()" class="text-xs sm:text-sm bg-white/10 hover:bg-nebi-gold hover:text-nebi-navy text-white border border-white/15 px-3.5 py-2 rounded-xl font-medium transition flex items-center gap-2 shadow-sm cursor-pointer"> 
+
+            <i class="fa-solid fa-lock text-xs"></i> 
+
+            <span>Área Administrativa</span> 
+
+          </button> 
+
+        </div> 
+
+      </div> 
+
+    </div> 
+
+  
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 relative z-10 text-center"> 
+
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-nebi-gold/15 border border-nebi-gold/30 text-nebi-gold text-xs sm:text-sm font-medium mb-5"> 
+
+        <i class="fa-solid fa-graduation-cap"></i> 
+
+        <span>Inscrições Abertas • Ciclo Semestral &amp; Anual</span> 
+
+      </div> 
+
+  
+
+      <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-4"> 
+
+        NEBI — Núcleo de Ensino Bíblico 
+
+      </h1> 
+
+  
+
+      <p id="hero-welcome-text" class="max-w-2xl mx-auto text-slate-200 text-base sm:text-lg leading-relaxed font-light mb-8"> 
+
+        Um espaço dedicado ao aprofundamento nas Escrituras, à reflexão teológica saudável e à leitura compartilhada. Conheça nossos cursos modulares e clubes do livro anuais e dê o próximo passo na sua jornada de aprendizado. 
+
+      </p> 
+
+  
+
+      <div class="inline-flex items-center gap-2 text-xs sm:text-sm text-amber-200/90 bg-nebi-navyLight/80 px-4 py-2.5 rounded-2xl border border-white/10"> 
+
+        <i class="fa-regular fa-hand-pointer text-nebi-gold"></i> 
+
+        <span>Clique na <strong>capa de qualquer curso</strong> abaixo para abrir o balão com a descrição completa, link de inscrição e WhatsApp do professor.</span> 
+
+      </div> 
+
+    </div> 
+
+  </header> 
+
+  
+
+  <!-- ===================================================================== --> 
+
+  <!-- BARRA DE FILTROS E BUSCA                                              --> 
+
+  <!-- ===================================================================== --> 
+
+  <section aria-label="Filtros de Cursos" class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm"> 
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> 
+
+      <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4"> 
+
+        <div class="flex flex-wrap items-center gap-2" role="tablist"> 
+
+          <button onclick="setCategoryFilter('Todos')" data-filter="Todos" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-nebi-navy text-white shadow-sm"> 
+
+            Todos 
+
+          </button> 
+
+          <button onclick="setCategoryFilter('Teológico')" data-filter="Teológico" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200"> 
+
+            <i class="fa-solid fa-scroll mr-1.5 text-nebi-gold"></i>Teológico 
+
+          </button> 
+
+          <button onclick="setCategoryFilter('Escola da Família')" data-filter="Escola da Família" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200"> 
+
+            <i class="fa-solid fa-people-roof mr-1.5 text-nebi-gold"></i>Escola da Família 
+
+          </button> 
+
+          <button onclick="setCategoryFilter('Escola da Mente')" data-filter="Escola da Mente" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200"> 
+
+            <i class="fa-solid fa-brain mr-1.5 text-nebi-gold"></i>Escola da Mente 
+
+          </button> 
+
+          <button onclick="setCategoryFilter('Clube do Livro')" data-filter="Clube do Livro" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200"> 
+
+            <i class="fa-solid fa-book-open-reader mr-1.5 text-nebi-gold"></i>Clube do Livro 
+
+          </button> 
+
+        </div> 
+
+  
+
+        <div class="relative w-full lg:w-72"> 
+
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i> 
+
+          <input 
+
+            type="text" 
+
+            id="search-input" 
+
+            oninput="handleSearch(this.value)" 
+
+            placeholder="Buscar curso, professor ou tema..." 
+
+            class="w-full pl-10 pr-9 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-nebi-gold/50 focus:border-nebi-gold transition" 
+
+          /> 
+
+          <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer" title="Limpar busca"> 
+
+            <i class="fa-solid fa-xmark"></i> 
+
+          </button> 
+
+        </div> 
+
+      </div> 
+
+    </div> 
+
+  </section> 
+
+  
+
+  <!-- ===================================================================== --> 
+
+  <!-- PORTFÓLIO PÚBLICO DE CURSOS CLASSIFICADOS POR CATEGORIA               --> 
+
+  <!-- ===================================================================== --> 
+
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14"> 
+
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-8"> 
+
+      <div> 
+
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-nebi-navy">Portfólio do Semestre</h2> 
+
+        <p class="text-slate-500 text-sm mt-1">Programas classificados em Teológico, Escola da Família, Escola da Mente e Clube do Livro</p> 
+
+      </div> 
+
+      <span id="courses-count-badge" class="text-xs font-semibold px-3.5 py-1.5 rounded-full bg-nebi-navy/5 text-nebi-navy border border-nebi-navy/10"> 
+
+        Carregando... 
+
+      </span> 
+
+    </div> 
+
+  
+
+    <!-- Container com seções classificadas por categoria --> 
+
+    <div id="courses-sections-container" class="space-y-14"></div> 
+
+  
+
+    <div id="empty-state" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-slate-200/80 shadow-sm"> 
+
+      <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4 text-2xl"> 
+
+        <i class="fa-solid fa-book-open"></i> 
+
+      </div> 
+
+      <h3 class="text-lg font-bold text-nebi-navy mb-1">Nenhum curso disponível no momento</h3> 
+
+      <p class="text-slate-500 text-sm max-w-md mx-auto mb-5"> 
+
+        Não encontramos nenhum curso ativo correspondente aos filtros selecionados. 
+
+      </p> 
+
+      <button onclick="resetFilters()" class="px-5 py-2.5 bg-nebi-navy text-white text-sm font-medium rounded-xl hover:bg-nebi-navyLight transition cursor-pointer"> 
+
+        Mostrar todos os cursos ativos 
+
+      </button> 
+
+    </div> 
+
+  </main> 
+
+  
+
+  <!-- ===================================================================== --> 
+
+  <!-- BALÃO DE TEXTO INTERATIVO DO CURSO                                    --> 
+
+  <!-- ===================================================================== --> 
+
+  <div id="course-bubble-backdrop" class="hidden fixed inset-0 z-50 bg-nebi-navy/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 overflow-y-auto" onclick="closeCourseBubble()"> 
+
+    <div id="course-bubble-box" class="speech-bubble-anim relative bg-white w-full max-w-2xl rounded-3xl shadow-2xl border border-slate-200/90 overflow-hidden my-auto" onclick="event.stopPropagation()"> 
+
+      <div class="h-2 w-full bg-gradient-to-r from-nebi-navy via-nebi-gold to-nebi-navy"></div> 
+
+  
+
+      <button onclick="closeCourseBubble()" aria-label="Fechar detalhes do curso" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition cursor-pointer z-10"> 
+
+        <i class="fa-solid fa-xmark text-lg"></i> 
+
+      </button> 
+
+  
+
+      <div class="p-5 sm:p-8"> 
+
+        <!-- Cabeçalho com Miniatura 16:9 e Metadados Estruturados --> 
+
+        <div class="flex flex-col sm:flex-row gap-4 sm:gap-5 items-start sm:items-center pb-5 sm:pb-6 border-b border-slate-100"> 
+
+          <div class="w-full sm:w-48 aspect-video rounded-2xl overflow-hidden shadow-md border border-slate-200 shrink-0 bg-nebi-navy"> 
+
+            <img id="bubble-cover" src="" alt="Capa do Curso" class="w-full h-full object-cover" /> 
+
+          </div> 
+
+  
+
+          <div class="pr-6 sm:pr-6 space-y-2"> 
+
+            <div class="flex flex-wrap items-center gap-1.5"> 
+
+              <span id="bubble-category" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-nebi-goldSoft text-nebi-goldHover border border-nebi-gold/30"> 
+
+                Teológico 
+
+              </span> 
+
+              <span id="bubble-modality" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-50 text-nebi-navy border border-sky-200"> 
+
+                Presencial 
+
+              </span> 
+
+              <span id="bubble-access" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200"> 
+
+                Aberto a todos 
+
+              </span> 
+
+            </div> 
+
+  
+
+            <h3 id="bubble-title" class="font-serif text-lg sm:text-2xl font-bold text-nebi-navy leading-snug"> 
+
+              Título do Curso 
+
+            </h3> 
+
+  
+
+            <div class="space-y-1 text-xs sm:text-sm text-slate-600"> 
+
+              <div class="flex items-start gap-1.5"> 
+
+                <i class="fa-regular fa-calendar text-nebi-gold mt-1 shrink-0"></i> 
+
+                <span id="bubble-schedule">Domingos • 09h00</span> 
+
+              </div> 
+
+              <div class="flex items-center gap-1.5"> 
+
+                <i class="fa-solid fa-list-ol text-nebi-gold shrink-0"></i> 
+
+                <span id="bubble-lessons">8 aulas</span> 
+
+              </div> 
+
+              <div id="bubble-teacher-wrap" class="flex items-start gap-1.5 font-medium text-nebi-navy"> 
+
+                <i class="fa-solid fa-chalkboard-user text-nebi-gold mt-1 shrink-0"></i> 
+
+                <span id="bubble-teacher">Prof. Responsável</span> 
+
+              </div> 
+
+            </div> 
+
+          </div> 
+
+        </div> 
+
+  
+
+        <!-- Corpo do Balão de Texto --> 
+
+        <div class="py-5 relative"> 
+
+          <div class="bg-nebi-cream/90 border border-slate-200/80 rounded-2xl p-5 sm:p-6 relative bubble-pointer"> 
+
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-nebi-navy/70 mb-2.5"> 
+
+              <i class="fa-solid fa-comment-dots text-nebi-gold text-sm"></i> 
+
+              <span>Sobre este programa</span> 
+
+            </div> 
+
+            <div id="bubble-full-description" class="text-slate-700 text-sm sm:text-base leading-relaxed whitespace-pre-line max-h-52 overflow-y-auto pr-1"> 
+
+              Descrição completa do curso... 
+
+            </div> 
+
+          </div> 
+
+        </div> 
+
+  
+
+        <!-- Botões de WhatsApp dos Professores (múltiplos) --> 
+
+        <div id="bubble-teachers-whatsapp-list" class="flex flex-wrap items-center gap-2 pb-4"></div> 
+
+  
+
+        <!-- Rodapé do Balão: Voltar + Download Guia PDF + Formulário de Inscrição --> 
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-2 border-t border-slate-100"> 
+
+          <button onclick="closeCourseBubble()" class="px-4 py-3 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 font-medium text-sm transition cursor-pointer text-center"> 
+
+            Voltar 
+
+          </button> 
+
+  
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5"> 
+
+            <a id="bubble-guide-pdf-link" href="#" download="guia-curso-nebi.pdf" target="_blank" rel="noopener noreferrer" class="hidden px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2"> 
+
+              <i class="fa-solid fa-file-pdf text-rose-400 text-base"></i> 
+
+              <span>Baixar Guia do Curso (PDF)</span> 
+
+            </a> 
+
+  
+
+            <a id="bubble-register-link" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-nebi-gold hover:bg-nebi-goldHover text-white font-semibold text-sm shadow-lg shadow-nebi-gold/25 transition flex items-center justify-center gap-2 group"> 
+
+              <span>Inscrever-se neste curso</span> 
+
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i> 
+
+            </a> 
+
+          </div> 
+
+        </div> 
+
+      </div> 
+
+    </div> 
+
+  </div> 
+
+  
+
+  <!-- ===================================================================== --> 
+
+  <!-- RODAPÉ & INFORMAÇÕES DE CONTATO                                       --> 
+
+  <!-- ===================================================================== --> 
+
+  <footer id="contato" class="bg-nebi-navy text-slate-300 border-t border-white/10 mt-auto"> 
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16"> 
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10"> 
+
+        <div class="lg:col-span-2"> 
+
+          <div class="flex items-center gap-3 mb-4"> 
+
+            <div class="w-10 h-10 rounded-xl bg-nebi-gold/20 border border-nebi-gold/40 flex items-center justify-center text-nebi-gold"> 
+
+              <i class="fa-solid fa-book-bible text-lg"></i> 
+
+            </div> 
+
+            <div> 
+
+              <h3 class="font-serif text-lg font-bold text-white">NEBI — Núcleo de Ensino Bíblico</h3> 
+
+              <p class="text-xs text-nebi-gold font-medium">Primeira Igreja em Mogi das Cruzes</p> 
+
+            </div> 
+
+          </div> 
+
+          <p class="text-sm text-slate-300/90 leading-relaxed max-w-md mb-6"> 
+
+            Comprometidos com o ensino fiel da Palavra de Deus, oferecendo cursos modulares estruturados e clubes de leitura que edificam a mente e o coração. 
+
+          </p> 
+
+          <div class="flex items-center gap-3"> 
+
+            <a id="footer-instagram" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-nebi-gold hover:text-nebi-navy flex items-center justify-center transition"> 
+
+              <i class="fa-brands fa-instagram text-lg"></i> 
+
+            </a> 
+
+            <a id="footer-youtube" href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-nebi-gold hover:text-nebi-navy flex items-center justify-center transition"> 
+
+              <i class="fa-brands fa-youtube text-lg"></i> 
+
+            </a> 
+
+            <a id="footer-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium transition shadow-sm"> 
+
+              <i class="fa-brands fa-whatsapp text-base"></i> 
+
+              <span>Falar no WhatsApp</span> 
+
+            </a> 
+
+          </div> 
+
+        </div> 
+
+  
+
+        <div> 
+
+          <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Localização &amp; Atendimento</h4> 
+
+          <ul class="space-y-3 text-sm"> 
+
+            <li class="flex items-start gap-3"> 
+
+              <i class="fa-solid fa-location-dot text-nebi-gold mt-1"></i> 
+
+              <span id="footer-address">Centro, Mogi das Cruzes — SP</span> 
+
+            </li> 
+
+            <li class="flex items-start gap-3"> 
+
+              <i class="fa-regular fa-clock text-nebi-gold mt-1"></i> 
+
+              <span id="footer-hours">Domingos das 09h às 10h30 e Quartas às 19h30</span> 
+
+            </li> 
+
+          </ul> 
+
+        </div> 
+
+  
+
+        <div> 
+
+          <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Secretaria do NEBI</h4> 
+
+          <ul class="space-y-3 text-sm"> 
+
+            <li class="flex items-center gap-3"> 
+
+              <i class="fa-solid fa-phone text-nebi-gold"></i> 
+
+              <span id="footer-phone">(11) 4799-0000</span> 
+
+            </li> 
+
+            <li class="flex items-center gap-3"> 
+
+              <i class="fa-regular fa-envelope text-nebi-gold"></i> 
+
+              <a id="footer-email" href="mailto:nebi@primeiraigrejamogi.org.br" class="hover:text-nebi-gold transition break-all"> 
+
+                nebi@primeiraigrejamogi.org.br 
+
+              </a> 
+
+            </li> 
+
+          </ul> 
+
+        </div> 
+
+      </div> 
+
+  
+
+      <div class="border-t border-white/10 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400"> 
+
+        <p>&copy; <span id="current-year"></span> NEBI — Primeira Igreja em Mogi das Cruzes. Todos os direitos reservados.</p> 
+
+        <button onclick="openAdminGate()" class="inline-flex items-center gap-1.5 text-slate-400 hover:text-nebi-gold transition cursor-pointer"> 
+
+          <i class="fa-solid fa-shield-halved"></i> 
+
+          <span>Acesso Exclusivo da Equipe</span> 
+
+        </button> 
+
+      </div> 
+
+    </div> 
+
+  </footer> 
+
+  
+
+  <!-- ===================================================================== --> 
+
+  <!-- MODAL DE LOGIN ADMINISTRATIVO                                         --> 
+
+  <!-- ===================================================================== --> 
+
+  <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-nebi-navy/70 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeAdminLogin()"> 
+
+    <div class="speech-bubble-anim bg-white w-full max-w-md rounded-3xl shadow-2xl border border-slate-200 p-6 sm:p-8" onclick="event.stopPropagation()"> 
+
+      <div class="flex items-center justify-between mb-5"> 
+
+        <div class="flex items-center gap-3"> 
+
+          <div class="w-11 h-11 rounded-2xl bg-nebi-navy text-nebi-gold flex items-center justify-center text-lg shadow-sm"> 
+
+            <i class="fa-solid fa-key"></i> 
+
+          </div> 
+
+          <div> 
+
+            <h3 class="font-serif text-xl font-bold text-nebi-navy">Acesso Restrito</h3> 
+
+            <p class="text-xs text-slate-500">Coordenação do NEBI</p> 
+
+          </div> 
+
+        </div> 
+
+        <button onclick="closeAdminLogin()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer"> 
+
+          <i class="fa-solid fa-xmark"></i> 
+
+        </button> 
+
+      </div> 
+
+  
+
+      <form onsubmit="handleAdminLogin(event)" class="space-y-4"> 
+
+        <div> 
+
+          <label for="admin-password-input" class="block text-sm font-medium text-slate-700 mb-1.5">Senha de Administração</label> 
+
+          <div class="relative"> 
+
+            <input 
+
+              type="password" 
+
+              id="admin-password-input" 
+
+              required 
+
+              placeholder="Digite a senha de acesso" 
+
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-800 focus:outline-none focus:ring-2 focus:ring-nebi-gold focus:border-nebi-gold" 
+
+            /> 
+
+            <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"> 
+
+              <i id="password-eye-icon" class="fa-regular fa-eye"></i> 
+
+            </button> 
+
+          </div> 
+
+          <p id="login-error-msg" class="hidden text-xs text-red-600 mt-1.5 font-medium"> 
+
+            <i class="fa-solid fa-circle-exclamation mr-1"></i>Senha incorreta. Tente novamente. 
+
+          </p> 
+
+        </div> 
+
+  
+
+        <div class="bg-nebi-goldSoft border border-nebi-gold/30 rounded-xl p-3 text-xs text-slate-700 flex items-start gap-2.5"> 
+
+          <i class="fa-solid fa-circle-info text-nebi-gold mt-0.5"></i> 
+
+          <div> 
+
+            <span class="font-semibold text-nebi-navy">Acesso inicial:</span> utilize a senha padrão <code class="bg-white px-1.5 py-0.5 rounded border border-nebi-gold/30 font-mono font-bold text-nebi-navy">nebi2026</code> (alterável na aba Segurança). 
+
+          </div> 
+
+        </div> 
+
+  
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-nebi-navy hover:bg-nebi-navyLight text-white font-semibold text-sm shadow-md transition cursor-pointer"> 
+
+          Entrar no Painel de Gestão 
+
+        </button> 
+
+      </form> 
+
+    </div> 
+
+  </div> 
+
+  
+
+  <!-- ===================================================================== --> 
+
+  <!-- PAINEL ADMINISTRATIVO COMPLETO                                        --> 
+
+  <!-- ===================================================================== --> 
+
+  <div id="admin-panel-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-2 sm:p-5 overflow-y-auto"> 
+
+    <div class="bg-white w-full max-w-6xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[94vh]"> 
+
+       
+
+      <!-- Cabeçalho do Painel Admin --> 
+
+      <div class="bg-nebi-navy text-white px-6 py-4 flex flex-wrap items-center justify-between gap-4 shrink-0"> 
+
+        <div class="flex items-center gap-3"> 
+
+          <div class="w-10 h-10 rounded-xl bg-nebi-gold text-nebi-navy flex items-center justify-center font-bold"> 
+
+            <i class="fa-solid fa-sliders"></i> 
+
+          </div> 
+
+          <div> 
+
+            <h2 class="font-serif text-lg sm:text-xl font-bold">Painel Administrativo — PORTFOLIONEBI</h2> 
+
+            <p class="text-xs text-slate-300">Gestão de cursos do semestre, professores, carga em massa e contatos</p> 
+
+          </div> 
+
+        </div> 
+
+  
+
+        <div class="flex items-center gap-2"> 
+
+          <button onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-red-500/80 text-white text-xs font-medium transition cursor-pointer"> 
+
+            <i class="fa-solid fa-right-from-bracket mr-1"></i>Sair 
+
+          </button> 
+
+          <button onclick="closeAdminPanel()" class="px-4 py-2 rounded-xl bg-nebi-gold hover:bg-nebi-goldHover text-nebi-navy font-semibold text-xs sm:text-sm transition cursor-pointer"> 
+
+            Ver Site Público 
+
+          </button> 
+
+        </div> 
+
+      </div> 
+
+  
+
+      <!-- Abas do Painel --> 
+
+      <div class="bg-slate-100 px-4 sm:px-6 pt-3 border-b border-slate-200 flex flex-wrap gap-1.5 sm:gap-2 shrink-0"> 
+
+        <button onclick="switchAdminTab('courses')" id="tab-btn-courses" class="admin-tab-btn px-3.5 sm:px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold bg-white text-nebi-navy border-t border-x border-slate-200 -mb-px cursor-pointer"> 
+
+          <i class="fa-solid fa-book-open mr-1.5 text-nebi-gold"></i>Cursos &amp; Semestre 
+
+        </button> 
+
+        <button onclick="switchAdminTab('teachers')" id="tab-btn-teachers" class="admin-tab-btn px-3.5 sm:px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-medium text-slate-600 hover:text-nebi-navy cursor-pointer"> 
+
+          <i class="fa-solid fa-chalkboard-user mr-1.5 text-nebi-gold"></i>Professores &amp; Carga em Massa 
+
+        </button> 
+
+        <button onclick="switchAdminTab('contact')" id="tab-btn-contact" class="admin-tab-btn px-3.5 sm:px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-medium text-slate-600 hover:text-nebi-navy cursor-pointer"> 
+
+          <i class="fa-solid fa-address-card mr-1.5 text-nebi-gold"></i>Contato &amp; Institucional 
+
+        </button> 
+
+        <button onclick="switchAdminTab('backup')" id="tab-btn-backup" class="admin-tab-btn px-3.5 sm:px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-medium text-slate-600 hover:text-nebi-navy cursor-pointer"> 
+
+          <i class="fa-solid fa-database mr-1.5 text-nebi-gold"></i>Backup &amp; Segurança 
+
+        </button> 
+
+      </div> 
+
+  
+
+      <!-- Conteúdo Rolável --> 
+
+      <div class="p-4 sm:p-6 overflow-y-auto flex-grow bg-slate-50/60"> 
+
+         
+
+        <!-- =============================================================== --> 
+
+        <!-- ABA 1: CURSOS E CLUBES DO LIVRO                                 --> 
+
+        <!-- =============================================================== --> 
+
+        <div id="admin-tab-courses" class="admin-tab-content space-y-6"> 
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"> 
+
+             
+
+            <!-- Formulário de Cadastro / Edição (7 colunas) --> 
+
+            <div class="lg:col-span-7 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm"> 
+
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100"> 
+
+                <h3 id="form-course-heading" class="font-serif text-lg font-bold text-nebi-navy"> 
+
+                  Adicionar Novo Curso / Clube do Livro 
+
+                </h3> 
+
+                <div class="flex items-center gap-2"> 
+
+                  <button type="button" onclick="resetCourseForm()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer inline-flex items-center gap-1.5" title="Limpar todos os campos editáveis"> 
+
+                    <i class="fa-solid fa-eraser text-nebi-goldHover"></i> 
+
+                    <span>Limpar Campos</span> 
+
+                  </button> 
+
+                  <button type="button" id="cancel-edit-btn" onclick="resetCourseForm()" class="hidden text-xs text-red-600 hover:underline font-medium cursor-pointer"> 
+
+                    Cancelar edição 
+
+                  </button> 
+
+                </div> 
+
+              </div> 
+
+  
+
+              <form id="course-admin-form" onsubmit="saveCourse(event)" class="space-y-4"> 
+
+                <input type="hidden" id="course-id" /> 
+
+  
+
+                <!-- Linha 1: Título e Categoria --> 
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4"> 
+
+                  <div> 
+
+                    <label for="course-title" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Título do Curso / Livro *</label> 
+
+                    <input type="text" id="course-title" required placeholder="Ex: Panorama do Antigo Testamento" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" /> 
+
+                  </div> 
+
+  
+
+                  <div> 
+
+                    <label for="course-category" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Categoria *</label> 
+
+                    <select id="course-category" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-nebi-gold outline-none"> 
+
+                      <option value="Teológico">Teológico</option> 
+
+                      <option value="Escola da Família">Escola da Família</option> 
+
+                      <option value="Escola da Mente">Escola da Mente</option> 
+
+                      <option value="Clube do Livro">Clube do Livro</option> 
+
+                    </select> 
+
+                  </div> 
+
+                </div> 
+
+  
+
+                <!-- Linha 2: Modalidade, Investimento e Número de Aulas --> 
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4"> 
+
+                  <div> 
+
+                    <label for="course-modality" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Modalidade *</label> 
+
+                    <select id="course-modality" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-nebi-gold outline-none"> 
+
+                      <option value="Presencial">Presencial</option> 
+
+                      <option value="Online">Online</option> 
+
+                      <option value="Plataforma NEBI">Plataforma NEBI</option> 
+
+                    </select> 
+
+                  </div> 
+
+  
+
+                  <div> 
+
+                    <label for="course-access-type" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Acesso / Investimento *</label> 
+
+                    <select id="course-access-type" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-nebi-gold outline-none"> 
+
+                      <option value="Aberto a todos">Aberto a todos</option> 
+
+                      <option value="Pago">Pago</option> 
+
+                    </select> 
+
+                  </div> 
+
+  
+
+                  <div> 
+
+                    <label for="course-lessons" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Número de Aulas *</label> 
+
+                    <select id="course-lessons" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-nebi-gold outline-none"> 
+
+                      <option value="4">4 aulas</option> 
+
+                      <option value="5">5 aulas</option> 
+
+                      <option value="6">6 aulas</option> 
+
+                      <option value="7">7 aulas</option> 
+
+                      <option value="8" selected>8 aulas</option> 
+
+                      <option value="9">9 aulas</option> 
+
+                      <option value="10">10 aulas</option> 
+
+                      <option value="11">11 aulas</option> 
+
+                      <option value="12">12 aulas</option> 
+
+                      <option value="13">13 aulas</option> 
+
+                      <option value="14">14 aulas</option> 
+
+                    </select> 
+
+                  </div> 
+
+                </div> 
+
+  
+
+                <!-- Linha 3: Múltiplas Datas / Dias da Semana e Horários --> 
+
+                <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-2.5"> 
+
+                  <div class="flex items-center justify-between"> 
+
+                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide"> 
+
+                      <i class="fa-regular fa-calendar-check text-nebi-gold mr-1"></i>Datas / Dias da Semana e Horários * 
+
+                    </label> 
+
+                    <span class="text-[11px] text-slate-500">Adicione uma ou mais turmas/horários</span> 
+
+                  </div> 
+
+  
+
+                  <div class="grid grid-cols-1 sm:grid-cols-12 gap-2"> 
+
+                    <div class="sm:col-span-5"> 
+
+                      <select id="schedule-weekday-picker" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:ring-2 focus:ring-nebi-gold outline-none"> 
+
+                        <option value="Domingo">Domingo</option> 
+
+                        <option value="Segunda-feira">Segunda-feira</option> 
+
+                        <option value="Terça-feira">Terça-feira</option> 
+
+                        <option value="Quarta-feira">Quarta-feira</option> 
+
+                        <option value="Quinta-feira">Quinta-feira</option> 
+
+                        <option value="Sexta-feira">Sexta-feira</option> 
+
+                        <option value="Sábado">Sábado</option> 
+
+                        <option value="Acesso Livre (Plataforma)">Acesso Livre (Plataforma)</option> 
+
+                      </select> 
+
+                    </div> 
+
+                    <div class="sm:col-span-4"> 
+
+                      <select id="schedule-time-picker" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:ring-2 focus:ring-nebi-gold outline-none"> 
+
+                        <option value="08h00">08h00</option> 
+
+                        <option value="09h00" selected>09h00</option> 
+
+                        <option value="10h30">10h30</option> 
+
+                        <option value="14h00">14h00</option> 
+
+                        <option value="16h00">16h00</option> 
+
+                        <option value="19h00">19h00</option> 
+
+                        <option value="19h30">19h30</option> 
+
+                        <option value="20h00">20h00</option> 
+
+                        <option value="Horário Flexível">Horário Flexível</option> 
+
+                      </select> 
+
+                    </div> 
+
+                    <div class="sm:col-span-3"> 
+
+                      <button type="button" onclick="addScheduleSlot()" class="w-full py-2 px-3 rounded-xl bg-nebi-navy hover:bg-nebi-navyLight text-white text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1"> 
+
+                        <i class="fa-solid fa-plus"></i> 
+
+                        <span>Adicionar</span> 
+
+                      </button> 
+
+                    </div> 
+
+                  </div> 
+
+  
+
+                  <div id="selected-schedules-list" class="flex flex-wrap gap-1.5 pt-1"></div> 
+
+                </div> 
+
+  
+
+                <!-- Linha 4: Múltiplos Professores Responsáveis (Ordem Alfabética) --> 
+
+                <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-2.5"> 
+
+                  <div class="flex items-center justify-between"> 
+
+                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide"> 
+
+                      <i class="fa-solid fa-chalkboard-user text-nebi-gold mr-1"></i>Professores Responsáveis * 
+
+                    </label> 
+
+                    <button type="button" onclick="switchAdminTab('teachers')" class="text-[11px] text-nebi-goldHover hover:underline font-medium cursor-pointer"> 
+
+                      + Gerenciar professores 
+
+                    </button> 
+
+                  </div> 
+
+  
+
+                  <div class="flex flex-col sm:flex-row gap-2"> 
+
+                    <select id="course-teacher-picker" class="flex-grow px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:ring-2 focus:ring-nebi-gold outline-none"> 
+
+                      <option value="">Selecione um professor (ordem alfabética)...</option> 
+
+                    </select> 
+
+                    <button type="button" onclick="addTeacherToCourse()" class="px-4 py-2 rounded-xl bg-nebi-navy hover:bg-nebi-navyLight text-white text-xs font-semibold transition cursor-pointer inline-flex items-center justify-center gap-1.5 shrink-0"> 
+
+                      <i class="fa-solid fa-user-plus"></i> 
+
+                      <span>Atribuir Professor</span> 
+
+                    </button> 
+
+                  </div> 
+
+  
+
+                  <div id="selected-teachers-list" class="flex flex-wrap gap-1.5 pt-1"></div> 
+
+                </div> 
+
+  
+
+                <!-- Oferta no Semestre Vigente --> 
+
+                <div> 
+
+                  <label for="course-active" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Oferta no Semestre Vigente *</label> 
+
+                  <select id="course-active" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-nebi-gold outline-none"> 
+
+                    <option value="true">Ativo (Visível no portfólio)</option> 
+
+                    <option value="false">Desativado (Oculto neste semestre)</option> 
+
+                  </select> 
+
+                </div> 
+
+  
+
+                <!-- Breve Descritivo (1000 caracteres) --> 
+
+                <div> 
+
+                  <div class="flex items-center justify-between mb-1"> 
+
+                    <label for="course-short-desc" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide">Informações Descritivas do Curso (exibidas no card) *</label> 
+
+                    <span id="short-desc-counter" class="text-[11px] font-medium text-slate-500">0 / 1000</span> 
+
+                  </div> 
+
+                  <textarea id="course-short-desc" rows="4" required maxlength="1000" oninput="updateShortDescCounter()" placeholder="Resumo descritivo do curso exibido no card do portfólio (máx. 1000 caracteres)..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none"></textarea> 
+
+                </div> 
+
+  
+
+                <!-- Descrição Completa --> 
+
+                <div> 
+
+                  <label for="course-full-desc" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Descrição Completa / Ementa (exibida no balão de texto ao clicar) *</label> 
+
+                  <textarea id="course-full-desc" rows="4" required placeholder="Ementa completa, objetivos do curso, livro adotado e orientações aos pretendentes..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none"></textarea> 
+
+                </div> 
+
+  
+
+                <!-- Link de Inscrição --> 
+
+                <div> 
+
+                  <label for="course-link" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Link do Formulário de Inscrição *</label> 
+
+                  <input type="url" id="course-link" required placeholder="https://forms.gle/..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" /> 
+
+                </div> 
+
+  
+
+                <!-- Guia do Curso em PDF (*.pdf) --> 
+
+                <div class="bg-rose-50/50 p-4 rounded-2xl border border-rose-200/80 space-y-2.5"> 
+
+                  <div class="flex flex-wrap items-center justify-between gap-2"> 
+
+                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide"> 
+
+                      <i class="fa-solid fa-file-pdf text-rose-600 mr-1"></i>Guia do Curso (*.pdf) — Opcional 
+
+                    </label> 
+
+                    <span id="course-pdf-status" class="text-[11px] font-medium text-slate-500">Nenhum PDF anexado</span> 
+
+                  </div> 
+
+  
+
+                  <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5"> 
+
+                    <label class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-semibold transition cursor-pointer shrink-0"> 
+
+                      <i class="fa-solid fa-paperclip"></i> 
+
+                      <span>Anexar Arquivo *.pdf</span> 
+
+                      <input type="file" id="course-pdf-file" accept=".pdf,application/pdf" onchange="handleCoursePdfUpload(event)" class="hidden" /> 
+
+                    </label> 
+
+                    <input type="url" id="course-pdf-url" oninput="handleCoursePdfUrlInput(this.value)" placeholder="Ou cole o link direto para o PDF da guia..." class="flex-grow px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-nebi-gold outline-none" /> 
+
+                    <button type="button" id="remove-pdf-btn" onclick="clearCoursePdf()" class="hidden px-3 py-2 rounded-xl border border-rose-200 bg-white text-rose-600 hover:bg-rose-100 text-xs font-medium cursor-pointer"> 
+
+                      Remover PDF 
+
+                    </button> 
+
+                  </div> 
+
+                </div> 
+
+  
+
+                <!-- Capa 1920x1080 --> 
+
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3"> 
+
+                  <div class="flex flex-wrap items-center justify-between gap-2"> 
+
+                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide">Imagem de Capa (1920×1080 • 16:9)</label> 
+
+                    <span class="text-[11px] font-medium text-slate-500">Suporta PNG, JPG ou WebP</span> 
+
+                  </div> 
+
+                   
+
+                  <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center"> 
+
+                    <div class="w-full sm:w-44 aspect-video rounded-xl overflow-hidden border border-slate-300 bg-nebi-navy shrink-0 shadow-xs"> 
+
+                      <img id="course-cover-preview" src="" alt="Prévia da Capa" class="w-full h-full object-cover" /> 
+
+                    </div> 
+
+                     
+
+                    <div class="w-full space-y-2.5"> 
+
+                      <div> 
+
+                        <label class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-nebi-navy text-white text-xs font-medium hover:bg-nebi-navyLight transition cursor-pointer"> 
+
+                          <i class="fa-solid fa-upload"></i> 
+
+                          <span>Escolher arquivo PNG / Imagem</span> 
+
+                          <input type="file" id="course-cover-file" accept=".png,image/png,image/jpeg,image/webp,image/*" onchange="handleCoverFileUpload(event)" class="hidden" /> 
+
+                        </label> 
+
+                      </div> 
+
+  
+
+                      <div> 
+
+                        <input type="text" id="course-cover-url" oninput="handleCoverUrlInput(this.value)" placeholder="Ou cole o link (URL) de uma imagem 16:9..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-nebi-gold outline-none" /> 
+
+                      </div> 
+
+                    </div> 
+
+                  </div> 
+
+                </div> 
+
+  
+
+                <div class="pt-2 flex flex-wrap items-center justify-end gap-3"> 
+
+                  <button type="button" onclick="resetCourseForm()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-100 transition cursor-pointer inline-flex items-center gap-1.5"> 
+
+                    <i class="fa-solid fa-eraser"></i> 
+
+                    <span>Limpar Campos</span> 
+
+                  </button> 
+
+                  <button type="submit" class="px-6 py-2.5 rounded-xl bg-nebi-gold hover:bg-nebi-goldHover text-white font-semibold text-sm shadow-md transition cursor-pointer flex items-center gap-2"> 
+
+                    <i class="fa-solid fa-check"></i> 
+
+                    <span id="save-course-btn-text">Salvar Curso no Portfólio</span> 
+
+                  </button> 
+
+                </div> 
+
+              </form> 
+
+            </div> 
+
+  
+
+            <!-- Lista de Cursos Cadastrados com Ativação Rápida (5 colunas) --> 
+
+            <div class="lg:col-span-5 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm"> 
+
+              <div class="flex items-center justify-between mb-2 pb-3 border-b border-slate-100"> 
+
+                <div> 
+
+                  <h3 class="font-serif text-lg font-bold text-nebi-navy">Cursos Cadastrados</h3> 
+
+                  <p class="text-[11px] text-slate-500">Ative ou desative os cursos ofertados neste semestre</p> 
+
+                </div> 
+
+                <span id="admin-courses-total" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">0</span> 
+
+              </div> 
+
+  
+
+              <div id="admin-courses-list" class="space-y-3 max-h-[760px] overflow-y-auto pr-1 mt-3"></div> 
+
+            </div> 
+
+  
+
+          </div> 
+
+        </div> 
+
+  
+
+        <!-- =============================================================== --> 
+
+        <!-- ABA 2: PROFESSORES DO SEMESTRE & CARGA EM MASSA                 --> 
+
+        <!-- =============================================================== --> 
+
+        <div id="admin-tab-teachers" class="admin-tab-content hidden space-y-6"> 
+
+           
+
+          <!-- Bloco de Carga em Massa via Planilha CSV --> 
+
+          <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm"> 
+
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100"> 
+
+              <div> 
+
+                <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-nebi-goldHover mb-1"> 
+
+                  <i class="fa-solid fa-file-csv"></i> 
+
+                  <span>Importação em Lote • Semestre Vigente</span> 
+
+                </div> 
+
+                <h3 class="font-serif text-lg font-bold text-nebi-navy">Carga em Massa de Professores</h3> 
+
+                <p class="text-xs text-slate-600 mt-1"> 
+
+                  Importe a planilha padrão (<code>.csv</code>) com as colunas: <strong>nome do professor</strong>, <strong>número whatsapp</strong>, <strong>e-mail</strong> e <strong>cursos que leciona</strong>. 
+
+                </p> 
+
+              </div> 
+
+  
+
+              <div class="flex flex-wrap items-center gap-2.5 shrink-0"> 
+
+                <button type="button" onclick="downloadTeachersTemplateCSV()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-nebi-navy font-semibold text-xs border border-slate-300 transition cursor-pointer flex items-center gap-2"> 
+
+                  <i class="fa-solid fa-download text-nebi-gold"></i> 
+
+                  <span>Baixar Planilha Modelo (.csv)</span> 
+
+                </button> 
+
+  
+
+                <label class="px-4 py-2.5 rounded-xl bg-nebi-gold hover:bg-nebi-goldHover text-white font-semibold text-xs shadow-sm transition cursor-pointer flex items-center gap-2"> 
+
+                  <i class="fa-solid fa-file-arrow-up"></i> 
+
+                  <span>Carga em Massa (Importar Planilha)</span> 
+
+                  <input type="file" accept=".csv,.txt,text/csv" onchange="handleTeachersBulkUpload(event)" class="hidden" /> 
+
+                </label> 
+
+              </div> 
+
+            </div> 
+
+  
+
+            <!-- Pré-visualização da estrutura da planilha padrão --> 
+
+            <div class="mt-4 overflow-x-auto"> 
+
+              <table class="w-full text-left border-collapse text-xs"> 
+
+                <thead> 
+
+                  <tr class="bg-nebi-navy/5 text-nebi-navy border-b border-slate-200"> 
+
+                    <th class="py-2 px-3 font-semibold">nome do professor</th> 
+
+                    <th class="py-2 px-3 font-semibold">número whatsapp</th> 
+
+                    <th class="py-2 px-3 font-semibold">e-mail</th> 
+
+                    <th class="py-2 px-3 font-semibold">cursos que leciona</th> 
+
+                  </tr> 
+
+                </thead> 
+
+                <tbody class="text-slate-600 divide-y divide-slate-100"> 
+
+                  <tr> 
+
+                    <td class="py-2 px-3">Pr. Carlos Eduardo Mendes</td> 
+
+                    <td class="py-2 px-3 font-mono">5511999991111</td> 
+
+                    <td class="py-2 px-3">carlos.mendes@primeiraigrejamogi.org.br</td> 
+
+                    <td class="py-2 px-3">Panorama do Antigo Testamento</td> 
+
+                  </tr> 
+
+                </tbody> 
+
+              </table> 
+
+            </div> 
+
+          </div> 
+
+  
+
+          <!-- Cadastro Individual + Lista de Professores --> 
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"> 
+
+             
+
+            <!-- Cadastro Manual de Professor (5 colunas) --> 
+
+            <div class="lg:col-span-5 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm"> 
+
+              <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100"> 
+
+                <h3 id="teacher-form-heading" class="font-serif text-base font-bold text-nebi-navy">Cadastrar Professor Individual</h3> 
+
+                <button type="button" id="cancel-teacher-edit-btn" onclick="resetTeacherForm()" class="hidden text-xs text-slate-500 hover:text-red-600 underline cursor-pointer"> 
+
+                  Cancelar 
+
+                </button> 
+
+              </div> 
+
+  
+
+              <form id="teacher-form" onsubmit="saveTeacher(event)" class="space-y-3.5"> 
+
+                <input type="hidden" id="teacher-id" /> 
+
+  
+
+                <div> 
+
+                  <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Nome do Professor *</label> 
+
+                  <input type="text" id="teacher-name" required placeholder="Ex: Prof. João Silva" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" /> 
+
+                </div> 
+
+  
+
+                <div> 
+
+                  <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Número WhatsApp (DDD + número) *</label> 
+
+                  <input type="text" id="teacher-whatsapp" required placeholder="Ex: 5511999990000" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" /> 
+
+                </div> 
+
+  
+
+                <div> 
+
+                  <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">E-mail *</label> 
+
+                  <input type="email" id="teacher-email" required placeholder="professor@email.com" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" /> 
+
+                </div> 
+
+  
+
+                <div> 
+
+                  <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Cursos que leciona</label> 
+
+                  <input type="text" id="teacher-courses-text" placeholder="Ex: Hermenêutica; Panorama do AT" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" /> 
+
+                </div> 
+
+  
+
+                <div class="pt-2 flex justify-end gap-2"> 
+
+                  <button type="button" onclick="resetTeacherForm()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-medium hover:bg-slate-100 cursor-pointer"> 
+
+                    Limpar 
+
+                  </button> 
+
+                  <button type="submit" class="px-5 py-2 rounded-xl bg-nebi-navy hover:bg-nebi-navyLight text-white font-semibold text-xs shadow-sm cursor-pointer"> 
+
+                    Salvar Professor 
+
+                  </button> 
+
+                </div> 
+
+              </form> 
+
+            </div> 
+
+  
+
+            <!-- Tabela de Professores Cadastrados (7 colunas) --> 
+
+            <div class="lg:col-span-7 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm"> 
+
+              <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100"> 
+
+                <div> 
+
+                  <h3 class="font-serif text-base font-bold text-nebi-navy">Docentes do Semestre Vigente (Ordem Alfabética)</h3> 
+
+                  <p class="text-[11px] text-slate-500">Organizados automaticamente de A a Z</p> 
+
+                </div> 
+
+                <span id="admin-teachers-total" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">0</span> 
+
+              </div> 
+
+  
+
+              <div id="admin-teachers-list" class="space-y-2.5 max-h-[460px] overflow-y-auto pr-1"></div> 
+
+            </div> 
+
+  
+
+          </div> 
+
+        </div> 
+
+  
+
+        <!-- =============================================================== --> 
+
+        <!-- ABA 3: CONTATO & INSTITUCIONAL                                  --> 
+
+        <!-- =============================================================== --> 
+
+        <div id="admin-tab-contact" class="admin-tab-content hidden"> 
+
+          <form onsubmit="saveSiteSettings(event)" class="max-w-3xl mx-auto bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-5"> 
+
+            <div class="border-b border-slate-100 pb-3"> 
+
+              <h3 class="font-serif text-lg font-bold text-nebi-navy">Informações Institucionais e de Contato</h3> 
+
+              <p class="text-xs text-slate-500">Atualize os dados exibidos no cabeçalho e no rodapé da página pública.</p> 
+
+            </div> 
+
+  
+
+            <div> 
+
+              <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Texto de Boas-Vindas (Cabeçalho)</label> 
+
+              <textarea id="set-welcome" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none"></textarea> 
+
+            </div> 
+
+  
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4"> 
+
+              <div> 
+
+                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Telefone / Secretaria</label> 
+
+                <input type="text" id="set-phone" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" /> 
+
+              </div> 
+
+  
+
+              <div> 
+
+                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Número de WhatsApp Secretaria (DDD + número)</label> 
+
+                <input type="text" id="set-whatsapp" required placeholder="5511999999999" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" /> 
+
+              </div> 
+
+            </div> 
+
+  
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4"> 
+
+              <div> 
+
+                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">E-mail Institucional</label> 
+
+                <input type="email" id="set-email" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" /> 
+
+              </div> 
+
+  
+
+              <div> 
+
+                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Horários de Atendimento / Aulas</label> 
+
+                <input type="text" id="set-hours" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" /> 
+
+              </div> 
+
+            </div> 
+
+  
+
+            <div> 
+
+              <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Endereço Completo</label> 
+
+              <input type="text" id="set-address" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" /> 
+
+            </div> 
+
+  
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4"> 
+
+              <div> 
+
+                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Link do Instagram</label> 
+
+                <input type="url" id="set-instagram" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" /> 
+
+              </div> 
+
+  
+
+              <div> 
+
+                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Link do YouTube</label> 
+
+                <input type="url" id="set-youtube" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" /> 
+
+              </div> 
+
+            </div> 
+
+  
+
+            <div class="pt-2 flex justify-end"> 
+
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-nebi-navy hover:bg-nebi-navyLight text-white font-semibold text-sm shadow-md transition cursor-pointer"> 
+
+                <i class="fa-solid fa-floppy-disk mr-1.5"></i>Salvar Informações de Contato 
+
+              </button> 
+
+            </div> 
+
+          </form> 
+
+        </div> 
+
+  
+
+        <!-- =============================================================== --> 
+
+        <!-- ABA 4: BACKUP, PUBLICAÇÃO VERCEL & SEGURANÇA                    --> 
+
+        <!-- =============================================================== --> 
+
+        <div id="admin-tab-backup" class="admin-tab-content hidden"> 
+
+          <div class="max-w-3xl mx-auto space-y-6"> 
+
+             
+
+            <!-- Alterar Senha --> 
+
+            <form onsubmit="changeAdminPassword(event)" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4"> 
+
+              <h3 class="font-serif text-lg font-bold text-nebi-navy">Segurança e Senha de Acesso</h3> 
+
+              <p class="text-xs text-slate-500">Altere a senha utilizada pela equipe para acessar esta área administrativa.</p> 
+
+               
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4"> 
+
+                <div> 
+
+                  <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Nova Senha</label> 
+
+                  <input type="password" id="new-admin-pass" required minlength="4" placeholder="Mínimo 4 caracteres" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" /> 
+
+                </div> 
+
+                <div> 
+
+                  <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Confirmar Nova Senha</label> 
+
+                  <input type="password" id="confirm-admin-pass" required minlength="4" placeholder="Repita a nova senha" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" /> 
+
+                </div> 
+
+              </div> 
+
+  
+
+              <div class="flex justify-end"> 
+
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-nebi-navy hover:bg-nebi-navyLight text-white font-semibold text-sm transition cursor-pointer"> 
+
+                  Atualizar Senha 
+
+                </button> 
+
+              </div> 
+
+            </form> 
+
+  
+
+            <!-- Exportar / Importar Backup --> 
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4"> 
+
+              <h3 class="font-serif text-lg font-bold text-nebi-navy">Backup de Dados (Cursos, Professores e Contatos)</h3> 
+
+              <p class="text-xs text-slate-600 leading-relaxed"> 
+
+                Todos os cursos, professores e contatos são salvos no banco de dados gratuito em nuvem conectado à aplicação. Você também pode baixar ou restaurar uma cópia completa em formato <code>.json</code>. 
+
+              </p> 
+
+  
+
+              <div class="flex flex-wrap items-center gap-3 pt-2"> 
+
+                <button type="button" onclick="exportBackupJSON()" class="px-5 py-2.5 rounded-xl bg-nebi-gold hover:bg-nebi-goldHover text-white font-semibold text-sm shadow-sm transition cursor-pointer flex items-center gap-2"> 
+
+                  <i class="fa-solid fa-download"></i> 
+
+                  <span>Exportar Dados (.json)</span> 
+
+                </button> 
+
+  
+
+                <label class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm border border-slate-300 transition cursor-pointer flex items-center gap-2"> 
+
+                  <i class="fa-solid fa-file-import"></i> 
+
+                  <span>Importar Dados (.json)</span> 
+
+                  <input type="file" accept=".json,application/json" onchange="importBackupJSON(event)" class="hidden" /> 
+
+                </label> 
+
+  
+
+                <button type="button" onclick="restoreDefaultDemoData()" class="ml-auto px-4 py-2.5 rounded-xl text-xs font-medium text-red-600 hover:bg-red-50 border border-red-200 transition cursor-pointer"> 
+
+                  Restaurar Dados Iniciais 
+
+                </button> 
+
+              </div> 
+
+            </div> 
+
+  
+
+          </div> 
+
+        </div> 
+
+  
+
+      </div> 
+
+    </div> 
+
+  </div> 
+
+  
+
+  <!-- ===================================================================== --> 
+
+  <!-- SCRIPTS COM BANCO DE DADOS GRATUITO EM NUVEM E LÓGICA COMPLETA        --> 
+
+  <!-- ===================================================================== --> 
+
+  <script type="module"> 
+
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"; 
+
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"; 
+
+    import { getFirestore, doc, setDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js"; 
+
+  
+
+    // ========================================================================= 
+
+    // CATEGORIAS OFICIAIS E DADOS INICIAIS DE PROFESSORES E CURSOS 
+
+    // ========================================================================= 
+
+    const COURSE_CATEGORIES = [ 
+
+      { 
+
+        name: 'Teológico', 
+
+        icon: 'fa-scroll', 
+
+        subtitle: 'Aprofundamento bíblico, doutrinário e exegético nas Escrituras' 
+
+      }, 
+
+      { 
+
+        name: 'Escola da Família', 
+
+        icon: 'fa-people-roof', 
+
+        subtitle: 'Edificação do lar, casamento, criação de filhos e relacionamentos cristãos' 
+
+      }, 
+
+      { 
+
+        name: 'Escola da Mente', 
+
+        icon: 'fa-brain', 
+
+        subtitle: 'Cosmovisão cristã, apologética, saúde emocional e renovação da mente' 
+
+      }, 
+
+      { 
+
+        name: 'Clube do Livro', 
+
+        icon: 'fa-book-open-reader', 
+
+        subtitle: 'Leitura guiada e rodas de conversa sobre obras clássicas e contemporâneas' 
+
+      } 
+
+    ]; 
+
+  
+
+    const DEFAULT_TEACHERS = [ 
+
+      { 
+
+        id: 'prof-1', 
+
+        name: 'Pr. Carlos Eduardo Mendes', 
+
+        whatsapp: '5511999991111', 
+
+        email: 'carlos.mendes@primeiraigrejamogi.org.br', 
+
+        coursesTaught: 'Panorama do Antigo Testamento' 
+
+      }, 
+
+      { 
+
+        id: 'prof-2', 
+
+        name: 'Pb. Marcos Antônio Oliveira', 
+
+        whatsapp: '5511999992222', 
+
+        email: 'marcos.oliveira@primeiraigrejamogi.org.br', 
+
+        coursesTaught: 'Lar Alicerçado na Rocha' 
+
+      }, 
+
+      { 
+
+        id: 'prof-3', 
+
+        name: 'Profa. Helena Cristina Souza', 
+
+        whatsapp: '5511999993333', 
+
+        email: 'helena.souza@primeiraigrejamogi.org.br', 
+
+        coursesTaught: 'Clube do Livro: Cristianismo Puro e Simples' 
+
+      }, 
+
+      { 
+
+        id: 'prof-4', 
+
+        name: 'Prof. Ricardo Almeida Santos', 
+
+        whatsapp: '5511999994444', 
+
+        email: 'ricardo.santos@primeiraigrejamogi.org.br', 
+
+        coursesTaught: 'Cosmovisão Cristã e Saúde Emocional' 
+
+      } 
+
+    ]; 
+
+  
+
+    const DEFAULT_COURSES = [ 
+
+      { 
+
+        id: 'curso-panorama-at', 
+
+        title: 'Panorama do Antigo Testamento', 
+
+        category: 'Teológico', 
+
+        modality: 'Presencial', 
+
+        accessType: 'Aberto a todos', 
+
+        schedules: [ 
+
+          { weekday: 'Domingo', time: '09h00' }, 
+
+          { weekday: 'Quarta-feira', time: '19h30' } 
+
+        ], 
+
+        lessonsCount: 10, 
+
+        teacherIds: ['prof-1', 'prof-4'], 
+
+        active: true, 
+
+        shortDescription: 'Uma jornada cronológica e teológica pelos livros históricos, poéticos e proféticos do Antigo Testamento, compreendendo as alianças bíblicas e o plano redentor de Deus.', 
+
+        fullDescription: 'Este curso modular oferece uma visão panorâmica e conectada das Escrituras do Antigo Testamento, desde a Criação e os Patriarcas até o retorno do exílio e as promessas messiânicas.\n\nO que você vai aprender:\n• Contexto histórico, geográfico e cultural do Antigo Oriente Próximo;\n• A estrutura das alianças bíblicas (Noé, Abraão, Moisés e Davi);\n• A mensagem central dos Profetas Maiores e Menores e como tudo aponta para Cristo.\n\nNão é necessário conhecimento prévio.', 
+
+        cover: createIllustratedCover('Panorama do Antigo Testamento', 'Teológico • Da Criação às Promessas Messiânicas', '#0F2537', '#1E3A5F', '#C8963E', '📜'), 
+
+        registrationUrl: 'https://docs.google.com/forms', 
+
+        guidePdf: '', 
+
+        guidePdfName: '' 
+
+      }, 
+
+      { 
+
+        id: 'curso-escola-familia', 
+
+        title: 'Lar Alicerçado na Rocha', 
+
+        category: 'Escola da Família', 
+
+        modality: 'Presencial', 
+
+        accessType: 'Aberto a todos', 
+
+        schedules: [ 
+
+          { weekday: 'Domingo', time: '09h00' } 
+
+        ], 
+
+        lessonsCount: 8, 
+
+        teacherIds: ['prof-2'], 
+
+        active: true, 
+
+        shortDescription: 'Princípios bíblicos práticos para o fortalecimento do casamento, comunicação saudável no lar e discipulado de filhos em cada fase da vida.', 
+
+        fullDescription: 'Um espaço de acolhimento e ensino prático para casais, pais e noivos que desejam construir famílias centradas no Evangelho.\n\nTemas abordados no módulo:\n• O propósito bíblico da família e aliança conjugal;\n• Comunicação, perdão e resolução de conflitos à luz das Escrituras;\n• Educação e discipulado cristão de crianças e adolescentes.', 
+
+        cover: createIllustratedCover('Lar Alicerçado na Rocha', 'Escola da Família • Princípios para o Lar', '#1B365D', '#102A43', '#E0A94F', '🏠'), 
+
+        registrationUrl: 'https://docs.google.com/forms', 
+
+        guidePdf: '', 
+
+        guidePdfName: '' 
+
+      }, 
+
+      { 
+
+        id: 'curso-escola-mente', 
+
+        title: 'Cosmovisão Cristã e Saúde Emocional', 
+
+        category: 'Escola da Mente', 
+
+        modality: 'Plataforma NEBI', 
+
+        accessType: 'Pago', 
+
+        schedules: [ 
+
+          { weekday: 'Quinta-feira', time: '20h00' }, 
+
+          { weekday: 'Acesso Livre (Plataforma)', time: 'Horário Flexível' } 
+
+        ], 
+
+        lessonsCount: 8, 
+
+        teacherIds: ['prof-4', 'prof-3'], 
+
+        active: true, 
+
+        shortDescription: 'Como pensar biblicamente diante dos desafios contemporâneos, cultivando discernimento cultural, equilíbrio emocional e renovação da mente.', 
+
+        fullDescription: 'Baseado em Romanos 12.2, este módulo integra teologia bíblica, análise cultural e cuidado com a mente cristã.\n\nConteúdo programático:\n• O que é cosmovisão e como as ideias moldam o coração;\n• Respostas cristãs aos dilemas éticos e culturais atuais;\n• Ansiedade, descanso em Deus e hábitos mentais saudáveis.', 
+
+        cover: createIllustratedCover('Cosmovisão Cristã e Saúde Emocional', 'Escola da Mente • Renovação pelo Evangelho', '#143642', '#0F2537', '#C8963E', '🧭'), 
+
+        registrationUrl: 'https://docs.google.com/forms', 
+
+        guidePdf: '', 
+
+        guidePdfName: '' 
+
+      }, 
+
+      { 
+
+        id: 'clube-cristianismo-puro', 
+
+        title: 'Clube do Livro: Cristianismo Puro e Simples', 
+
+        category: 'Clube do Livro', 
+
+        modality: 'Online', 
+
+        accessType: 'Aberto a todos', 
+
+        schedules: [ 
+
+          { weekday: 'Sábado', time: '16h00' } 
+
+        ], 
+
+        lessonsCount: 6, 
+
+        teacherIds: ['prof-3'], 
+
+        active: true, 
+
+        shortDescription: 'Leitura guiada e rodas de conversa sobre o clássico atemporal de C.S. Lewis sobre razão, moral e fé cristã.', 
+
+        fullDescription: 'Nosso Clube do Livro convida você a ler e discutir em comunidade a obra-prima "Cristianismo Puro e Simples", de C.S. Lewis.\n\nComo funciona:\n• Cronograma leve de leitura semanal (cerca de 25 páginas por semana);\n• Encontros mediados por facilitadores do NEBI com espaço aberto para perguntas e reflexão;\n• Excelente oportunidade para convidar amigos e familiares.', 
+
+        cover: createIllustratedCover('Cristianismo Puro e Simples', 'Clube do Livro • Obra de C.S. Lewis', '#2C1E38', '#141B29', '#D4A359', '📖'), 
+
+        registrationUrl: 'https://docs.google.com/forms', 
+
+        guidePdf: '', 
+
+        guidePdfName: '' 
+
+      } 
+
+    ]; 
+
+  
+
+    const DEFAULT_SETTINGS = { 
+
+      welcomeText: 'Um espaço dedicado ao aprofundamento nas Escrituras, à reflexão teológica saudável e à leitura compartilhada. Conheça nossos cursos modulares e clubes do livro anuais e dê o próximo passo na sua jornada de aprendizado.', 
+
+      phone: '(11) 4799-0000', 
+
+      whatsapp: '5511999999999', 
+
+      email: 'nebi@primeiraigrejamogi.org.br', 
+
+      address: 'Centro, Mogi das Cruzes — SP', 
+
+      hours: 'Domingos das 09h às 10h30 e Quartas às 19h30', 
+
+      instagram: 'https://instagram.com', 
+
+      youtube: 'https://youtube.com', 
+
+      adminPassword: 'nebi2026' 
+
+    }; 
+
+  
+
+    // Estado em memória + conexão ao banco de dados gratuito em nuvem 
+
+    let courses = [...DEFAULT_COURSES]; 
+
+    let teachers = [...DEFAULT_TEACHERS]; 
+
+    let siteSettings = { ...DEFAULT_SETTINGS }; 
+
+    let currentFilter = 'Todos'; 
+
+    let currentSearch = ''; 
+
+    let isAdminAuthenticated = false; 
+
+    let currentCoverDataUrl = ''; 
+
+    let currentGuidePdfDataUrl = ''; 
+
+    let currentGuidePdfName = ''; 
+
+    let selectedCourseTeacherIds = []; 
+
+    let selectedCourseSchedules = []; 
+
+  
+
+    let db = null; 
+
+    let auth = null; 
+
+    let currentUser = null; 
+
+    let cloudEnabled = false; 
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'portfolionebi-pimc'; 
+
+  
+
+    // ========================================================================= 
+
+    // CONEXÃO E SINCRONIZAÇÃO COM O BANCO DE DADOS GRATUITO EM NUVEM 
+
+    // ========================================================================= 
+
+    async function initCloudDatabase() { 
+
+      try { 
+
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) { 
+
+          updateDbStatus('Modo Demonstração', false); 
+
+          return; 
+
+        } 
+
+        const firebaseConfig = JSON.parse(__firebase_config); 
+
+        const app = initializeApp(firebaseConfig); 
+
+        auth = getAuth(app); 
+
+        db = getFirestore(app); 
+
+  
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) { 
+
+          await signInWithCustomToken(auth, __initial_auth_token); 
+
+        } else { 
+
+          await signInAnonymously(auth); 
+
+        } 
+
+  
+
+        onAuthStateChanged(auth, (user) => { 
+
+          currentUser = user; 
+
+          if (user) { 
+
+            cloudEnabled = true; 
+
+            updateDbStatus('Banco em Nuvem Ativo', true); 
+
+            subscribeToCollections(); 
+
+          } 
+
+        }); 
+
+      } catch (err) { 
+
+        console.error('Aviso na inicialização do banco em nuvem:', err); 
+
+        updateDbStatus('Modo Local em Memória', false); 
+
+      } 
+
+    } 
+
+  
+
+    function updateDbStatus(text, isOnline) { 
+
+      const badge = document.getElementById('db-status-badge'); 
+
+      const label = document.getElementById('db-status-text'); 
+
+      if (badge && label) { 
+
+        badge.classList.remove('hidden'); 
+
+        label.textContent = text; 
+
+        const dot = badge.querySelector('span'); 
+
+        if (dot) { 
+
+          dot.className = isOnline 
+
+            ? 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse' 
+
+            : 'w-2 h-2 rounded-full bg-amber-400'; 
+
+        } 
+
+      } 
+
+    } 
+
+  
+
+    function subscribeToCollections() { 
+
+      if (!db || !currentUser) return; 
+
+  
+
+      // Escuta cursos públicos em tempo real 
+
+      const coursesCol = collection(db, 'artifacts', appId, 'public', 'data', 'courses'); 
+
+      onSnapshot(coursesCol, (snapshot) => { 
+
+        if (snapshot.empty) { 
+
+          // Popula dados iniciais na primeira execução 
+
+          DEFAULT_COURSES.forEach(c => saveCourseToCloud(c)); 
+
+        } else { 
+
+          const list = []; 
+
+          snapshot.forEach(docSnap => list.push({ id: docSnap.id, ...docSnap.data() })); 
+
+          courses = list; 
+
+          renderCoursesGrid(); 
+
+          if (isAdminAuthenticated) renderAdminCoursesList(); 
+
+        } 
+
+      }, (error) => { 
+
+        console.error('Erro ao ler cursos:', error); 
+
+      }); 
+
+  
+
+      // Escuta professores públicos em tempo real (sempre em ordem alfabética) 
+
+      const teachersCol = collection(db, 'artifacts', appId, 'public', 'data', 'teachers'); 
+
+      onSnapshot(teachersCol, (snapshot) => { 
+
+        if (snapshot.empty) { 
+
+          DEFAULT_TEACHERS.forEach(t => saveTeacherToCloud(t)); 
+
+        } else { 
+
+          const list = []; 
+
+          snapshot.forEach(docSnap => list.push({ id: docSnap.id, ...docSnap.data() })); 
+
+          sortTeachersAlphabetically(list); 
+
+          teachers = list; 
+
+          populateTeacherSelect(); 
+
+          renderCoursesGrid(); 
+
+          if (isAdminAuthenticated) renderAdminTeachersList(); 
+
+        } 
+
+      }, (error) => { 
+
+        console.error('Erro ao ler professores:', error); 
+
+      }); 
+
+  
+
+      // Escuta configurações institucionais 
+
+      const settingsCol = collection(db, 'artifacts', appId, 'public', 'data', 'settings'); 
+
+      onSnapshot(settingsCol, (snapshot) => { 
+
+        if (snapshot.empty) { 
+
+          saveSettingsToCloud(DEFAULT_SETTINGS); 
+
+        } else { 
+
+          snapshot.forEach(docSnap => { 
+
+            if (docSnap.id === 'institutional') { 
+
+              siteSettings = { ...DEFAULT_SETTINGS, ...docSnap.data() }; 
+
+            } 
+
+          }); 
+
+          applySettingsToUI(); 
+
+          if (isAdminAuthenticated) populateSettingsForm(); 
+
+        } 
+
+      }, (error) => { 
+
+        console.error('Erro ao ler configurações:', error); 
+
+      }); 
+
+    } 
+
+  
+
+    async function saveCourseToCloud(courseObj) { 
+
+      if (!cloudEnabled || !db || !currentUser) return; 
+
+      try { 
+
+        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'courses', courseObj.id); 
+
+        await setDoc(ref, courseObj); 
+
+      } catch (e) { 
+
+        console.error('Erro ao salvar curso no banco:', e); 
+
+      } 
+
+    } 
+
+  
+
+    async function deleteCourseFromCloud(courseId) { 
+
+      if (!cloudEnabled || !db || !currentUser) return; 
+
+      try { 
+
+        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'courses', courseId); 
+
+        await deleteDoc(ref); 
+
+      } catch (e) { 
+
+        console.error('Erro ao excluir curso no banco:', e); 
+
+      } 
+
+    } 
+
+  
+
+    async function saveTeacherToCloud(teacherObj) { 
+
+      if (!cloudEnabled || !db || !currentUser) return; 
+
+      try { 
+
+        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'teachers', teacherObj.id); 
+
+        await setDoc(ref, teacherObj); 
+
+      } catch (e) { 
+
+        console.error('Erro ao salvar professor no banco:', e); 
+
+      } 
+
+    } 
+
+  
+
+    async function deleteTeacherFromCloud(teacherId) { 
+
+      if (!cloudEnabled || !db || !currentUser) return; 
+
+      try { 
+
+        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'teachers', teacherId); 
+
+        await deleteDoc(ref); 
+
+      } catch (e) { 
+
+        console.error('Erro ao excluir professor no banco:', e); 
+
+      } 
+
+    } 
+
+  
+
+    async function saveSettingsToCloud(settingsObj) { 
+
+      if (!cloudEnabled || !db || !currentUser) return; 
+
+      try { 
+
+        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'institutional'); 
+
+        await setDoc(ref, settingsObj); 
+
+      } catch (e) { 
+
+        console.error('Erro ao salvar configurações no banco:', e); 
+
+      } 
+
+    } 
+
+  
+
+    // ========================================================================= 
+
+    // INICIALIZAÇÃO DA UI E HELPERS DE NORMALIZAÇÃO 
+
+    // ========================================================================= 
+
+    function sortTeachersAlphabetically(list) { 
+
+      return list.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'pt-BR', { sensitivity: 'base' })); 
+
+    } 
+
+  
+
+    function getCourseTeacherIds(course) { 
+
+      if (Array.isArray(course.teacherIds) && course.teacherIds.length > 0) return course.teacherIds; 
+
+      if (course.teacherId) return [course.teacherId]; 
+
+      return []; 
+
+    } 
+
+  
+
+    function getCourseSchedules(course) { 
+
+      if (Array.isArray(course.schedules) && course.schedules.length > 0) return course.schedules; 
+
+      if (course.weekday || course.time) { 
+
+        return [{ weekday: course.weekday || 'Domingo', time: course.time || '09h00' }]; 
+
+      } 
+
+      return [{ weekday: 'Domingo', time: '09h00' }]; 
+
+    } 
+
+  
+
+    function formatSchedulesText(course) { 
+
+      const list = getCourseSchedules(course); 
+
+      return list.map(s => `${s.weekday} às ${s.time}`).join(' | '); 
+
+    } 
+
+  
+
+    function initNebiApp() { 
+
+      const yearEl = document.getElementById('current-year'); 
+
+      if (yearEl) yearEl.textContent = new Date().getFullYear(); 
+
+      sortTeachersAlphabetically(teachers); 
+
+      applySettingsToUI(); 
+
+      populateTeacherSelect(); 
+
+      renderCoursesGrid(); 
+
+      resetCourseForm(); 
+
+      initCloudDatabase(); 
+
+    } 
+
+  
+
+    function createIllustratedCover(title, subtitle, color1, color2, accentColor, emoji) { 
+
+      const safeTitle = (title || 'NEBI').slice(0, 42); 
+
+      const safeSub = (subtitle || 'Primeira Igreja em Mogi das Cruzes').slice(0, 56); 
+
+      const svg = ` 
+
+        <svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540"> 
+
+          <defs> 
+
+            <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"> 
+
+              <stop offset="0%" stop-color="${color1}" /> 
+
+              <stop offset="100%" stop-color="${color2}" /> 
+
+            </linearGradient> 
+
+          </defs> 
+
+          <rect width="960" height="540" fill="url(#bg)" /> 
+
+          <circle cx="840" cy="90" r="180" fill="${accentColor}" fill-opacity="0.12" /> 
+
+          <circle cx="110" cy="470" r="210" fill="${accentColor}" fill-opacity="0.08" /> 
+
+          <rect x="48" y="48" width="864" height="444" rx="28" fill="none" stroke="${accentColor}" stroke-opacity="0.35" stroke-width="2" /> 
+
+          <text x="84" y="135" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="${accentColor}" letter-spacing="3">NEBI • PRIMEIRA IGREJA EM MOGI DAS CRUZES</text> 
+
+          <text x="84" y="255" font-size="64">${emoji || '📖'}</text> 
+
+          <text x="84" y="340" font-family="Georgia, serif" font-size="38" font-weight="bold" fill="#FFFFFF">${escapeXml(safeTitle)}</text> 
+
+          <text x="84" y="392" font-family="Arial, sans-serif" font-size="22" fill="#E2E8F0">${escapeXml(safeSub)}</text> 
+
+        </svg> 
+
+      `; 
+
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg); 
+
+    } 
+
+  
+
+    function escapeXml(str) { 
+
+      return String(str) 
+
+        .replace(/&/g, '&amp;') 
+
+        .replace(/</g, '&lt;') 
+
+        .replace(/>/g, '&gt;') 
+
+        .replace(/"/g, '&quot;') 
+
+        .replace(/'/g, '&apos;'); 
+
+    } 
+
+  
+
+    function setCategoryFilter(category) { 
+
+      currentFilter = category; 
+
+      document.querySelectorAll('.filter-btn').forEach(btn => { 
+
+        const isSelected = btn.dataset.filter === category; 
+
+        if (isSelected) { 
+
+          btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-nebi-navy text-white shadow-sm'; 
+
+        } else { 
+
+          btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200'; 
+
+        } 
+
+      }); 
+
+      renderCoursesGrid(); 
+
+    } 
+
+  
+
+    function handleSearch(val) { 
+
+      currentSearch = val || ''; 
+
+      const clearBtn = document.getElementById('clear-search-btn'); 
+
+      if (clearBtn) { 
+
+        if (currentSearch.trim().length > 0) clearBtn.classList.remove('hidden'); 
+
+        else clearBtn.classList.add('hidden'); 
+
+      } 
+
+      renderCoursesGrid(); 
+
+    } 
+
+  
+
+    function clearSearch() { 
+
+      const input = document.getElementById('search-input'); 
+
+      if (input) input.value = ''; 
+
+      handleSearch(''); 
+
+    } 
+
+  
+
+    function resetFilters() { 
+
+      clearSearch(); 
+
+      setCategoryFilter('Todos'); 
+
+    } 
+
+  
+
+    function openAdminGate() { 
+
+      if (isAdminAuthenticated) { 
+
+        openAdminPanel(); 
+
+        return; 
+
+      } 
+
+      document.getElementById('login-error-msg').classList.add('hidden'); 
+
+      document.getElementById('admin-password-input').value = ''; 
+
+      document.getElementById('admin-login-modal').classList.remove('hidden'); 
+
+      setTimeout(() => document.getElementById('admin-password-input').focus(), 80); 
+
+    } 
+
+  
+
+    function closeAdminLogin() { 
+
+      document.getElementById('admin-login-modal').classList.add('hidden'); 
+
+    } 
+
+  
+
+    function togglePasswordVisibility() { 
+
+      const input = document.getElementById('admin-password-input'); 
+
+      const icon = document.getElementById('password-eye-icon'); 
+
+      if (input.type === 'password') { 
+
+        input.type = 'text'; 
+
+        icon.className = 'fa-regular fa-eye-slash'; 
+
+      } else { 
+
+        input.type = 'password'; 
+
+        icon.className = 'fa-regular fa-eye'; 
+
+      } 
+
+    } 
+
+  
+
+    function handleAdminLogin(event) { 
+
+      event.preventDefault(); 
+
+      const typed = document.getElementById('admin-password-input').value; 
+
+      const expected = siteSettings.adminPassword || 'nebi2026'; 
+
+      if (typed === expected) { 
+
+        isAdminAuthenticated = true; 
+
+        closeAdminLogin(); 
+
+        openAdminPanel(); 
+
+        showToast('Bem-vindo(a) ao Painel Administrativo do NEBI!', 'success'); 
+
+      } else { 
+
+        document.getElementById('login-error-msg').classList.remove('hidden'); 
+
+      } 
+
+    } 
+
+  
+
+    function logoutAdmin() { 
+
+      isAdminAuthenticated = false; 
+
+      closeAdminPanel(); 
+
+      showToast('Sessão administrativa encerrada.', 'info'); 
+
+    } 
+
+  
+
+    function openAdminPanel() { 
+
+      populateTeacherSelect(); 
+
+      renderAdminCoursesList(); 
+
+      renderAdminTeachersList(); 
+
+      populateSettingsForm(); 
+
+      document.getElementById('admin-panel-modal').classList.remove('hidden'); 
+
+      document.body.style.overflow = 'hidden'; 
+
+    } 
+
+  
+
+    function closeAdminPanel() { 
+
+      document.getElementById('admin-panel-modal').classList.add('hidden'); 
+
+      document.body.style.overflow = ''; 
+
+    } 
+
+  
+
+    function switchAdminTab(tabName) { 
+
+      document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.add('hidden')); 
+
+      const activeContent = document.getElementById(`admin-tab-${tabName}`); 
+
+      if (activeContent) activeContent.classList.remove('hidden'); 
+
+  
+
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => { 
+
+        btn.className = 'admin-tab-btn px-3.5 sm:px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-medium text-slate-600 hover:text-nebi-navy cursor-pointer'; 
+
+      }); 
+
+      const activeBtn = document.getElementById(`tab-btn-${tabName}`); 
+
+      if (activeBtn) { 
+
+        activeBtn.className = 'admin-tab-btn px-3.5 sm:px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold bg-white text-nebi-navy border-t border-x border-slate-200 -mb-px cursor-pointer'; 
+
+      } 
+
+    } 
+
+  
+
+    if (document.readyState === 'loading') { 
+
+      document.addEventListener('DOMContentLoaded', initNebiApp); 
+
+    } else { 
+
+      initNebiApp(); 
+
+    } 
+
+  
+
+    function applySettingsToUI() { 
+
+      document.getElementById('hero-welcome-text').textContent = siteSettings.welcomeText; 
+
+      document.getElementById('footer-address').textContent = siteSettings.address; 
+
+      document.getElementById('footer-hours').textContent = siteSettings.hours; 
+
+      document.getElementById('footer-phone').textContent = siteSettings.phone; 
+
+  
+
+      const emailEl = document.getElementById('footer-email'); 
+
+      emailEl.textContent = siteSettings.email; 
+
+      emailEl.href = `mailto:${siteSettings.email}`; 
+
+  
+
+      const cleanWa = (siteSettings.whatsapp || '').replace(/\D/g, ''); 
+
+      const waBtn = document.getElementById('footer-whatsapp-btn'); 
+
+      waBtn.href = `https://wa.me/${cleanWa}?text=${encodeURIComponent('Olá! Gostaria de mais informações sobre os cursos do NEBI.')}`; 
+
+  
+
+      document.getElementById('footer-instagram').href = siteSettings.instagram || '#'; 
+
+      document.getElementById('footer-youtube').href = siteSettings.youtube || '#'; 
+
+    } 
+
+  
+
+    function getTeacherById(teacherId) { 
+
+      return teachers.find(t => t.id === teacherId) || null; 
+
+    } 
+
+  
+
+    function formatScheduleSummary(course) { 
+
+      const schedText = formatSchedulesText(course); 
+
+      const lessons = course.lessonsCount || 8; 
+
+      return `${schedText} (${lessons} aulas)`; 
+
+    } 
+
+  
+
+    // ========================================================================= 
+
+    // PORTFÓLIO PÚBLICO CLASSIFICADO POR CATEGORIA 
+
+    // ========================================================================= 
+
+    function renderCourseCardHTML(course) { 
+
+      const isBookClub = course.category === 'Clube do Livro'; 
+
+      const badgeStyle = isBookClub 
+
+        ? 'bg-amber-50 text-amber-800 border-amber-200' 
+
+        : 'bg-sky-50 text-nebi-navy border-sky-200'; 
+
+      const catMeta = COURSE_CATEGORIES.find(c => c.name === course.category); 
+
+      const badgeIcon = catMeta ? catMeta.icon : 'fa-layer-group'; 
+
+      const accessBadge = course.accessType === 'Pago' 
+
+        ? 'bg-amber-500/90 text-white' 
+
+        : 'bg-emerald-600/90 text-white'; 
+
+  
+
+      const teacherIds = getCourseTeacherIds(course); 
+
+      const teacherNames = teacherIds 
+
+        .map(id => getTeacherById(id)) 
+
+        .filter(Boolean) 
+
+        .map(t => t.name) 
+
+        .join(', '); 
+
+  
+
+      return ` 
+
+        <article  
+
+          onclick="openCourseBubble('${course.id}')" 
+
+          role="button" 
+
+          tabindex="0" 
+
+          onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); openCourseBubble('${course.id}'); }" 
+
+          class="group bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col cursor-pointer focus:outline-none focus:ring-2 focus:ring-nebi-gold" 
+
+        > 
+
+          <!-- Miniatura da Capa 16:9 (1920x1080) --> 
+
+          <div class="relative aspect-video w-full overflow-hidden bg-nebi-navy"> 
+
+            <img  
+
+              src="${course.cover}"  
+
+              alt="Capa: ${escapeHtml(course.title)}"  
+
+              onerror="this.src='${createIllustratedCover(escapeHtml(course.title), 'NEBI • PIMC', '#0F2537', '#1A3A54', '#C8963E', '📘')}'" 
+
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+
+            /> 
+
+            <div class="absolute inset-0 bg-gradient-to-t from-nebi-navy/85 via-nebi-navy/15 to-transparent opacity-75 group-hover:opacity-95 transition-opacity"></div> 
+
+  
+
+            <!-- Badges superiores --> 
+
+            <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2"> 
+
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border shadow-xs backdrop-blur-md ${badgeStyle}"> 
+
+                <i class="fa-solid ${badgeIcon}"></i> 
+
+                ${escapeHtml(course.category)} 
+
+              </span> 
+
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold backdrop-blur-md shadow-xs ${accessBadge}"> 
+
+                ${escapeHtml(course.accessType || 'Aberto a todos')} 
+
+              </span> 
+
+            </div> 
+
+  
+
+            <!-- Indicador inferior --> 
+
+            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white"> 
+
+              <span class="text-[11px] sm:text-xs font-medium bg-white/15 backdrop-blur-md px-2.5 py-1.5 rounded-xl border border-white/20 inline-flex items-center gap-1.5 group-hover:bg-nebi-gold group-hover:text-nebi-navy group-hover:border-nebi-gold transition-colors"> 
+
+                <i class="fa-solid fa-comment-dots"></i> 
+
+                <span>Ver descrição e inscrição</span> 
+
+              </span> 
+
+              <span class="text-[11px] font-medium bg-nebi-navy/80 px-2.5 py-1 rounded-lg border border-white/15"> 
+
+                ${escapeHtml(course.modality || 'Presencial')} 
+
+              </span> 
+
+            </div> 
+
+          </div> 
+
+  
+
+          <!-- Conteúdo Resumido --> 
+
+          <div class="p-5 flex-grow flex flex-col justify-between"> 
+
+            <div> 
+
+              <h3 class="font-serif text-lg font-bold text-nebi-navy group-hover:text-nebi-goldHover transition-colors leading-snug mb-2"> 
+
+                ${escapeHtml(course.title)} 
+
+              </h3> 
+
+              ${teacherNames ? ` 
+
+                <p class="text-xs font-medium text-nebi-navy/80 mb-2 flex items-center gap-1.5"> 
+
+                  <i class="fa-solid fa-chalkboard-user text-nebi-gold shrink-0"></i> 
+
+                  <span class="truncate">${escapeHtml(teacherNames)}</span> 
+
+                </p> 
+
+              ` : ''} 
+
+              <p class="text-slate-600 text-sm leading-relaxed mb-4"> 
+
+                ${escapeHtml(course.shortDescription)} 
+
+              </p> 
+
+            </div> 
+
+  
+
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500"> 
+
+              <span class="inline-flex items-center gap-1.5 truncate"> 
+
+                <i class="fa-regular fa-clock text-nebi-gold shrink-0"></i> 
+
+                <span class="truncate">${escapeHtml(formatScheduleSummary(course))}</span> 
+
+              </span> 
+
+              <i class="fa-solid fa-chevron-right text-nebi-gold group-hover:translate-x-1 transition-transform ml-2 shrink-0"></i> 
+
+            </div> 
+
+          </div> 
+
+        </article> 
+
+      `; 
+
+    } 
+
+  
+
+    function renderCoursesGrid() { 
+
+      const container = document.getElementById('courses-sections-container'); 
+
+      const emptyState = document.getElementById('empty-state'); 
+
+      const countBadge = document.getElementById('courses-count-badge'); 
+
+  
+
+      const activeCourses = courses.filter(c => c.active !== false); 
+
+  
+
+      const filtered = activeCourses.filter(course => { 
+
+        const matchesCategory = currentFilter === 'Todos' || course.category === currentFilter; 
+
+        const term = currentSearch.toLowerCase().trim(); 
+
+        const teacherNames = getCourseTeacherIds(course) 
+
+          .map(id => getTeacherById(id)) 
+
+          .filter(Boolean) 
+
+          .map(t => t.name.toLowerCase()) 
+
+          .join(' '); 
+
+        const matchesSearch = !term || 
+
+          course.title.toLowerCase().includes(term) || 
+
+          course.shortDescription.toLowerCase().includes(term) || 
+
+          course.fullDescription.toLowerCase().includes(term) || 
+
+          course.category.toLowerCase().includes(term) || 
+
+          teacherNames.includes(term); 
+
+        return matchesCategory && matchesSearch; 
+
+      }); 
+
+  
+
+      countBadge.textContent = `${filtered.length} ${filtered.length === 1 ? 'programa ativo' : 'programas ativos'}`; 
+
+  
+
+      if (filtered.length === 0) { 
+
+        container.innerHTML = ''; 
+
+        emptyState.classList.remove('hidden'); 
+
+        return; 
+
+      } 
+
+  
+
+      emptyState.classList.add('hidden'); 
+
+  
+
+      // Agrupa por cada uma das 4 categorias na ordem oficial 
+
+      const sectionsHtml = COURSE_CATEGORIES.map(cat => { 
+
+        const groupCourses = filtered.filter(c => c.category === cat.name); 
+
+        if (groupCourses.length === 0) return ''; 
+
+  
+
+        return ` 
+
+          <section aria-label="${escapeHtml(cat.name)}" class="space-y-5"> 
+
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 border-b-2 border-nebi-gold/30"> 
+
+              <div class="flex items-center gap-3"> 
+
+                <div class="w-10 h-10 rounded-xl bg-nebi-navy text-nebi-gold flex items-center justify-center shadow-xs shrink-0"> 
+
+                  <i class="fa-solid ${cat.icon}"></i> 
+
+                </div> 
+
+                <div> 
+
+                  <h3 class="font-serif text-xl sm:text-2xl font-bold text-nebi-navy">${escapeHtml(cat.name)}</h3> 
+
+                  <p class="text-xs sm:text-sm text-slate-500">${escapeHtml(cat.subtitle)}</p> 
+
+                </div> 
+
+              </div> 
+
+              <span class="text-xs font-semibold px-3 py-1 rounded-full bg-nebi-goldSoft text-nebi-goldHover border border-nebi-gold/30 self-start sm:self-auto"> 
+
+                ${groupCourses.length} ${groupCourses.length === 1 ? 'curso' : 'cursos'} 
+
+              </span> 
+
+            </div> 
+
+  
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"> 
+
+              ${groupCourses.map(renderCourseCardHTML).join('')} 
+
+            </div> 
+
+          </section> 
+
+        `; 
+
+      }).join(''); 
+
+  
+
+      container.innerHTML = sectionsHtml; 
+
+    } 
+
+  
+
+    // ========================================================================= 
+
+    // BALÃO DE TEXTO DO CURSO (MÚLTIPLOS PROFESSORES, HORÁRIOS E GUIA PDF) 
+
+    // ========================================================================= 
+
+    function openCourseBubble(courseId) { 
+
+      const course = courses.find(c => c.id === courseId); 
+
+      if (!course) return; 
+
+  
+
+      const assignedTeachers = getCourseTeacherIds(course) 
+
+        .map(id => getTeacherById(id)) 
+
+        .filter(Boolean); 
+
+  
+
+      document.getElementById('bubble-cover').src = course.cover; 
+
+      document.getElementById('bubble-category').textContent = course.category; 
+
+      document.getElementById('bubble-modality').textContent = course.modality || 'Presencial'; 
+
+      document.getElementById('bubble-access').textContent = course.accessType || 'Aberto a todos'; 
+
+      document.getElementById('bubble-title').textContent = course.title; 
+
+      document.getElementById('bubble-schedule').textContent = formatSchedulesText(course); 
+
+      document.getElementById('bubble-lessons').textContent = `${course.lessonsCount || 8} aulas`; 
+
+  
+
+      const teacherWrap = document.getElementById('bubble-teacher-wrap'); 
+
+      const teacherNameEl = document.getElementById('bubble-teacher'); 
+
+      const waListContainer = document.getElementById('bubble-teachers-whatsapp-list'); 
+
+  
+
+      if (assignedTeachers.length > 0) { 
+
+        teacherNameEl.textContent = assignedTeachers.map(t => t.name).join(' • '); 
+
+        teacherWrap.classList.remove('hidden'); 
+
+  
+
+        waListContainer.innerHTML = assignedTeachers.map(teacher => { 
+
+          const cleanPhone = (teacher.whatsapp || '').replace(/\D/g, ''); 
+
+          const msg = `Olá, ${teacher.name}! Vi o curso "${course.title}" no portfólio do NEBI (Primeira Igreja em Mogi das Cruzes) e gostaria de tirar uma dúvida.`; 
+
+          const waHref = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`; 
+
+          return ` 
+
+            <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm shadow-sm transition inline-flex items-center gap-2"> 
+
+              <i class="fa-brands fa-whatsapp text-base"></i> 
+
+              <span>WhatsApp: ${escapeHtml(teacher.name)}</span> 
+
+            </a> 
+
+          `; 
+
+        }).join(''); 
+
+      } else { 
+
+        teacherWrap.classList.add('hidden'); 
+
+        const fallbackWa = (siteSettings.whatsapp || '').replace(/\D/g, ''); 
+
+        const msg = `Olá! Gostaria de falar com a coordenação sobre o curso "${course.title}" do NEBI.`; 
+
+        waListContainer.innerHTML = ` 
+
+          <a href="https://wa.me/${fallbackWa}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm shadow-sm transition inline-flex items-center gap-2"> 
+
+            <i class="fa-brands fa-whatsapp text-base"></i> 
+
+            <span>WhatsApp Secretaria NEBI</span> 
+
+          </a> 
+
+        `; 
+
+      } 
+
+  
+
+      // Guia do Curso em PDF (*.pdf) 
+
+      const guidePdfBtn = document.getElementById('bubble-guide-pdf-link'); 
+
+      if (course.guidePdf && course.guidePdf.trim().length > 0) { 
+
+        guidePdfBtn.href = course.guidePdf; 
+
+        guidePdfBtn.setAttribute('download', course.guidePdfName || `guia-${course.id}.pdf`); 
+
+        guidePdfBtn.classList.remove('hidden'); 
+
+      } else { 
+
+        guidePdfBtn.classList.add('hidden'); 
+
+        guidePdfBtn.href = '#'; 
+
+      } 
+
+  
+
+      document.getElementById('bubble-full-description').textContent = course.fullDescription; 
+
+      document.getElementById('bubble-register-link').href = course.registrationUrl || '#'; 
+
+  
+
+      document.getElementById('course-bubble-backdrop').classList.remove('hidden'); 
+
+      document.body.style.overflow = 'hidden'; 
+
+    } 
+
+  
+
+    function closeCourseBubble() { 
+
+      document.getElementById('course-bubble-backdrop').classList.add('hidden'); 
+
+      document.body.style.overflow = ''; 
+
+    } 
+
+  
+
+    document.addEventListener('keydown', (e) => { 
+
+      if (e.key === 'Escape') { 
+
+        closeCourseBubble(); 
+
+        closeAdminLogin(); 
+
+      } 
+
+    }); 
+
+  
+
+    // ========================================================================= 
+
+    // CRUD DE CURSOS (MÚLTIPLOS PROFESSORES, HORÁRIOS, PDF E 1000 CARACTERES) 
+
+    // ========================================================================= 
+
+    function populateTeacherSelect() { 
+
+      const select = document.getElementById('course-teacher-picker'); 
+
+      if (!select) return; 
+
+      const currentVal = select.value; 
+
+  
+
+      const sorted = sortTeachersAlphabetically([...teachers]); 
+
+      select.innerHTML = `<option value="">Selecione um professor (ordem alfabética)...</option>` + 
+
+        sorted.map(t => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join(''); 
+
+  
+
+      if (currentVal && sorted.some(t => t.id === currentVal)) { 
+
+        select.value = currentVal; 
+
+      } 
+
+    } 
+
+  
+
+    function addTeacherToCourse() { 
+
+      const picker = document.getElementById('course-teacher-picker'); 
+
+      const teacherId = picker.value; 
+
+      if (!teacherId) { 
+
+        showToast('Selecione um professor na lista antes de atribuir.', 'info'); 
+
+        return; 
+
+      } 
+
+      if (!selectedCourseTeacherIds.includes(teacherId)) { 
+
+        selectedCourseTeacherIds.push(teacherId); 
+
+        renderSelectedTeachersChips(); 
+
+      } 
+
+      picker.value = ''; 
+
+    } 
+
+  
+
+    function removeTeacherFromCourse(teacherId) { 
+
+      selectedCourseTeacherIds = selectedCourseTeacherIds.filter(id => id !== teacherId); 
+
+      renderSelectedTeachersChips(); 
+
+    } 
+
+  
+
+    function renderSelectedTeachersChips() { 
+
+      const container = document.getElementById('selected-teachers-list'); 
+
+      if (!container) return; 
+
+  
+
+      if (selectedCourseTeacherIds.length === 0) { 
+
+        container.innerHTML = `<span class="text-xs text-slate-400 italic">Nenhum professor atribuído ainda.</span>`; 
+
+        return; 
+
+      } 
+
+  
+
+      const sortedSelected = selectedCourseTeacherIds 
+
+        .map(id => getTeacherById(id)) 
+
+        .filter(Boolean) 
+
+        .sort((a, b) => a.name.localeCompare(b.name, 'pt-BR', { sensitivity: 'base' })); 
+
+  
+
+      container.innerHTML = sortedSelected.map(t => ` 
+
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-nebi-navy text-white shadow-xs"> 
+
+          <i class="fa-solid fa-user-check text-nebi-gold text-[10px]"></i> 
+
+          <span>${escapeHtml(t.name)}</span> 
+
+          <button type="button" onclick="removeTeacherFromCourse('${t.id}')" class="ml-1 text-slate-300 hover:text-rose-300 cursor-pointer" title="Remover professor"> 
+
+            <i class="fa-solid fa-xmark"></i> 
+
+          </button> 
+
+        </span> 
+
+      `).join(''); 
+
+    } 
+
+  
+
+    function addScheduleSlot() { 
+
+      const weekday = document.getElementById('schedule-weekday-picker').value; 
+
+      const time = document.getElementById('schedule-time-picker').value; 
+
+      const exists = selectedCourseSchedules.some(s => s.weekday === weekday && s.time === time); 
+
+      if (!exists) { 
+
+        selectedCourseSchedules.push({ weekday, time }); 
+
+        renderSelectedSchedulesChips(); 
+
+      } else { 
+
+        showToast('Este dia e horário já foi adicionado.', 'info'); 
+
+      } 
+
+    } 
+
+  
+
+    function removeScheduleSlot(index) { 
+
+      selectedCourseSchedules.splice(index, 1); 
+
+      renderSelectedSchedulesChips(); 
+
+    } 
+
+  
+
+    function renderSelectedSchedulesChips() { 
+
+      const container = document.getElementById('selected-schedules-list'); 
+
+      if (!container) return; 
+
+  
+
+      if (selectedCourseSchedules.length === 0) { 
+
+        container.innerHTML = `<span class="text-xs text-slate-400 italic">Nenhuma data/horário adicionada ainda.</span>`; 
+
+        return; 
+
+      } 
+
+  
+
+      container.innerHTML = selectedCourseSchedules.map((slot, idx) => ` 
+
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-nebi-goldSoft text-nebi-navy border border-nebi-gold/40"> 
+
+          <i class="fa-regular fa-clock text-nebi-goldHover text-[11px]"></i> 
+
+          <span>${escapeHtml(slot.weekday)} • ${escapeHtml(slot.time)}</span> 
+
+          <button type="button" onclick="removeScheduleSlot(${idx})" class="ml-1 text-slate-500 hover:text-rose-600 cursor-pointer" title="Remover horário"> 
+
+            <i class="fa-solid fa-xmark"></i> 
+
+          </button> 
+
+        </span> 
+
+      `).join(''); 
+
+    } 
+
+  
+
+    function handleCoursePdfUpload(event) { 
+
+      const file = event.target.files[0]; 
+
+      if (!file) return; 
+
+      if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) { 
+
+        showToast('Por favor, selecione um arquivo válido no formato *.pdf.', 'error'); 
+
+        return; 
+
+      } 
+
+      if (file.size > 4 * 1024 * 1024) { 
+
+        showToast('O arquivo PDF deve ter no máximo 4 MB para armazenamento em nuvem.', 'error'); 
+
+        return; 
+
+      } 
+
+  
+
+      const reader = new FileReader(); 
+
+      reader.onload = function(e) { 
+
+        currentGuidePdfDataUrl = e.target.result; 
+
+        currentGuidePdfName = file.name; 
+
+        document.getElementById('course-pdf-url').value = ''; 
+
+        updatePdfStatusUI(); 
+
+        showToast(`Guia "${file.name}" anexada com sucesso!`, 'success'); 
+
+      }; 
+
+      reader.readAsDataURL(file); 
+
+    } 
+
+  
+
+    function handleCoursePdfUrlInput(url) { 
+
+      if (url && url.trim().length > 5) { 
+
+        currentGuidePdfDataUrl = url.trim(); 
+
+        currentGuidePdfName = 'guia-curso-nebi.pdf'; 
+
+      } else { 
+
+        currentGuidePdfDataUrl = ''; 
+
+        currentGuidePdfName = ''; 
+
+      } 
+
+      updatePdfStatusUI(); 
+
+    } 
+
+  
+
+    function clearCoursePdf() { 
+
+      currentGuidePdfDataUrl = ''; 
+
+      currentGuidePdfName = ''; 
+
+      document.getElementById('course-pdf-file').value = ''; 
+
+      document.getElementById('course-pdf-url').value = ''; 
+
+      updatePdfStatusUI(); 
+
+    } 
+
+  
+
+    function updatePdfStatusUI() { 
+
+      const statusEl = document.getElementById('course-pdf-status'); 
+
+      const removeBtn = document.getElementById('remove-pdf-btn'); 
+
+      if (currentGuidePdfDataUrl) { 
+
+        statusEl.textContent = `Anexado: ${currentGuidePdfName || 'guia.pdf'}`; 
+
+        statusEl.className = 'text-[11px] font-semibold text-emerald-700'; 
+
+        removeBtn.classList.remove('hidden'); 
+
+      } else { 
+
+        statusEl.textContent = 'Nenhum PDF anexado'; 
+
+        statusEl.className = 'text-[11px] font-medium text-slate-500'; 
+
+        removeBtn.classList.add('hidden'); 
+
+      } 
+
+    } 
+
+  
+
+    function handleCoverFileUpload(event) { 
+
+      const file = event.target.files[0]; 
+
+      if (!file) return; 
+
+  
+
+      const reader = new FileReader(); 
+
+      reader.onload = function(e) { 
+
+        const img = new Image(); 
+
+        img.onload = function() { 
+
+          const canvas = document.createElement('canvas'); 
+
+          const maxWidth = 960; 
+
+          const scale = Math.min(1, maxWidth / img.width); 
+
+          canvas.width = Math.round(img.width * scale); 
+
+          canvas.height = Math.round(img.height * scale); 
+
+          const ctx = canvas.getContext('2d'); 
+
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height); 
+
+          const isPng = file.type === 'image/png' || file.name.toLowerCase().endsWith('.png'); 
+
+          currentCoverDataUrl = isPng 
+
+            ? canvas.toDataURL('image/png') 
+
+            : canvas.toDataURL('image/jpeg', 0.85); 
+
+          document.getElementById('course-cover-preview').src = currentCoverDataUrl; 
+
+          document.getElementById('course-cover-url').value = ''; 
+
+          showToast('Miniatura 16:9 carregada com sucesso!', 'success'); 
+
+        }; 
+
+        img.src = e.target.result; 
+
+      }; 
+
+      reader.readAsDataURL(file); 
+
+    } 
+
+  
+
+    function handleCoverUrlInput(url) { 
+
+      if (url && url.trim().length > 5) { 
+
+        currentCoverDataUrl = url.trim(); 
+
+        document.getElementById('course-cover-preview').src = currentCoverDataUrl; 
+
+      } 
+
+    } 
+
+  
+
+    function updateShortDescCounter() { 
+
+      const field = document.getElementById('course-short-desc'); 
+
+      const counter = document.getElementById('short-desc-counter'); 
+
+      if (field && counter) { 
+
+        counter.textContent = `${field.value.length} / 1000`; 
+
+      } 
+
+    } 
+
+  
+
+    function resetCourseForm() { 
+
+      document.getElementById('course-admin-form').reset(); 
+
+      document.getElementById('course-id').value = ''; 
+
+      document.getElementById('course-category').value = 'Teológico'; 
+
+      document.getElementById('course-modality').value = 'Presencial'; 
+
+      document.getElementById('course-access-type').value = 'Aberto a todos'; 
+
+      document.getElementById('course-lessons').value = '8'; 
+
+      document.getElementById('course-active').value = 'true'; 
+
+  
+
+      selectedCourseSchedules = [{ weekday: 'Domingo', time: '09h00' }]; 
+
+      renderSelectedSchedulesChips(); 
+
+  
+
+      selectedCourseTeacherIds = []; 
+
+      renderSelectedTeachersChips(); 
+
+  
+
+      clearCoursePdf(); 
+
+  
+
+      document.getElementById('form-course-heading').textContent = 'Adicionar Novo Curso / Clube do Livro'; 
+
+      document.getElementById('save-course-btn-text').textContent = 'Salvar Curso no Portfólio'; 
+
+      document.getElementById('cancel-edit-btn').classList.add('hidden'); 
+
+      updateShortDescCounter(); 
+
+  
+
+      currentCoverDataUrl = createIllustratedCover('Novo Programa NEBI', 'Primeira Igreja em Mogi das Cruzes', '#0F2537', '#1A3A54', '#C8963E', '📖'); 
+
+      document.getElementById('course-cover-preview').src = currentCoverDataUrl; 
+
+    } 
+
+  
+
+    async function saveCourse(event) { 
+
+      event.preventDefault(); 
+
+  
+
+      if (selectedCourseSchedules.length === 0) { 
+
+        showToast('Adicione pelo menos uma data/dia da semana e horário para o curso.', 'error'); 
+
+        return; 
+
+      } 
+
+      if (selectedCourseTeacherIds.length === 0) { 
+
+        showToast('Atribua pelo menos um professor responsável ao curso.', 'error'); 
+
+        return; 
+
+      } 
+
+  
+
+      const id = document.getElementById('course-id').value; 
+
+      const title = document.getElementById('course-title').value.trim(); 
+
+      const category = document.getElementById('course-category').value; 
+
+      const modality = document.getElementById('course-modality').value; 
+
+      const accessType = document.getElementById('course-access-type').value; 
+
+      const lessonsCount = Number(document.getElementById('course-lessons').value); 
+
+      const active = document.getElementById('course-active').value === 'true'; 
+
+      const shortDescription = document.getElementById('course-short-desc').value.trim(); 
+
+      const fullDescription = document.getElementById('course-full-desc').value.trim(); 
+
+      const registrationUrl = document.getElementById('course-link').value.trim(); 
+
+      const urlInput = document.getElementById('course-cover-url').value.trim(); 
+
+      const pdfUrlInput = document.getElementById('course-pdf-url').value.trim(); 
+
+  
+
+      const finalCover = urlInput || currentCoverDataUrl || createIllustratedCover(title, category, '#0F2537', '#1A3A54', '#C8963E', '📘'); 
+
+      const finalGuidePdf = pdfUrlInput || currentGuidePdfDataUrl || ''; 
+
+  
+
+      const coursePayload = { 
+
+        id: id || ('nebi-' + Date.now()), 
+
+        title, 
+
+        category, 
+
+        modality, 
+
+        accessType, 
+
+        schedules: [...selectedCourseSchedules], 
+
+        lessonsCount, 
+
+        teacherIds: [...selectedCourseTeacherIds], 
+
+        active, 
+
+        shortDescription, 
+
+        fullDescription, 
+
+        registrationUrl, 
+
+        cover: finalCover, 
+
+        guidePdf: finalGuidePdf, 
+
+        guidePdfName: currentGuidePdfName || (finalGuidePdf ? 'guia-curso-nebi.pdf' : '') 
+
+      }; 
+
+  
+
+      if (id) { 
+
+        const index = courses.findIndex(c => c.id === id); 
+
+        if (index !== -1) courses[index] = coursePayload; 
+
+        showToast('Curso atualizado com sucesso!', 'success'); 
+
+      } else { 
+
+        courses.unshift(coursePayload); 
+
+        showToast('Novo curso salvo no portfólio!', 'success'); 
+
+      } 
+
+  
+
+      await saveCourseToCloud(coursePayload); 
+
+      renderCoursesGrid(); 
+
+      renderAdminCoursesList(); 
+
+      resetCourseForm(); 
+
+    } 
+
+  
+
+    function editCourse(courseId) { 
+
+      const course = courses.find(c => c.id === courseId); 
+
+      if (!course) return; 
+
+  
+
+      populateTeacherSelect(); 
+
+      document.getElementById('course-id').value = course.id; 
+
+      document.getElementById('course-title').value = course.title; 
+
+      document.getElementById('course-category').value = COURSE_CATEGORIES.some(c => c.name === course.category) ? course.category : 'Teológico'; 
+
+      document.getElementById('course-modality').value = course.modality || 'Presencial'; 
+
+      document.getElementById('course-access-type').value = course.accessType || 'Aberto a todos'; 
+
+      document.getElementById('course-lessons').value = String(course.lessonsCount || 8); 
+
+  
+
+      selectedCourseSchedules = [...getCourseSchedules(course)]; 
+
+      renderSelectedSchedulesChips(); 
+
+  
+
+      selectedCourseTeacherIds = [...getCourseTeacherIds(course)]; 
+
+      renderSelectedTeachersChips(); 
+
+  
+
+      document.getElementById('course-active').value = course.active === false ? 'false' : 'true'; 
+
+      document.getElementById('course-short-desc').value = course.shortDescription; 
+
+      updateShortDescCounter(); 
+
+      document.getElementById('course-full-desc').value = course.fullDescription; 
+
+      document.getElementById('course-link').value = course.registrationUrl; 
+
+  
+
+      currentGuidePdfDataUrl = course.guidePdf || ''; 
+
+      currentGuidePdfName = course.guidePdfName || (course.guidePdf ? 'guia-curso.pdf' : ''); 
+
+      document.getElementById('course-pdf-url').value = (course.guidePdf && course.guidePdf.startsWith('http')) ? course.guidePdf : ''; 
+
+      updatePdfStatusUI(); 
+
+  
+
+      currentCoverDataUrl = course.cover; 
+
+      document.getElementById('course-cover-preview').src = course.cover; 
+
+      document.getElementById('course-cover-url').value = course.cover.startsWith('http') ? course.cover : ''; 
+
+  
+
+      document.getElementById('form-course-heading').textContent = 'Editando: ' + course.title; 
+
+      document.getElementById('save-course-btn-text').textContent = 'Salvar Alterações'; 
+
+      document.getElementById('cancel-edit-btn').classList.remove('hidden'); 
+
+  
+
+      document.getElementById('course-admin-form').scrollIntoView({ behavior: 'smooth', block: 'start' }); 
+
+    } 
+
+  
+
+    async function toggleCourseActive(courseId) { 
+
+      const course = courses.find(c => c.id === courseId); 
+
+      if (!course) return; 
+
+      course.active = course.active === false ? true : false; 
+
+      await saveCourseToCloud(course); 
+
+      renderCoursesGrid(); 
+
+      renderAdminCoursesList(); 
+
+      showToast( 
+
+        course.active 
+
+          ? `"${course.title}" ativado para este semestre!` 
+
+          : `"${course.title}" desativado neste semestre.`, 
+
+        course.active ? 'success' : 'info' 
+
+      ); 
+
+    } 
+
+  
+
+    async function deleteCourse(courseId) { 
+
+      const btn = document.getElementById(`del-btn-${courseId}`); 
+
+      if (btn && btn.dataset.confirmed !== 'true') { 
+
+        btn.dataset.confirmed = 'true'; 
+
+        btn.innerHTML = '<i class="fa-solid fa-check mr-1"></i>Confirmar?'; 
+
+        btn.classList.remove('text-red-600', 'bg-red-50'); 
+
+        btn.classList.add('bg-red-600', 'text-white'); 
+
+        setTimeout(() => { 
+
+          if (document.getElementById(`del-btn-${courseId}`)) { 
+
+            btn.dataset.confirmed = 'false'; 
+
+            btn.innerHTML = '<i class="fa-regular fa-trash-can"></i>'; 
+
+            btn.classList.add('text-red-600', 'bg-red-50'); 
+
+            btn.classList.remove('bg-red-600', 'text-white'); 
+
+          } 
+
+        }, 4000); 
+
+        return; 
+
+      } 
+
+  
+
+      courses = courses.filter(c => c.id !== courseId); 
+
+      await deleteCourseFromCloud(courseId); 
+
+      renderCoursesGrid(); 
+
+      renderAdminCoursesList(); 
+
+      if (document.getElementById('course-id').value === courseId) resetCourseForm(); 
+
+      showToast('Curso removido do portfólio.', 'info'); 
+
+    } 
+
+  
+
+    function renderAdminCoursesList() { 
+
+      const container = document.getElementById('admin-courses-list'); 
+
+      document.getElementById('admin-courses-total').textContent = courses.length; 
+
+  
+
+      if (courses.length === 0) { 
+
+        container.innerHTML = `<div class="text-center py-8 text-sm text-slate-500">Nenhum curso cadastrado ainda.</div>`; 
+
+        return; 
+
+      } 
+
+  
+
+      container.innerHTML = courses.map(course => { 
+
+        const isActive = course.active !== false; 
+
+        const teacherNames = getCourseTeacherIds(course) 
+
+          .map(id => getTeacherById(id)) 
+
+          .filter(Boolean) 
+
+          .map(t => t.name) 
+
+          .join(', '); 
+
+  
+
+        return ` 
+
+          <div class="p-3 rounded-2xl border ${isActive ? 'border-slate-200 bg-slate-50/70' : 'border-slate-200 bg-slate-100/80 opacity-75'} hover:bg-white transition space-y-2.5"> 
+
+            <div class="flex items-center gap-3"> 
+
+              <div class="w-20 aspect-video rounded-lg overflow-hidden border border-slate-200 shrink-0 bg-nebi-navy"> 
+
+                <img src="${course.cover}" alt="" class="w-full h-full object-cover" /> 
+
+              </div> 
+
+              <div class="min-w-0 flex-grow"> 
+
+                <div class="flex flex-wrap items-center gap-1.5"> 
+
+                  <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${course.category === 'Clube do Livro' ? 'bg-amber-100 text-amber-800' : 'bg-sky-100 text-nebi-navy'}"> 
+
+                    ${escapeHtml(course.category)} 
+
+                  </span> 
+
+                  <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${isActive ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}"> 
+
+                    ${isActive ? 'Ativo' : 'Desativado'} 
+
+                  </span> 
+
+                  ${course.guidePdf ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800"><i class="fa-solid fa-file-pdf mr-0.5"></i>PDF</span>` : ''} 
+
+                </div> 
+
+                <h4 class="font-bold text-sm text-nebi-navy truncate mt-1">${escapeHtml(course.title)}</h4> 
+
+                <p class="text-[11px] text-slate-500 truncate"> 
+
+                  ${escapeHtml(formatScheduleSummary(course))} • ${teacherNames ? escapeHtml(teacherNames) : 'Sem professor'} 
+
+                </p> 
+
+              </div> 
+
+            </div> 
+
+  
+
+            <div class="flex items-center justify-between pt-2 border-t border-slate-200/70"> 
+
+              <button type="button" onclick="toggleCourseActive('${course.id}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition cursor-pointer inline-flex items-center gap-1.5 ${isActive ? 'bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100' : 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100'}"> 
+
+                <i class="fa-solid ${isActive ? 'fa-toggle-on text-emerald-600' : 'fa-toggle-off text-slate-400'} text-sm"></i> 
+
+                <span>${isActive ? 'Desativar no semestre' : 'Ativar no semestre'}</span> 
+
+              </button> 
+
+  
+
+              <div class="flex items-center gap-1.5"> 
+
+                <button type="button" onclick="editCourse('${course.id}')" title="Editar curso" class="p-2 rounded-xl bg-white border border-slate-200 text-nebi-navy hover:bg-nebi-navy hover:text-white transition cursor-pointer text-xs"> 
+
+                  <i class="fa-solid fa-pen"></i> 
+
+                </button> 
+
+                <button type="button" id="del-btn-${course.id}" onclick="deleteCourse('${course.id}')" title="Excluir curso" class="p-2 rounded-xl bg-red-50 border border-red-200 text-red-600 hover:bg-red-600 hover:text-white transition cursor-pointer text-xs"> 
+
+                  <i class="fa-regular fa-trash-can"></i> 
+
+                </button> 
+
+              </div> 
+
+            </div> 
+
+          </div> 
+
+        `; 
+
+      }).join(''); 
+
+    } 
+
+  
+
+    // ========================================================================= 
+
+    // GESTÃO DE PROFESSORES E CARGA EM MASSA (PLANILHA CSV) 
+
+    // ========================================================================= 
+
+    function downloadTeachersTemplateCSV() { 
+
+      const headers = 'nome_professor;numero_whatsapp;email;cursos_que_leciona'; 
+
+      const rows = [ 
+
+        'Pr. Carlos Eduardo Mendes;5511999991111;carlos.mendes@primeiraigrejamogi.org.br;Panorama do Antigo Testamento', 
+
+        'Pb. Marcos Antônio Oliveira;5511999992222;marcos.oliveira@primeiraigrejamogi.org.br;Fundamentos da Fé Cristã', 
+
+        'Profa. Helena Cristina Souza;5511999993333;helena.souza@primeiraigrejamogi.org.br;Clube do Livro: Cristianismo Puro e Simples' 
+
+      ]; 
+
+      const csvContent = '\uFEFF' + [headers, ...rows].join('\n'); 
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' }); 
+
+      const url = URL.createObjectURL(blob); 
+
+      const a = document.createElement('a'); 
+
+      a.href = url; 
+
+      a.download = 'planilha-padrao-professores-nebi.csv'; 
+
+      document.body.appendChild(a); 
+
+      a.click(); 
+
+      document.body.removeChild(a); 
+
+      URL.revokeObjectURL(url); 
+
+      showToast('Planilha modelo (.csv) baixada com sucesso!', 'success'); 
+
+    } 
+
+  
+
+    function handleTeachersBulkUpload(event) { 
+
+      const file = event.target.files[0]; 
+
+      if (!file) return; 
+
+  
+
+      const reader = new FileReader(); 
+
+      reader.onload = async function(e) { 
+
+        try { 
+
+          const text = e.target.result.replace(/^\uFEFF/, ''); 
+
+          const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean); 
+
+          if (lines.length < 2) { 
+
+            showToast('A planilha está vazia ou contém apenas o cabeçalho.', 'error'); 
+
+            return; 
+
+          } 
+
+  
+
+          const separator = lines[0].includes(';') ? ';' : ','; 
+
+          const headerCols = lines[0].split(separator).map(h => h.trim().toLowerCase()); 
+
+          const hasLegacySeqCol = headerCols[0].includes('seq') || headerCols[0].includes('numero_sequencial') || headerCols[0].includes('número'); 
+
+          let importedCount = 0; 
+
+  
+
+          for (let i = 1; i < lines.length; i++) { 
+
+            const cols = lines[i].split(separator).map(c => c.trim().replace(/^"|"$/g, '')); 
+
+            const offset = hasLegacySeqCol ? 1 : 0; 
+
+            const name = cols[offset] || ''; 
+
+            if (!name) continue; 
+
+  
+
+            const whatsapp = (cols[offset + 1] || '').replace(/\D/g, ''); 
+
+            const email = cols[offset + 2] || ''; 
+
+            const coursesTaught = cols[offset + 3] || ''; 
+
+  
+
+            const teacherObj = { 
+
+              id: `prof-${Date.now()}-${i}`, 
+
+              name, 
+
+              whatsapp, 
+
+              email, 
+
+              coursesTaught 
+
+            }; 
+
+  
+
+            teachers.push(teacherObj); 
+
+            await saveTeacherToCloud(teacherObj); 
+
+            importedCount++; 
+
+          } 
+
+  
+
+          sortTeachersAlphabetically(teachers); 
+
+          populateTeacherSelect(); 
+
+          renderAdminTeachersList(); 
+
+          renderCoursesGrid(); 
+
+          showToast(`${importedCount} professor(es) importado(s) com sucesso!`, 'success'); 
+
+        } catch (err) { 
+
+          console.error(err); 
+
+          showToast('Erro ao processar a planilha. Verifique o formato CSV.', 'error'); 
+
+        } 
+
+        event.target.value = ''; 
+
+      }; 
+
+      reader.readAsText(file, 'UTF-8'); 
+
+    } 
+
+  
+
+    function resetTeacherForm() { 
+
+      document.getElementById('teacher-form').reset(); 
+
+      document.getElementById('teacher-id').value = ''; 
+
+      document.getElementById('teacher-form-heading').textContent = 'Cadastrar Professor Individual'; 
+
+      document.getElementById('cancel-teacher-edit-btn').classList.add('hidden'); 
+
+    } 
+
+  
+
+    async function saveTeacher(event) { 
+
+      event.preventDefault(); 
+
+      const id = document.getElementById('teacher-id').value; 
+
+      const name = document.getElementById('teacher-name').value.trim(); 
+
+      const whatsapp = document.getElementById('teacher-whatsapp').value.replace(/\D/g, ''); 
+
+      const email = document.getElementById('teacher-email').value.trim(); 
+
+      const coursesTaught = document.getElementById('teacher-courses-text').value.trim(); 
+
+  
+
+      const teacherObj = { 
+
+        id: id || ('prof-' + Date.now()), 
+
+        name, 
+
+        whatsapp, 
+
+        email, 
+
+        coursesTaught 
+
+      }; 
+
+  
+
+      if (id) { 
+
+        const idx = teachers.findIndex(t => t.id === id); 
+
+        if (idx !== -1) teachers[idx] = teacherObj; 
+
+        showToast('Dados do professor atualizados!', 'success'); 
+
+      } else { 
+
+        teachers.push(teacherObj); 
+
+        showToast('Professor cadastrado com sucesso!', 'success'); 
+
+      } 
+
+  
+
+      sortTeachersAlphabetically(teachers); 
+
+      await saveTeacherToCloud(teacherObj); 
+
+      populateTeacherSelect(); 
+
+      renderAdminTeachersList(); 
+
+      renderCoursesGrid(); 
+
+      resetTeacherForm(); 
+
+    } 
+
+  
+
+    function editTeacher(teacherId) { 
+
+      const t = getTeacherById(teacherId); 
+
+      if (!t) return; 
+
+      document.getElementById('teacher-id').value = t.id; 
+
+      document.getElementById('teacher-name').value = t.name; 
+
+      document.getElementById('teacher-whatsapp').value = t.whatsapp; 
+
+      document.getElementById('teacher-email').value = t.email; 
+
+      document.getElementById('teacher-courses-text').value = t.coursesTaught || ''; 
+
+      document.getElementById('teacher-form-heading').textContent = 'Editando: ' + t.name; 
+
+      document.getElementById('cancel-teacher-edit-btn').classList.remove('hidden'); 
+
+    } 
+
+  
+
+    async function deleteTeacher(teacherId) { 
+
+      teachers = teachers.filter(t => t.id !== teacherId); 
+
+      await deleteTeacherFromCloud(teacherId); 
+
+      populateTeacherSelect(); 
+
+      renderAdminTeachersList(); 
+
+      renderCoursesGrid(); 
+
+      showToast('Professor removido da lista.', 'info'); 
+
+    } 
+
+  
+
+    function renderAdminTeachersList() { 
+
+      const container = document.getElementById('admin-teachers-list'); 
+
+      document.getElementById('admin-teachers-total').textContent = teachers.length; 
+
+  
+
+      if (teachers.length === 0) { 
+
+        container.innerHTML = `<div class="text-center py-8 text-sm text-slate-500">Nenhum professor cadastrado.</div>`; 
+
+        return; 
+
+      } 
+
+  
+
+      const sortedTeachers = sortTeachersAlphabetically([...teachers]); 
+
+  
+
+      container.innerHTML = sortedTeachers.map(t => ` 
+
+        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white transition"> 
+
+          <div class="min-w-0"> 
+
+            <h4 class="font-bold text-sm text-nebi-navy truncate">${escapeHtml(t.name)}</h4> 
+
+            <p class="text-xs text-slate-600 mt-1"> 
+
+              <i class="fa-brands fa-whatsapp text-emerald-600 mr-1"></i>${escapeHtml(t.whatsapp)} • 
+
+              <i class="fa-regular fa-envelope text-nebi-gold mx-1"></i>${escapeHtml(t.email)} 
+
+            </p> 
+
+            ${t.coursesTaught ? `<p class="text-[11px] text-slate-500 mt-0.5 truncate"><strong>Cursos:</strong> ${escapeHtml(t.coursesTaught)}</p>` : ''} 
+
+          </div> 
+
+          <div class="flex items-center gap-1.5 shrink-0"> 
+
+            <button type="button" onclick="editTeacher('${t.id}')" class="p-2 rounded-xl bg-white border border-slate-200 text-nebi-navy hover:bg-nebi-navy hover:text-white transition cursor-pointer text-xs" title="Editar"> 
+
+              <i class="fa-solid fa-pen"></i> 
+
+            </button> 
+
+            <button type="button" onclick="deleteTeacher('${t.id}')" class="p-2 rounded-xl bg-red-50 border border-red-200 text-red-600 hover:bg-red-600 hover:text-white transition cursor-pointer text-xs" title="Excluir"> 
+
+              <i class="fa-regular fa-trash-can"></i> 
+
+            </button> 
+
+          </div> 
+
+        </div> 
+
+      `).join(''); 
+
+    } 
+
+  
+
+    // ========================================================================= 
+
+    // CONFIGURAÇÕES INSTITUCIONAIS, SENHA E BACKUP JSON 
+
+    // ========================================================================= 
+
+    function populateSettingsForm() { 
+
+      document.getElementById('set-welcome').value = siteSettings.welcomeText || ''; 
+
+      document.getElementById('set-phone').value = siteSettings.phone || ''; 
+
+      document.getElementById('set-whatsapp').value = siteSettings.whatsapp || ''; 
+
+      document.getElementById('set-email').value = siteSettings.email || ''; 
+
+      document.getElementById('set-hours').value = siteSettings.hours || ''; 
+
+      document.getElementById('set-address').value = siteSettings.address || ''; 
+
+      document.getElementById('set-instagram').value = siteSettings.instagram || ''; 
+
+      document.getElementById('set-youtube').value = siteSettings.youtube || ''; 
+
+    } 
+
+  
+
+    async function saveSiteSettings(event) { 
+
+      event.preventDefault(); 
+
+      siteSettings = { 
+
+        ...siteSettings, 
+
+        welcomeText: document.getElementById('set-welcome').value.trim(), 
+
+        phone: document.getElementById('set-phone').value.trim(), 
+
+        whatsapp: document.getElementById('set-whatsapp').value.trim(), 
+
+        email: document.getElementById('set-email').value.trim(), 
+
+        hours: document.getElementById('set-hours').value.trim(), 
+
+        address: document.getElementById('set-address').value.trim(), 
+
+        instagram: document.getElementById('set-instagram').value.trim(), 
+
+        youtube: document.getElementById('set-youtube').value.trim(), 
+
+      }; 
+
+      await saveSettingsToCloud(siteSettings); 
+
+      applySettingsToUI(); 
+
+      showToast('Informações institucionais e de contato atualizadas!', 'success'); 
+
+    } 
+
+  
+
+    async function changeAdminPassword(event) { 
+
+      event.preventDefault(); 
+
+      const p1 = document.getElementById('new-admin-pass').value; 
+
+      const p2 = document.getElementById('confirm-admin-pass').value; 
+
+  
+
+      if (p1 !== p2) { 
+
+        showToast('As senhas digitadas não coincidem.', 'error'); 
+
+        return; 
+
+      } 
+
+  
+
+      siteSettings.adminPassword = p1; 
+
+      await saveSettingsToCloud(siteSettings); 
+
+      document.getElementById('new-admin-pass').value = ''; 
+
+      document.getElementById('confirm-admin-pass').value = ''; 
+
+      showToast('Senha administrativa alterada com sucesso!', 'success'); 
+
+    } 
+
+  
+
+    function exportBackupJSON() { 
+
+      const payload = { 
+
+        exportedAt: new Date().toISOString(), 
+
+        organization: 'NEBI - Primeira Igreja em Mogi das Cruzes', 
+
+        courses, 
+
+        teachers, 
+
+        siteSettings 
+
+      }; 
+
+  
+
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }); 
+
+      const url = URL.createObjectURL(blob); 
+
+      const a = document.createElement('a'); 
+
+      const dateStr = new Date().toISOString().slice(0, 10); 
+
+      a.href = url; 
+
+      a.download = `backup-portfolionebi-${dateStr}.json`; 
+
+      document.body.appendChild(a); 
+
+      a.click(); 
+
+      document.body.removeChild(a); 
+
+      URL.revokeObjectURL(url); 
+
+  
+
+      showToast('Backup (.json) baixado com sucesso!', 'success'); 
+
+    } 
+
+  
+
+    function importBackupJSON(event) { 
+
+      const file = event.target.files[0]; 
+
+      if (!file) return; 
+
+  
+
+      const reader = new FileReader(); 
+
+      reader.onload = async function(e) { 
+
+        try { 
+
+          const data = JSON.parse(e.target.result); 
+
+          if (Array.isArray(data.teachers)) { 
+
+            teachers = data.teachers; 
+
+            for (const t of teachers) await saveTeacherToCloud(t); 
+
+          } 
+
+          if (Array.isArray(data.courses)) { 
+
+            courses = data.courses; 
+
+            for (const c of courses) await saveCourseToCloud(c); 
+
+          } 
+
+          if (data.siteSettings && typeof data.siteSettings === 'object') { 
+
+            siteSettings = { ...DEFAULT_SETTINGS, ...data.siteSettings }; 
+
+            await saveSettingsToCloud(siteSettings); 
+
+          } 
+
+          applySettingsToUI(); 
+
+          populateTeacherSelect(); 
+
+          renderCoursesGrid(); 
+
+          renderAdminCoursesList(); 
+
+          renderAdminTeachersList(); 
+
+          populateSettingsForm(); 
+
+          showToast('Backup importado e sincronizado com sucesso!', 'success'); 
+
+        } catch (err) { 
+
+          showToast('Arquivo JSON inválido ou corrompido.', 'error'); 
+
+        } 
+
+        event.target.value = ''; 
+
+      }; 
+
+      reader.readAsText(file); 
+
+    } 
+
+  
+
+    async function restoreDefaultDemoData() { 
+
+      teachers = [...DEFAULT_TEACHERS]; 
+
+      courses = [...DEFAULT_COURSES]; 
+
+      siteSettings = { ...DEFAULT_SETTINGS }; 
+
+      for (const t of teachers) await saveTeacherToCloud(t); 
+
+      for (const c of courses) await saveCourseToCloud(c); 
+
+      await saveSettingsToCloud(siteSettings); 
+
+      applySettingsToUI(); 
+
+      populateTeacherSelect(); 
+
+      renderCoursesGrid(); 
+
+      renderAdminCoursesList(); 
+
+      renderAdminTeachersList(); 
+
+      populateSettingsForm(); 
+
+      resetCourseForm(); 
+
+      showToast('Dados iniciais restaurados com sucesso.', 'info'); 
+
+    } 
+
+  
+
+    // ========================================================================= 
+
+    // UTILITÁRIOS 
+
+    // ========================================================================= 
+
+    function showToast(message, type = 'info') { 
+
+      const container = document.getElementById('toast-container'); 
+
+      const toast = document.createElement('div'); 
+
+      const styles = { 
+
+        success: 'bg-emerald-700 text-white border-emerald-600', 
+
+        error: 'bg-red-700 text-white border-red-600', 
+
+        info: 'bg-nebi-navy text-white border-nebi-gold/40' 
+
+      }; 
+
+      const icons = { 
+
+        success: 'fa-circle-check', 
+
+        error: 'fa-circle-exclamation', 
+
+        info: 'fa-circle-info' 
+
+      }; 
+
+      toast.className = `speech-bubble-anim pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl shadow-xl border text-sm font-medium max-w-sm ${styles[type] || styles.info}`; 
+
+      toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base"></i><span>${escapeHtml(message)}</span>`; 
+
+      container.appendChild(toast); 
+
+      setTimeout(() => { 
+
+        toast.style.opacity = '0'; 
+
+        toast.style.transform = 'translateY(8px)'; 
+
+        toast.style.transition = 'all 0.25s ease'; 
+
+        setTimeout(() => toast.remove(), 260); 
+
+      }, 3600); 
+
+    } 
+
+  
+
+    function escapeHtml(str) { 
+
+      if (!str) return ''; 
+
+      return String(str) 
+
+        .replace(/&/g, '&amp;') 
+
+        .replace(/</g, '&lt;') 
+
+        .replace(/>/g, '&gt;') 
+
+        .replace(/"/g, '&quot;') 
+
+        .replace(/'/g, '&#039;'); 
+
+    } 
+
+  
+
+    // Exposição global dos handlers 
+
+    Object.assign(window, { 
+
+      setCategoryFilter, 
+
+      handleSearch, 
+
+      clearSearch, 
+
+      resetFilters, 
+
+      openCourseBubble, 
+
+      closeCourseBubble, 
+
+      openAdminGate, 
+
+      closeAdminLogin, 
+
+      togglePasswordVisibility, 
+
+      handleAdminLogin, 
+
+      logoutAdmin, 
+
+      openAdminPanel, 
+
+      closeAdminPanel, 
+
+      switchAdminTab, 
+
+      addTeacherToCourse, 
+
+      removeTeacherFromCourse, 
+
+      addScheduleSlot, 
+
+      removeScheduleSlot, 
+
+      handleCoursePdfUpload, 
+
+      handleCoursePdfUrlInput, 
+
+      clearCoursePdf, 
+
+      handleCoverFileUpload, 
+
+      handleCoverUrlInput, 
+
+      updateShortDescCounter, 
+
+      resetCourseForm, 
+
+      saveCourse, 
+
+      editCourse, 
+
+      toggleCourseActive, 
+
+      deleteCourse, 
+
+      downloadTeachersTemplateCSV, 
+
+      handleTeachersBulkUpload, 
+
+      resetTeacherForm, 
+
+      saveTeacher, 
+
+      editTeacher, 
+
+      deleteTeacher, 
+
+      saveSiteSettings, 
+
+      changeAdminPassword, 
+
+      exportBackupJSON, 
+
+      importBackupJSON, 
+
+      restoreDefaultDemoData 
+
+    }); 
+
+  </script> 
+
+</body> 
+
+</html> 
