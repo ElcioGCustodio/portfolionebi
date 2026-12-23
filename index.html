@@ -72,7 +72,7 @@
 
   <!-- Marca d'água discreta de versão e data de publicação (Canto Superior Direito) -->
   <div id="version-watermark" aria-label="Versão e data de publicação" class="fixed top-2 right-3 z-[60] pointer-events-none select-none font-mono text-[10px] sm:text-[11px] tracking-wider text-white/45 bg-nebi-navy/35 backdrop-blur-[1px] px-2 py-0.5 rounded-md border border-white/10">
-    V0.0_22.12.2026
+    V0.2_22.12.2026_SUPABASE
   </div>
 
   <!-- Notificações Toast -->
@@ -270,7 +270,6 @@
           </div>
         </div>
 
-        <!-- Botões de WhatsApp (Professores e/ou Secretaria conforme opção do curso) -->
         <div id="bubble-teachers-whatsapp-list" class="flex flex-wrap items-center gap-2 pb-4"></div>
 
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-2 border-t border-slate-100">
@@ -428,7 +427,6 @@
   <div id="admin-panel-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-2 sm:p-5 overflow-y-auto">
     <div class="bg-white w-full max-w-6xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[94vh]">
 
-      <!-- Cabeçalho do Painel Admin -->
       <div class="bg-nebi-navy text-white px-6 py-4 flex flex-wrap items-center justify-between gap-4 shrink-0">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-nebi-gold text-nebi-navy flex items-center justify-center font-bold">
@@ -436,7 +434,7 @@
           </div>
           <div>
             <h2 class="font-serif text-lg sm:text-xl font-bold">Painel Administrativo — PORTFOLIONEBI</h2>
-            <p class="text-xs text-slate-300">Gestão de cursos do semestre, professores, carga em massa e contatos • <span class="font-mono text-amber-300">V0.0_22.12.2026</span></p>
+            <p class="text-xs text-slate-300">Gestão de cursos, capas, guias PDF (Supabase Storage) e contatos • <span class="font-mono text-amber-300">V0.2_22.12.2026_SUPABASE</span></p>
           </div>
         </div>
 
@@ -450,7 +448,6 @@
         </div>
       </div>
 
-      <!-- Abas do Painel -->
       <div class="bg-slate-100 px-4 sm:px-6 pt-3 border-b border-slate-200 flex flex-wrap gap-1.5 sm:gap-2 shrink-0">
         <button onclick="switchAdminTab('courses')" id="tab-btn-courses" class="admin-tab-btn px-3.5 sm:px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold bg-white text-nebi-navy border-t border-x border-slate-200 -mb-px cursor-pointer">
           <i class="fa-solid fa-book-open mr-1.5 text-nebi-gold"></i>Cursos &amp; Semestre
@@ -466,15 +463,10 @@
         </button>
       </div>
 
-      <!-- Conteúdo Rolável -->
       <div class="p-4 sm:p-6 overflow-y-auto flex-grow bg-slate-50/60">
 
-        <!-- =============================================================== -->
-        <!-- ABA 1: CURSOS E CLUBES DO LIVRO                                 -->
-        <!-- =============================================================== -->
+        <!-- ABA 1: CURSOS -->
         <div id="admin-tab-courses" class="admin-tab-content space-y-6">
-
-          <!-- Bloco de Carga em Massa de Cursos via CSV -->
           <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-3 border-b border-slate-100">
               <div>
@@ -500,20 +492,18 @@
               </div>
             </div>
             <p class="text-[11px] text-slate-500 mt-2.5">
-              Colunas esperadas: <code>titulo</code>, <code>categoria</code>, <code>modalidade</code>, <code>acesso</code>, <code>aulas</code>, <code>dias_horarios</code> (ex: <code>Domingo às 09h00 | Quarta-feira às 19h30</code>), <code>professores</code> (separados por <code>|</code>), <code>descricao_curta</code>, <code>descricao_completa</code>, <code>link_inscricao</code>, <code>contato_secretaria</code> (<code>sim</code>/<code>nao</code>), <code>ativo</code> (<code>sim</code>/<code>nao</code>).
+              Colunas esperadas: <code>titulo</code>, <code>categoria</code>, <code>modalidade</code>, <code>acesso</code>, <code>aulas</code>, <code>dias_horarios</code>, <code>professores</code>, <code>descricao_curta</code>, <code>descricao_completa</code>, <code>link_inscricao</code>, <code>contato_secretaria</code>, <code>ativo</code>.
             </p>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-            <!-- Formulário de Cadastro / Edição (7 colunas) -->
             <div class="lg:col-span-7 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
                 <h3 id="form-course-heading" class="font-serif text-lg font-bold text-nebi-navy">
                   Adicionar Novo Curso / Clube do Livro
                 </h3>
                 <div class="flex items-center gap-2">
-                  <button type="button" onclick="resetCourseForm()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer inline-flex items-center gap-1.5" title="Limpar todos os campos editáveis">
+                  <button type="button" onclick="resetCourseForm()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer inline-flex items-center gap-1.5">
                     <i class="fa-solid fa-eraser text-nebi-goldHover"></i>
                     <span>Limpar Campos</span>
                   </button>
@@ -526,13 +516,11 @@
               <form id="course-admin-form" onsubmit="saveCourse(event)" class="space-y-4">
                 <input type="hidden" id="course-id" />
 
-                <!-- Linha 1: Título e Categoria -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label for="course-title" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Título do Curso / Livro *</label>
                     <input type="text" id="course-title" required placeholder="Ex: Panorama do Antigo Testamento" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" />
                   </div>
-
                   <div>
                     <label for="course-category" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Categoria *</label>
                     <select id="course-category" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-nebi-gold outline-none">
@@ -544,7 +532,6 @@
                   </div>
                 </div>
 
-                <!-- Linha 2: Modalidade, Investimento e Número de Aulas -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
                     <label for="course-modality" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Modalidade *</label>
@@ -554,7 +541,6 @@
                       <option value="Plataforma NEBI">Plataforma NEBI</option>
                     </select>
                   </div>
-
                   <div>
                     <label for="course-access-type" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Acesso / Investimento *</label>
                     <select id="course-access-type" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-nebi-gold outline-none">
@@ -562,26 +548,14 @@
                       <option value="Pago">Pago</option>
                     </select>
                   </div>
-
                   <div>
                     <label for="course-lessons" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Número de Aulas *</label>
                     <select id="course-lessons" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-nebi-gold outline-none">
-                      <option value="4">4 aulas</option>
-                      <option value="5">5 aulas</option>
-                      <option value="6">6 aulas</option>
-                      <option value="7">7 aulas</option>
-                      <option value="8" selected>8 aulas</option>
-                      <option value="9">9 aulas</option>
-                      <option value="10">10 aulas</option>
-                      <option value="11">11 aulas</option>
-                      <option value="12">12 aulas</option>
-                      <option value="13">13 aulas</option>
-                      <option value="14">14 aulas</option>
+                      <option value="4">4 aulas</option><option value="5">5 aulas</option><option value="6">6 aulas</option><option value="7">7 aulas</option><option value="8" selected>8 aulas</option><option value="9">9 aulas</option><option value="10">10 aulas</option><option value="11">11 aulas</option><option value="12">12 aulas</option><option value="13">13 aulas</option><option value="14">14 aulas</option>
                     </select>
                   </div>
                 </div>
 
-                <!-- Linha 3: Múltiplas Datas / Dias da Semana e Horários -->
                 <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-2.5">
                   <div class="flex items-center justify-between">
                     <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide">
@@ -589,78 +563,52 @@
                     </label>
                     <span class="text-[11px] text-slate-500">Adicione uma ou mais turmas/horários</span>
                   </div>
-
                   <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
                     <div class="sm:col-span-5">
                       <select id="schedule-weekday-picker" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:ring-2 focus:ring-nebi-gold outline-none">
-                        <option value="Domingo">Domingo</option>
-                        <option value="Segunda-feira">Segunda-feira</option>
-                        <option value="Terça-feira">Terça-feira</option>
-                        <option value="Quarta-feira">Quarta-feira</option>
-                        <option value="Quinta-feira">Quinta-feira</option>
-                        <option value="Sexta-feira">Sexta-feira</option>
-                        <option value="Sábado">Sábado</option>
-                        <option value="Acesso Livre (Plataforma)">Acesso Livre (Plataforma)</option>
+                        <option value="Domingo">Domingo</option><option value="Segunda-feira">Segunda-feira</option><option value="Terça-feira">Terça-feira</option><option value="Quarta-feira">Quarta-feira</option><option value="Quinta-feira">Quinta-feira</option><option value="Sexta-feira">Sexta-feira</option><option value="Sábado">Sábado</option><option value="Acesso Livre (Plataforma)">Acesso Livre (Plataforma)</option>
                       </select>
                     </div>
                     <div class="sm:col-span-4">
                       <select id="schedule-time-picker" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:ring-2 focus:ring-nebi-gold outline-none">
-                        <option value="08h00">08h00</option>
-                        <option value="09h00" selected>09h00</option>
-                        <option value="10h30">10h30</option>
-                        <option value="14h00">14h00</option>
-                        <option value="16h00">16h00</option>
-                        <option value="19h00">19h00</option>
-                        <option value="19h30">19h30</option>
-                        <option value="20h00">20h00</option>
-                        <option value="Horário Flexível">Horário Flexível</option>
+                        <option value="08h00">08h00</option><option value="09h00" selected>09h00</option><option value="10h30">10h30</option><option value="14h00">14h00</option><option value="16h00">16h00</option><option value="19h00">19h00</option><option value="19h30">19h30</option><option value="20h00">20h00</option><option value="Horário Flexível">Horário Flexível</option>
                       </select>
                     </div>
                     <div class="sm:col-span-3">
                       <button type="button" onclick="addScheduleSlot()" class="w-full py-2 px-3 rounded-xl bg-nebi-navy hover:bg-nebi-navyLight text-white text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1">
-                        <i class="fa-solid fa-plus"></i>
-                        <span>Adicionar</span>
+                        <i class="fa-solid fa-plus"></i><span>Adicionar</span>
                       </button>
                     </div>
                   </div>
-
                   <div id="selected-schedules-list" class="flex flex-wrap gap-1.5 pt-1"></div>
                 </div>
 
-                <!-- Linha 4: Múltiplos Professores Responsáveis -->
                 <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-2.5">
                   <div class="flex items-center justify-between">
                     <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide">
                       <i class="fa-solid fa-chalkboard-user text-nebi-gold mr-1"></i>Professores Responsáveis
                     </label>
-                    <button type="button" onclick="switchAdminTab('teachers')" class="text-[11px] text-nebi-goldHover hover:underline font-medium cursor-pointer">
-                      + Gerenciar professores
-                    </button>
+                    <button type="button" onclick="switchAdminTab('teachers')" class="text-[11px] text-nebi-goldHover hover:underline font-medium cursor-pointer">+ Gerenciar professores</button>
                   </div>
-
                   <div class="flex flex-col sm:flex-row gap-2">
                     <select id="course-teacher-picker" class="flex-grow px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:ring-2 focus:ring-nebi-gold outline-none">
                       <option value="">Selecione um professor (ordem alfabética)...</option>
                     </select>
                     <button type="button" onclick="addTeacherToCourse()" class="px-4 py-2 rounded-xl bg-nebi-navy hover:bg-nebi-navyLight text-white text-xs font-semibold transition cursor-pointer inline-flex items-center justify-center gap-1.5 shrink-0">
-                      <i class="fa-solid fa-user-plus"></i>
-                      <span>Atribuir Professor</span>
+                      <i class="fa-solid fa-user-plus"></i><span>Atribuir Professor</span>
                     </button>
                   </div>
-
                   <div id="selected-teachers-list" class="flex flex-wrap gap-1.5 pt-1"></div>
                 </div>
 
-                <!-- Opção explícita: Usar WhatsApp da Secretaria como forma de contato deste curso -->
                 <div class="bg-emerald-50/70 p-3.5 rounded-2xl border border-emerald-200 flex items-start gap-3">
                   <input type="checkbox" id="course-use-secretariat-wa" class="mt-0.5 w-4 h-4 rounded border-emerald-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer" />
                   <label for="course-use-secretariat-wa" class="text-xs text-slate-700 cursor-pointer select-none leading-relaxed">
                     <span class="font-bold text-emerald-900 block"><i class="fa-brands fa-whatsapp text-emerald-600 mr-1"></i>Usar WhatsApp da Secretaria como forma de contato neste curso</span>
-                    Quando marcado, o botão do <strong>WhatsApp da Secretaria NEBI</strong> será exibido diretamente no balão do curso (mesmo que haja professores com WhatsApp). Se desmarcado, a Secretaria continuará atuando automaticamente como fallback caso nenhum professor vinculado tenha WhatsApp ativo.
+                    Exibe o botão da Secretaria no balão do curso.
                   </label>
                 </div>
 
-                <!-- Oferta no Semestre Vigente -->
                 <div>
                   <label for="course-active" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Oferta no Semestre Vigente *</label>
                   <select id="course-active" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-nebi-gold outline-none">
@@ -669,28 +617,24 @@
                   </select>
                 </div>
 
-                <!-- Breve Descritivo (1000 caracteres) -->
                 <div>
                   <div class="flex items-center justify-between mb-1">
-                    <label for="course-short-desc" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide">Informações Descritivas do Curso (exibidas no card) *</label>
+                    <label for="course-short-desc" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide">Informações Descritivas do Curso (card) *</label>
                     <span id="short-desc-counter" class="text-[11px] font-medium text-slate-500">0 / 1000</span>
                   </div>
-                  <textarea id="course-short-desc" rows="3" required maxlength="1000" oninput="updateShortDescCounter()" placeholder="Resumo descritivo do curso exibido no card do portfólio (máx. 1000 caracteres)..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none"></textarea>
+                  <textarea id="course-short-desc" rows="3" required maxlength="1000" oninput="updateShortDescCounter()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none"></textarea>
                 </div>
 
-                <!-- Descrição Completa -->
                 <div>
-                  <label for="course-full-desc" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Descrição Completa / Ementa (exibida no balão de texto ao clicar) *</label>
-                  <textarea id="course-full-desc" rows="4" required placeholder="Ementa completa, objetivos do curso, livro adotado e orientações aos pretendentes..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none"></textarea>
+                  <label for="course-full-desc" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Descrição Completa / Ementa *</label>
+                  <textarea id="course-full-desc" rows="4" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none"></textarea>
                 </div>
 
-                <!-- Link de Inscrição -->
                 <div>
                   <label for="course-link" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Link do Formulário de Inscrição *</label>
                   <input type="url" id="course-link" required placeholder="https://forms.gle/..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" />
                 </div>
 
-                <!-- Guia do Curso em PDF (*.pdf) -->
                 <div class="bg-rose-50/50 p-4 rounded-2xl border border-rose-200/80 space-y-2.5">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide">
@@ -698,62 +642,46 @@
                     </label>
                     <span id="course-pdf-status" class="text-[11px] font-medium text-slate-500">Nenhum PDF anexado</span>
                   </div>
-
                   <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
                     <label class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-semibold transition cursor-pointer shrink-0">
-                      <i class="fa-solid fa-paperclip"></i>
-                      <span>Anexar Arquivo *.pdf</span>
+                      <i class="fa-solid fa-paperclip"></i><span>Anexar Arquivo *.pdf</span>
                       <input type="file" id="course-pdf-file" accept=".pdf,application/pdf" onchange="handleCoursePdfUpload(event)" class="hidden" />
                     </label>
-                    <input type="url" id="course-pdf-url" oninput="handleCoursePdfUrlInput(this.value)" placeholder="Ou cole o link direto para o PDF da guia..." class="flex-grow px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-nebi-gold outline-none" />
-                    <button type="button" id="remove-pdf-btn" onclick="clearCoursePdf()" class="hidden px-3 py-2 rounded-xl border border-rose-200 bg-white text-rose-600 hover:bg-rose-100 text-xs font-medium cursor-pointer">
-                      Remover PDF
-                    </button>
+                    <input type="url" id="course-pdf-url" oninput="handleCoursePdfUrlInput(this.value)" placeholder="Ou cole o link direto para o PDF..." class="flex-grow px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-nebi-gold outline-none" />
+                    <button type="button" id="remove-pdf-btn" onclick="clearCoursePdf()" class="hidden px-3 py-2 rounded-xl border border-rose-200 bg-white text-rose-600 hover:bg-rose-100 text-xs font-medium cursor-pointer">Remover PDF</button>
                   </div>
                 </div>
 
-                <!-- Capa 1920x1080 -->
                 <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide">Imagem de Capa (1920×1080 • 16:9)</label>
-                    <span class="text-[11px] font-medium text-slate-500">Suporta PNG, JPG ou WebP</span>
+                    <span class="text-[11px] font-medium text-slate-500">PNG, JPG ou WebP</span>
                   </div>
-
                   <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
                     <div class="w-full sm:w-44 aspect-video rounded-xl overflow-hidden border border-slate-300 bg-nebi-navy shrink-0 shadow-xs">
                       <img id="course-cover-preview" src="" alt="Prévia da Capa" class="w-full h-full object-cover" />
                     </div>
-
                     <div class="w-full space-y-2.5">
-                      <div>
-                        <label class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-nebi-navy text-white text-xs font-medium hover:bg-nebi-navyLight transition cursor-pointer">
-                          <i class="fa-solid fa-upload"></i>
-                          <span>Escolher arquivo PNG / Imagem</span>
-                          <input type="file" id="course-cover-file" accept=".png,image/png,image/jpeg,image/webp,image/*" onchange="handleCoverFileUpload(event)" class="hidden" />
-                        </label>
-                      </div>
-
-                      <div>
-                        <input type="text" id="course-cover-url" oninput="handleCoverUrlInput(this.value)" placeholder="Ou cole o link (URL) de uma imagem 16:9..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-nebi-gold outline-none" />
-                      </div>
+                      <label class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-nebi-navy text-white text-xs font-medium hover:bg-nebi-navyLight transition cursor-pointer">
+                        <i class="fa-solid fa-upload"></i><span>Escolher arquivo PNG / Imagem</span>
+                        <input type="file" id="course-cover-file" accept=".png,image/png,image/jpeg,image/webp,image/*" onchange="handleCoverFileUpload(event)" class="hidden" />
+                      </label>
+                      <input type="text" id="course-cover-url" oninput="handleCoverUrlInput(this.value)" placeholder="Ou cole o link (URL) de uma imagem 16:9..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-nebi-gold outline-none" />
                     </div>
                   </div>
                 </div>
 
                 <div class="pt-2 flex flex-wrap items-center justify-end gap-3">
                   <button type="button" onclick="resetCourseForm()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-100 transition cursor-pointer inline-flex items-center gap-1.5">
-                    <i class="fa-solid fa-eraser"></i>
-                    <span>Limpar Campos</span>
+                    <i class="fa-solid fa-eraser"></i><span>Limpar Campos</span>
                   </button>
                   <button type="submit" class="px-6 py-2.5 rounded-xl bg-nebi-gold hover:bg-nebi-goldHover text-white font-semibold text-sm shadow-md transition cursor-pointer flex items-center gap-2">
-                    <i class="fa-solid fa-check"></i>
-                    <span id="save-course-btn-text">Salvar Curso no Portfólio</span>
+                    <i class="fa-solid fa-check"></i><span id="save-course-btn-text">Salvar Curso no Portfólio</span>
                   </button>
                 </div>
               </form>
             </div>
 
-            <!-- Lista de Cursos Cadastrados com Ativação Rápida (5 colunas) -->
             <div class="lg:col-span-5 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm">
               <div class="flex items-center justify-between mb-2 pb-3 border-b border-slate-100">
                 <div>
@@ -762,121 +690,66 @@
                 </div>
                 <span id="admin-courses-total" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">0</span>
               </div>
-
               <div id="admin-courses-list" class="space-y-3 max-h-[820px] overflow-y-auto pr-1 mt-3"></div>
             </div>
-
           </div>
         </div>
 
-        <!-- =============================================================== -->
-        <!-- ABA 2: PROFESSORES DO SEMESTRE & CARGA EM MASSA                 -->
-        <!-- =============================================================== -->
+        <!-- ABA 2: PROFESSORES -->
         <div id="admin-tab-teachers" class="admin-tab-content hidden space-y-6">
-
-          <!-- Bloco de Carga em Massa via Planilha CSV -->
           <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
               <div>
-                <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-nebi-goldHover mb-1">
-                  <i class="fa-solid fa-file-csv"></i>
-                  <span>Importação em Lote • Semestre Vigente</span>
-                </div>
                 <h3 class="font-serif text-lg font-bold text-nebi-navy">Carga em Massa de Professores</h3>
-                <p class="text-xs text-slate-600 mt-1">
-                  Importe a planilha padrão (<code>.csv</code>) com as colunas: <strong>nome do professor</strong>, <strong>número whatsapp</strong>, <strong>e-mail</strong> e <strong>cursos que leciona</strong>.
-                </p>
+                <p class="text-xs text-slate-600 mt-1">Importe CSV com: nome do professor, número whatsapp, e-mail e cursos que leciona.</p>
               </div>
-
               <div class="flex flex-wrap items-center gap-2.5 shrink-0">
                 <button type="button" onclick="downloadTeachersTemplateCSV()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-nebi-navy font-semibold text-xs border border-slate-300 transition cursor-pointer flex items-center gap-2">
-                  <i class="fa-solid fa-download text-nebi-gold"></i>
-                  <span>Baixar Planilha Modelo (.csv)</span>
+                  <i class="fa-solid fa-download text-nebi-gold"></i><span>Baixar Planilha Modelo (.csv)</span>
                 </button>
-
                 <label class="px-4 py-2.5 rounded-xl bg-nebi-gold hover:bg-nebi-goldHover text-white font-semibold text-xs shadow-sm transition cursor-pointer flex items-center gap-2">
-                  <i class="fa-solid fa-file-arrow-up"></i>
-                  <span>Carga em Massa (Importar Planilha)</span>
+                  <i class="fa-solid fa-file-arrow-up"></i><span>Carga em Massa (Importar Planilha)</span>
                   <input type="file" accept=".csv,.txt,text/csv" onchange="handleTeachersBulkUpload(event)" class="hidden" />
                 </label>
               </div>
             </div>
-
-            <div class="mt-4 overflow-x-auto">
-              <table class="w-full text-left border-collapse text-xs">
-                <thead>
-                  <tr class="bg-nebi-navy/5 text-nebi-navy border-b border-slate-200">
-                    <th class="py-2 px-3 font-semibold">nome do professor</th>
-                    <th class="py-2 px-3 font-semibold">número whatsapp</th>
-                    <th class="py-2 px-3 font-semibold">e-mail</th>
-                    <th class="py-2 px-3 font-semibold">cursos que leciona</th>
-                  </tr>
-                </thead>
-                <tbody class="text-slate-600 divide-y divide-slate-100">
-                  <tr>
-                    <td class="py-2 px-3">Pr. Carlos Eduardo Mendes</td>
-                    <td class="py-2 px-3 font-mono">5511999991111</td>
-                    <td class="py-2 px-3">carlos.mendes@primeiraigrejamogi.org.br</td>
-                    <td class="py-2 px-3">Panorama do Antigo Testamento</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-            <!-- Cadastro Manual de Professor (5 colunas) -->
             <div class="lg:col-span-5 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm">
               <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
                 <h3 id="teacher-form-heading" class="font-serif text-base font-bold text-nebi-navy">Cadastrar Professor Individual</h3>
-                <button type="button" id="cancel-teacher-edit-btn" onclick="resetTeacherForm()" class="hidden text-xs text-slate-500 hover:text-red-600 underline cursor-pointer">
-                  Cancelar
-                </button>
+                <button type="button" id="cancel-teacher-edit-btn" onclick="resetTeacherForm()" class="hidden text-xs text-slate-500 hover:text-red-600 underline cursor-pointer">Cancelar</button>
               </div>
-
               <form id="teacher-form" onsubmit="saveTeacher(event)" class="space-y-3.5">
                 <input type="hidden" id="teacher-id" />
-
                 <div>
                   <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Nome do Professor *</label>
-                  <input type="text" id="teacher-name" required placeholder="Ex: Prof. João Silva" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" />
+                  <input type="text" id="teacher-name" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" />
                 </div>
-
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Número WhatsApp (DDD + número)</label>
-                  <input type="text" id="teacher-whatsapp" placeholder="Ex: 5511999990000" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" />
+                  <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Número WhatsApp</label>
+                  <input type="text" id="teacher-whatsapp" placeholder="5511999990000" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" />
                 </div>
-
                 <div class="flex items-center gap-2.5 bg-slate-50 border border-slate-200 rounded-xl p-3">
                   <input type="checkbox" id="teacher-show-whatsapp" checked class="w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer" />
-                  <label for="teacher-show-whatsapp" class="text-xs font-medium text-slate-700 cursor-pointer select-none">
-                    Exibir botão de <strong>WhatsApp</strong> deste professor nos cursos
-                  </label>
+                  <label for="teacher-show-whatsapp" class="text-xs font-medium text-slate-700 cursor-pointer select-none">Exibir botão de WhatsApp deste professor</label>
                 </div>
-
                 <div>
                   <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">E-mail *</label>
-                  <input type="email" id="teacher-email" required placeholder="professor@email.com" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" />
+                  <input type="email" id="teacher-email" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" />
                 </div>
-
                 <div>
                   <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Cursos que leciona</label>
-                  <input type="text" id="teacher-courses-text" placeholder="Ex: Hermenêutica; Panorama do AT" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" />
+                  <input type="text" id="teacher-courses-text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" />
                 </div>
-
                 <div class="pt-2 flex justify-end gap-2">
-                  <button type="button" onclick="resetTeacherForm()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-medium hover:bg-slate-100 cursor-pointer">
-                    Limpar
-                  </button>
-                  <button type="submit" class="px-5 py-2 rounded-xl bg-nebi-navy hover:bg-nebi-navyLight text-white font-semibold text-xs shadow-sm cursor-pointer">
-                    Salvar Professor
-                  </button>
+                  <button type="button" onclick="resetTeacherForm()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-medium hover:bg-slate-100 cursor-pointer">Limpar</button>
+                  <button type="submit" class="px-5 py-2 rounded-xl bg-nebi-navy hover:bg-nebi-navyLight text-white font-semibold text-xs shadow-sm cursor-pointer">Salvar Professor</button>
                 </div>
               </form>
             </div>
 
-            <!-- Tabela de Professores Cadastrados (7 colunas) -->
             <div class="lg:col-span-7 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm">
               <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
                 <div>
@@ -885,75 +758,59 @@
                 </div>
                 <span id="admin-teachers-total" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">0</span>
               </div>
-
               <div id="admin-teachers-list" class="space-y-2.5 max-h-[460px] overflow-y-auto pr-1"></div>
             </div>
-
           </div>
         </div>
 
-        <!-- =============================================================== -->
-        <!-- ABA 3: CONTATO & INSTITUCIONAL                                  -->
-        <!-- =============================================================== -->
+        <!-- ABA 3: CONTATO -->
         <div id="admin-tab-contact" class="admin-tab-content hidden">
           <form onsubmit="saveSiteSettings(event)" class="max-w-3xl mx-auto bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-5">
             <div class="border-b border-slate-100 pb-3">
               <h3 class="font-serif text-lg font-bold text-nebi-navy">Informações Institucionais e de Contato</h3>
-              <p class="text-xs text-slate-500">Atualize os dados exibidos no cabeçalho e no rodapé da página pública.</p>
             </div>
-
             <div>
-              <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Texto de Boas-Vindas (Cabeçalho)</label>
+              <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Texto de Boas-Vindas</label>
               <textarea id="set-welcome" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none"></textarea>
             </div>
-
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Telefone / Secretaria</label>
                 <input type="text" id="set-phone" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" />
               </div>
-
               <div>
-                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Número de WhatsApp Secretaria (DDD + número)</label>
-                <input type="text" id="set-whatsapp" placeholder="5511999999999" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" />
+                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">WhatsApp Secretaria</label>
+                <input type="text" id="set-whatsapp" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" />
                 <div class="flex items-center gap-2 mt-2">
                   <input type="checkbox" id="set-show-whatsapp" checked class="w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer" />
-                  <label for="set-show-whatsapp" class="text-xs font-medium text-slate-600 cursor-pointer select-none">
-                    Exibir botão do WhatsApp da Secretaria no rodapé (sempre disponível nos cursos)
-                  </label>
+                  <label for="set-show-whatsapp" class="text-xs font-medium text-slate-600 cursor-pointer select-none">Exibir botão no rodapé</label>
                 </div>
               </div>
             </div>
-
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">E-mail Institucional</label>
                 <input type="email" id="set-email" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" />
               </div>
-
               <div>
-                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Horários de Atendimento / Aulas</label>
+                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Horários</label>
                 <input type="text" id="set-hours" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" />
               </div>
             </div>
-
             <div>
-              <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Endereço Completo</label>
+              <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Endereço</label>
               <input type="text" id="set-address" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" />
             </div>
-
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Link do Instagram</label>
+                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Instagram</label>
                 <input type="url" id="set-instagram" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" />
               </div>
-
               <div>
-                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Link do YouTube</label>
+                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">YouTube</label>
                 <input type="url" id="set-youtube" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" />
               </div>
             </div>
-
             <div class="pt-2 flex justify-end">
               <button type="submit" class="px-6 py-2.5 rounded-xl bg-nebi-navy hover:bg-nebi-navyLight text-white font-semibold text-sm shadow-md transition cursor-pointer">
                 <i class="fa-solid fa-floppy-disk mr-1.5"></i>Salvar Informações de Contato
@@ -962,58 +819,41 @@
           </form>
         </div>
 
-        <!-- =============================================================== -->
-        <!-- ABA 4: BACKUP, PUBLICAÇÃO VERCEL & SEGURANÇA                    -->
-        <!-- =============================================================== -->
+        <!-- ABA 4: BACKUP -->
         <div id="admin-tab-backup" class="admin-tab-content hidden">
           <div class="max-w-3xl mx-auto space-y-6">
-
             <form onsubmit="changeAdminPassword(event)" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
               <h3 class="font-serif text-lg font-bold text-nebi-navy">Segurança e Senha de Acesso</h3>
-              <p class="text-xs text-slate-500">Altere a senha utilizada pela equipe para acessar esta área administrativa.</p>
-
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Nova Senha</label>
-                  <input type="password" id="new-admin-pass" required minlength="4" placeholder="Mínimo 4 caracteres" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" />
+                  <input type="password" id="new-admin-pass" required minlength="4" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" />
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Confirmar Nova Senha</label>
-                  <input type="password" id="confirm-admin-pass" required minlength="4" placeholder="Repita a nova senha" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" />
+                  <input type="password" id="confirm-admin-pass" required minlength="4" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nebi-gold outline-none" />
                 </div>
               </div>
-
               <div class="flex justify-end">
-                <button type="submit" class="px-5 py-2.5 rounded-xl bg-nebi-navy hover:bg-nebi-navyLight text-white font-semibold text-sm transition cursor-pointer">
-                  Atualizar Senha
-                </button>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-nebi-navy hover:bg-nebi-navyLight text-white font-semibold text-sm transition cursor-pointer">Atualizar Senha</button>
               </div>
             </form>
 
             <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-              <h3 class="font-serif text-lg font-bold text-nebi-navy">Backup de Dados (Cursos, Professores e Contatos)</h3>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                Todos os cursos, professores e contatos são salvos localmente no navegador (modo offline) ou no banco em nuvem conectado à aplicação. Você pode baixar ou restaurar uma cópia completa em formato <code>.json</code>.
-              </p>
-
+              <h3 class="font-serif text-lg font-bold text-nebi-navy">Backup de Dados</h3>
               <div class="flex flex-wrap items-center gap-3 pt-2">
                 <button type="button" onclick="exportBackupJSON()" class="px-5 py-2.5 rounded-xl bg-nebi-gold hover:bg-nebi-goldHover text-white font-semibold text-sm shadow-sm transition cursor-pointer flex items-center gap-2">
-                  <i class="fa-solid fa-download"></i>
-                  <span>Exportar Dados (.json)</span>
+                  <i class="fa-solid fa-download"></i><span>Exportar Dados (.json)</span>
                 </button>
-
                 <label class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm border border-slate-300 transition cursor-pointer flex items-center gap-2">
-                  <i class="fa-solid fa-file-import"></i>
-                  <span>Importar Dados (.json)</span>
+                  <i class="fa-solid fa-file-import"></i><span>Importar Dados (.json)</span>
                   <input type="file" accept=".json,application/json" onchange="importBackupJSON(event)" class="hidden" />
                 </label>
-
                 <button type="button" onclick="restoreDefaultDemoData()" class="ml-auto px-4 py-2.5 rounded-xl text-xs font-medium text-red-600 hover:bg-red-50 border border-red-200 transition cursor-pointer">
                   Restaurar Dados Iniciais
                 </button>
               </div>
             </div>
-
           </div>
         </div>
 
@@ -1022,14 +862,32 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- SCRIPTS COMPLETOS (LOCAL + FIREBASE OPCIONAL)                         -->
+  <!-- SCRIPTS COMPLETOS (LOCALSTORAGE + SUPABASE DATABASE & STORAGE)        -->
   <!-- ===================================================================== -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-    const APP_VERSION = 'V0.0_22.12.2026';
+    // =====================================================================
+    // CONFIGURAÇÃO DO SUPABASE (Substitua SUPABASE_ANON_KEY pela chave anon/public eyJ...)
+    // =====================================================================
+    const SUPABASE_URL = "https://dmgtmjssvcyytaxlwtmw.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_SdNRH0lRtO8j7lC8FH22KQ_RPGOd7Yt";
+    const BUCKET_COVERS = "course-covers";
+    const BUCKET_GUIDES = "course-guides";
+
+    const hasSupabaseConfig =
+      typeof SUPABASE_URL === "string" &&
+      SUPABASE_URL.startsWith("https://") &&
+      !SUPABASE_URL.includes("SEU-PROJETO") &&
+      typeof SUPABASE_ANON_KEY === "string" &&
+      SUPABASE_ANON_KEY.trim().length > 20;
+      
+
+    const supabase = hasSupabaseConfig
+      ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
+    const APP_VERSION = 'V0.2_22.12.2026_SUPABASE';
 
     const COURSE_CATEGORIES = [
       { name: 'Teológico', icon: 'fa-scroll', subtitle: 'Aprofundamento bíblico, doutrinário e exegético nas Escrituras' },
@@ -1082,9 +940,11 @@
         shortDescription: 'Uma jornada cronológica e teológica pelos livros históricos, poéticos e proféticos do Antigo Testamento, compreendendo as alianças bíblicas e o plano redentor de Deus.',
         fullDescription: 'Este curso modular oferece uma visão panorâmica e conectada das Escrituras do Antigo Testamento, desde a Criação e os Patriarcas até o retorno do exílio e as promessas messiânicas.',
         cover: createIllustratedCover('Panorama do Antigo Testamento', 'Teológico • Da Criação às Promessas Messiânicas', '#0F2537', '#1E3A5F', '#C8963E', '📜'),
+        coverPath: '',
         registrationUrl: 'https://docs.google.com/forms',
         guidePdf: '',
-        guidePdfName: ''
+        guidePdfName: '',
+        guidePdfPath: ''
       },
       {
         id: 'curso-cristianismo-puro',
@@ -1100,9 +960,11 @@
         shortDescription: 'Leitura guiada e roda de conversa sobre a obra clássica de C. S. Lewis, explorando os fundamentos racionais e espirituais da fé cristã.',
         fullDescription: 'Um encontro semanal para debater os capítulos de Cristianismo Puro e Simples, tirando dúvidas e aplicando os princípios bíblicos no dia a dia.',
         cover: createIllustratedCover('Cristianismo Puro e Simples', 'Clube do Livro • Leitura Guiada', '#1A3A54', '#0F2537', '#C8963E', '📖'),
+        coverPath: '',
         registrationUrl: 'https://docs.google.com/forms',
         guidePdf: '',
-        guidePdfName: ''
+        guidePdfName: '',
+        guidePdfPath: ''
       }
     ];
 
@@ -1132,16 +994,12 @@
     let currentSearch = '';
     let isAdminAuthenticated = false;
     let currentCoverDataUrl = '';
+    let currentCoverStoragePath = '';
     let currentGuidePdfDataUrl = '';
     let currentGuidePdfName = '';
+    let currentGuidePdfStoragePath = '';
     let selectedCourseTeacherIds = [];
     let selectedCourseSchedules = [];
-
-    let db = null;
-    let auth = null;
-    let currentUser = null;
-    let cloudEnabled = false;
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'portfolionebi-pimc';
 
     function loadFromLocal(key, fallback) {
       try {
@@ -1163,104 +1021,36 @@
       }
     }
 
-    function normalizePhone(raw) {
-      const digits = String(raw || '').replace(/\D/g, '');
-      return digits.length >= 10 ? digits : '';
+    function sanitizeFileName(name = "arquivo") {
+      return name
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-zA-Z0-9._-]/g, "_")
+        .toLowerCase();
     }
 
-    function resolveCourseWhatsAppContacts(course, assignedTeachers = []) {
-      const contacts = [];
-      const forceSecretariat = course && course.useSecretariatWhatsapp === true;
-      const secretariatWa = normalizePhone(siteSettings.whatsapp);
-
-      if (forceSecretariat && secretariatWa) {
-        const msg = `Olá! Gostaria de falar com a Secretaria sobre o curso "${course.title}" do NEBI.`;
-        contacts.push({
-          type: 'secretariat',
-          label: 'WhatsApp Secretaria NEBI',
-          href: `https://wa.me/${secretariatWa}?text=${encodeURIComponent(msg)}`,
-          isFallback: false
-        });
+    async function uploadToSupabaseBucket(bucket, file, folder = "") {
+      if (!supabase) return null;
+      const safeName = sanitizeFileName(file.name);
+      const path = `${folder ? folder + "/" : ""}${Date.now()}-${safeName}`;
+      const { error } = await supabase.storage.from(bucket).upload(path, file, {
+        cacheControl: "3600",
+        upsert: false,
+        contentType: file.type || undefined
+      });
+      if (error) {
+        console.error(`Erro no upload (${bucket}):`, error);
+        showToast(`Falha ao enviar para o Storage (${bucket}). Mantendo fallback local.`, "error");
+        return null;
       }
-
-      const activeTeacherContacts = (assignedTeachers || [])
-        .filter(teacher => teacher && teacher.showWhatsapp !== false && normalizePhone(teacher.whatsapp))
-        .map(teacher => {
-          const cleanPhone = normalizePhone(teacher.whatsapp);
-          const msg = `Olá, ${teacher.name}! Vi o curso "${course.title}" no portfólio do NEBI (Primeira Igreja em Mogi das Cruzes) e gostaria de tirar uma dúvida.`;
-          return {
-            type: 'teacher',
-            label: `WhatsApp: ${teacher.name}`,
-            href: `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`,
-            isFallback: false
-          };
-        });
-
-      if (activeTeacherContacts.length > 0) {
-        return {
-          contacts: [...contacts, ...activeTeacherContacts],
-          usedFallback: false,
-          forcedSecretariat: forceSecretariat,
-          missingSecretariat: forceSecretariat && !secretariatWa
-        };
-      }
-
-      if (contacts.length > 0) {
-        return {
-          contacts,
-          usedFallback: false,
-          forcedSecretariat: true,
-          missingSecretariat: false
-        };
-      }
-
-      if (secretariatWa) {
-        const msg = `Olá! Gostaria de falar com a Secretaria sobre o curso "${course.title}" do NEBI.`;
-        return {
-          contacts: [{
-            type: 'secretariat',
-            label: 'WhatsApp Secretaria NEBI',
-            href: `https://wa.me/${secretariatWa}?text=${encodeURIComponent(msg)}`,
-            isFallback: true
-          }],
-          usedFallback: true,
-          forcedSecretariat: false,
-          missingSecretariat: false
-        };
-      }
-
-      return { contacts: [], usedFallback: true, forcedSecretariat: forceSecretariat, missingSecretariat: true };
+      const { data } = supabase.storage.from(bucket).getPublicUrl(path);
+      return { publicUrl: data.publicUrl, path };
     }
 
-    async function initCloudDatabase() {
-      try {
-        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-          updateDbStatus('Modo Local Ativo', false);
-          return;
-        }
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const app = initializeApp(firebaseConfig);
-        auth = getAuth(app);
-        db = getFirestore(app);
-
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-
-        onAuthStateChanged(auth, (user) => {
-          currentUser = user;
-          if (user) {
-            cloudEnabled = true;
-            updateDbStatus('Banco em Nuvem Ativo', true);
-            subscribeToCollections();
-          }
-        });
-      } catch (err) {
-        console.error('Aviso na inicialização do banco em nuvem:', err);
-        updateDbStatus('Modo Local Ativo', false);
-      }
+    async function removeFromSupabaseBucket(bucket, path) {
+      if (!supabase || !path) return;
+      const { error } = await supabase.storage.from(bucket).remove([path]);
+      if (error) console.warn(`Não foi possível remover ${path} de ${bucket}:`, error);
     }
 
     function updateDbStatus(text, isOnline) {
@@ -1274,81 +1064,167 @@
       }
     }
 
-    function subscribeToCollections() {
-      if (!db || !currentUser) return;
+    async function initSupabaseDatabase() {
+      if (!supabase) {
+        updateDbStatus("Modo Local Ativo (Configure anon key)", false);
+        return;
+      }
+      updateDbStatus("Conectando ao Supabase...", false);
+      const [coursesRes, teachersRes, settingsRes] = await Promise.all([
+        supabase.from("courses").select("*").order("created_at", { ascending: false }),
+        supabase.from("teachers").select("*").order("name", { ascending: true }),
+        supabase.from("site_settings").select("*").eq("id", "institutional").maybeSingle()
+      ]);
+      if (coursesRes.error || teachersRes.error || settingsRes.error) {
+        console.error("Erro ao ler Supabase:", coursesRes.error || teachersRes.error || settingsRes.error);
+        updateDbStatus("Fallback Local (Erro Supabase)", false);
+        return;
+      }
+      if (Array.isArray(coursesRes.data) && coursesRes.data.length > 0) {
+        courses = coursesRes.data.map(row => ({
+          id: row.id, title: row.title, category: row.category, modality: row.modality,
+          accessType: row.access_type, schedules: row.schedules || [], lessonsCount: row.lessons_count || 8,
+          teacherIds: row.teacher_ids || [], useSecretariatWhatsapp: Boolean(row.use_secretariat_whatsapp),
+          active: row.active !== false, shortDescription: row.short_description || "",
+          fullDescription: row.full_description || "", cover: row.cover_url || "", coverPath: row.cover_path || "",
+          registrationUrl: row.registration_url || "", guidePdf: row.guide_pdf_url || "",
+          guidePdfName: row.guide_pdf_name || "", guidePdfPath: row.guide_pdf_path || ""
+        }));
+      }
+      if (Array.isArray(teachersRes.data) && teachersRes.data.length > 0) {
+        teachers = teachersRes.data.map(row => ({
+          id: row.id, name: row.name, whatsapp: row.whatsapp || "",
+          showWhatsapp: row.show_whatsapp !== false, email: row.email || "", coursesTaught: row.courses_taught || ""
+        }));
+        sortTeachersAlphabetically(teachers);
+      }
+      if (settingsRes.data) {
+        siteSettings = {
+          ...DEFAULT_SETTINGS,
+          welcomeText: settingsRes.data.welcome_text ?? DEFAULT_SETTINGS.welcomeText,
+          phone: settingsRes.data.phone ?? DEFAULT_SETTINGS.phone,
+          whatsapp: settingsRes.data.whatsapp ?? DEFAULT_SETTINGS.whatsapp,
+          showWhatsapp: settingsRes.data.show_whatsapp ?? DEFAULT_SETTINGS.showWhatsapp,
+          email: settingsRes.data.email ?? DEFAULT_SETTINGS.email,
+          address: settingsRes.data.address ?? DEFAULT_SETTINGS.address,
+          hours: settingsRes.data.hours ?? DEFAULT_SETTINGS.hours,
+          instagram: settingsRes.data.instagram ?? DEFAULT_SETTINGS.instagram,
+          youtube: settingsRes.data.youtube ?? DEFAULT_SETTINGS.youtube,
+          adminPassword: settingsRes.data.admin_password ?? DEFAULT_SETTINGS.adminPassword
+        };
+      }
+      persistLocal();
+      applySettingsToUI();
+      renderCoursesGrid();
+      populateTeacherSelect();
+      if (isAdminAuthenticated) {
+        renderAdminCoursesList();
+        renderAdminTeachersList();
+        populateSettingsForm();
+      }
+      updateDbStatus("Supabase Conectado", true);
 
-      onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'courses'), (snapshot) => {
-        if (snapshot.empty) {
-          DEFAULT_COURSES.forEach(c => saveCourseToCloud(c));
-        } else {
-          const list = [];
-          snapshot.forEach(docSnap => list.push({ id: docSnap.id, ...docSnap.data() }));
-          courses = list;
-          persistLocal();
-          renderCoursesGrid();
-          if (isAdminAuthenticated) renderAdminCoursesList();
-        }
-      });
-
-      onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'teachers'), (snapshot) => {
-        if (snapshot.empty) {
-          DEFAULT_TEACHERS.forEach(t => saveTeacherToCloud(t));
-        } else {
-          const list = [];
-          snapshot.forEach(docSnap => list.push({ id: docSnap.id, ...docSnap.data() }));
-          sortTeachersAlphabetically(list);
-          teachers = list;
-          persistLocal();
-          populateTeacherSelect();
-          renderCoursesGrid();
-          if (isAdminAuthenticated) {
-            renderAdminTeachersList();
-            renderAdminCoursesList();
-          }
-        }
-      });
-
-      onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'settings'), (snapshot) => {
-        if (snapshot.empty) {
-          saveSettingsToCloud(DEFAULT_SETTINGS);
-        } else {
-          snapshot.forEach(docSnap => {
-            if (docSnap.id === 'institutional') siteSettings = { ...DEFAULT_SETTINGS, ...docSnap.data() };
-          });
-          persistLocal();
-          applySettingsToUI();
-          if (isAdminAuthenticated) {
-            populateSettingsForm();
-            renderAdminCoursesList();
-          }
-        }
-      });
+      if (!window.__nebiRealtimeSubscribed) {
+        window.__nebiRealtimeSubscribed = true;
+        supabase
+          .channel("portfolio-nebi-realtime")
+          .on("postgres_changes", { event: "*", schema: "public", table: "courses" }, () => initSupabaseDatabase())
+          .on("postgres_changes", { event: "*", schema: "public", table: "teachers" }, () => initSupabaseDatabase())
+          .on("postgres_changes", { event: "*", schema: "public", table: "site_settings" }, () => initSupabaseDatabase())
+          .subscribe();
+      }
     }
 
-    async function saveCourseToCloud(courseObj) {
+    async function syncCourseToSupabase(courseObj) {
       persistLocal();
-      if (!cloudEnabled || !db || !currentUser) return;
-      await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'courses', courseObj.id), courseObj);
+      if (!supabase) return;
+      const { error } = await supabase.from("courses").upsert({
+        id: courseObj.id, title: courseObj.title, category: courseObj.category, modality: courseObj.modality,
+        access_type: courseObj.accessType, schedules: courseObj.schedules, lessons_count: courseObj.lessonsCount,
+        teacher_ids: courseObj.teacherIds, use_secretariat_whatsapp: courseObj.useSecretariatWhatsapp,
+        active: courseObj.active, short_description: courseObj.shortDescription, full_description: courseObj.fullDescription,
+        cover_url: courseObj.cover, cover_path: courseObj.coverPath || "", registration_url: courseObj.registrationUrl,
+        guide_pdf_url: courseObj.guidePdf || "", guide_pdf_name: courseObj.guidePdfName || "",
+        guide_pdf_path: courseObj.guidePdfPath || ""
+      }, { onConflict: "id" });
+      if (error) {
+        console.error("Erro ao salvar curso no Supabase:", error);
+        showToast("Curso salvo localmente; falha ao sincronizar com o Supabase.", "error");
+      }
     }
-    async function deleteCourseFromCloud(courseId) {
+
+    async function deleteCourseFromSupabase(course) {
       persistLocal();
-      if (!cloudEnabled || !db || !currentUser) return;
-      await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'courses', courseId));
+      if (!supabase || !course) return;
+      if (course.coverPath) await removeFromSupabaseBucket(BUCKET_COVERS, course.coverPath);
+      if (course.guidePdfPath) await removeFromSupabaseBucket(BUCKET_GUIDES, course.guidePdfPath);
+      const { error } = await supabase.from("courses").delete().eq("id", course.id);
+      if (error) console.error("Erro ao excluir curso no Supabase:", error);
     }
-    async function saveTeacherToCloud(teacherObj) {
+
+    async function syncTeacherToSupabase(teacherObj) {
       persistLocal();
-      if (!cloudEnabled || !db || !currentUser) return;
-      await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'teachers', teacherObj.id), teacherObj);
+      if (!supabase) return;
+      const { error } = await supabase.from("teachers").upsert({
+        id: teacherObj.id, name: teacherObj.name, whatsapp: teacherObj.whatsapp,
+        show_whatsapp: teacherObj.showWhatsapp, email: teacherObj.email, courses_taught: teacherObj.coursesTaught
+      }, { onConflict: "id" });
+      if (error) console.error("Erro ao salvar professor no Supabase:", error);
     }
-    async function deleteTeacherFromCloud(teacherId) {
+
+    async function deleteTeacherFromSupabase(teacherId) {
       persistLocal();
-      if (!cloudEnabled || !db || !currentUser) return;
-      await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'teachers', teacherId));
+      if (!supabase) return;
+      const { error } = await supabase.from("teachers").delete().eq("id", teacherId);
+      if (error) console.error("Erro ao excluir professor no Supabase:", error);
     }
-    async function saveSettingsToCloud(settingsObj) {
+
+    async function syncSettingsToSupabase(settingsObj) {
       persistLocal();
-      if (!cloudEnabled || !db || !currentUser) return;
-      await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'institutional'), settingsObj);
+      if (!supabase) return;
+      const { error } = await supabase.from("site_settings").upsert({
+        id: "institutional", welcome_text: settingsObj.welcomeText, phone: settingsObj.phone,
+        whatsapp: settingsObj.whatsapp, show_whatsapp: settingsObj.showWhatsapp, email: settingsObj.email,
+        address: settingsObj.address, hours: settingsObj.hours, instagram: settingsObj.instagram,
+        youtube: settingsObj.youtube, admin_password: settingsObj.adminPassword
+      }, { onConflict: "id" });
+      if (error) console.error("Erro ao salvar configurações no Supabase:", error);
+    }
+
+    function normalizePhone(raw) {
+      const digits = String(raw || '').replace(/\D/g, '');
+      return digits.length >= 10 ? digits : '';
+    }
+
+    function resolveCourseWhatsAppContacts(course, assignedTeachers = []) {
+      const contacts = [];
+      const forceSecretariat = course && course.useSecretariatWhatsapp === true;
+      const secretariatWa = normalizePhone(siteSettings.whatsapp);
+
+      if (forceSecretariat && secretariatWa) {
+        const msg = `Olá! Gostaria de falar com a Secretaria sobre o curso "${course.title}" do NEBI.`;
+        contacts.push({ type: 'secretariat', label: 'WhatsApp Secretaria NEBI', href: `https://wa.me/${secretariatWa}?text=${encodeURIComponent(msg)}`, isFallback: false });
+      }
+
+      const activeTeacherContacts = (assignedTeachers || [])
+        .filter(teacher => teacher && teacher.showWhatsapp !== false && normalizePhone(teacher.whatsapp))
+        .map(teacher => {
+          const cleanPhone = normalizePhone(teacher.whatsapp);
+          const msg = `Olá, ${teacher.name}! Vi o curso "${course.title}" no portfólio do NEBI (Primeira Igreja em Mogi das Cruzes) e gostaria de tirar uma dúvida.`;
+          return { type: 'teacher', label: `WhatsApp: ${teacher.name}`, href: `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`, isFallback: false };
+        });
+
+      if (activeTeacherContacts.length > 0) {
+        return { contacts: [...contacts, ...activeTeacherContacts], usedFallback: false, forcedSecretariat: forceSecretariat, missingSecretariat: forceSecretariat && !secretariatWa };
+      }
+      if (contacts.length > 0) {
+        return { contacts, usedFallback: false, forcedSecretariat: true, missingSecretariat: false };
+      }
+      if (secretariatWa) {
+        const msg = `Olá! Gostaria de falar com a Secretaria sobre o curso "${course.title}" do NEBI.`;
+        return { contacts: [{ type: 'secretariat', label: 'WhatsApp Secretaria NEBI', href: `https://wa.me/${secretariatWa}?text=${encodeURIComponent(msg)}`, isFallback: true }], usedFallback: true, forcedSecretariat: false, missingSecretariat: false };
+      }
+      return { contacts: [], usedFallback: true, forcedSecretariat: forceSecretariat, missingSecretariat: true };
     }
 
     function showToast(msg, type = 'success') {
@@ -1361,31 +1237,13 @@
       setTimeout(() => el.remove(), 3500);
     }
 
-    function sortTeachersAlphabetically(list) {
-      return list.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'pt-BR', { sensitivity: 'base' }));
-    }
-    function getCourseTeacherIds(course) {
-      if (Array.isArray(course.teacherIds) && course.teacherIds.length > 0) return course.teacherIds;
-      return course.teacherId ? [course.teacherId] : [];
-    }
-    function getCourseSchedules(course) {
-      if (Array.isArray(course.schedules) && course.schedules.length > 0) return course.schedules;
-      return [{ weekday: course.weekday || 'Domingo', time: course.time || '09h00' }];
-    }
-    function formatSchedulesText(course) {
-      return getCourseSchedules(course).map(s => `${s.weekday} às ${s.time}`).join(' | ');
-    }
-    function getTeacherById(teacherId) {
-      return teachers.find(t => t.id === teacherId) || null;
-    }
-    function formatScheduleSummary(course) {
-      return `${formatSchedulesText(course)} (${course.lessonsCount || 8} aulas)`;
-    }
-
-    function escapeHtml(str) {
-      if (!str) return '';
-      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
-    }
+    function sortTeachersAlphabetically(list) { return list.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'pt-BR', { sensitivity: 'base' })); }
+    function getCourseTeacherIds(course) { return Array.isArray(course.teacherIds) && course.teacherIds.length > 0 ? course.teacherIds : (course.teacherId ? [course.teacherId] : []); }
+    function getCourseSchedules(course) { return Array.isArray(course.schedules) && course.schedules.length > 0 ? course.schedules : [{ weekday: course.weekday || 'Domingo', time: course.time || '09h00' }]; }
+    function formatSchedulesText(course) { return getCourseSchedules(course).map(s => `${s.weekday} às ${s.time}`).join(' | '); }
+    function getTeacherById(teacherId) { return teachers.find(t => t.id === teacherId) || null; }
+    function formatScheduleSummary(course) { return `${formatSchedulesText(course)} (${course.lessonsCount || 8} aulas)`; }
+    function escapeHtml(str) { return !str ? '' : String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;'); }
 
     function applySettingsToUI() {
       document.getElementById('hero-welcome-text').textContent = siteSettings.welcomeText;
@@ -1395,7 +1253,6 @@
       const emailEl = document.getElementById('footer-email');
       emailEl.textContent = siteSettings.email;
       emailEl.href = `mailto:${siteSettings.email}`;
-
       const cleanWa = normalizePhone(siteSettings.whatsapp);
       const waBtn = document.getElementById('footer-whatsapp-btn');
       if (siteSettings.showWhatsapp !== false && cleanWa) {
@@ -1413,32 +1270,25 @@
       const container = document.getElementById('courses-sections-container');
       const emptyState = document.getElementById('empty-state');
       const countBadge = document.getElementById('courses-count-badge');
-
       const activeCourses = courses.filter(c => c.active !== false);
       const term = currentSearch.trim().toLowerCase();
-
       const filtered = activeCourses.filter(c => {
         const matchCat = currentFilter === 'Todos' || c.category === currentFilter;
         if (!matchCat) return false;
         if (!term) return true;
         const teacherNames = getCourseTeacherIds(c).map(getTeacherById).filter(Boolean).map(t => t.name).join(' ');
-        const haystack = `${c.title} ${c.category} ${c.shortDescription} ${c.fullDescription} ${teacherNames}`.toLowerCase();
-        return haystack.includes(term);
+        return `${c.title} ${c.category} ${c.shortDescription} ${c.fullDescription} ${teacherNames}`.toLowerCase().includes(term);
       });
-
       countBadge.textContent = `${filtered.length} curso${filtered.length === 1 ? '' : 's'} ativo${filtered.length === 1 ? '' : 's'}`;
-
       if (filtered.length === 0) {
         container.innerHTML = '';
         emptyState.classList.remove('hidden');
         return;
       }
       emptyState.classList.add('hidden');
-
-      const sectionsHtml = COURSE_CATEGORIES.map(cat => {
+      container.innerHTML = COURSE_CATEGORIES.map(cat => {
         const items = filtered.filter(c => c.category === cat.name);
         if (items.length === 0) return '';
-
         const cards = items.map(course => {
           const assignedTeachers = getCourseTeacherIds(course).map(getTeacherById).filter(Boolean);
           const teacherLabel = assignedTeachers.length > 0 ? assignedTeachers.map(t => t.name).join(', ') : 'Secretaria NEBI';
@@ -1462,24 +1312,8 @@
             </article>
           `;
         }).join('');
-
-        return `
-          <section>
-            <div class="flex items-center gap-3 mb-5 pb-3 border-b border-slate-200">
-              <div class="w-10 h-10 rounded-xl bg-nebi-navy text-nebi-gold flex items-center justify-center shrink-0">
-                <i class="fa-solid ${cat.icon}"></i>
-              </div>
-              <div>
-                <h3 class="font-serif text-xl sm:text-2xl font-bold text-nebi-navy">${escapeHtml(cat.name)}</h3>
-                <p class="text-xs sm:text-sm text-slate-500">${escapeHtml(cat.subtitle)}</p>
-              </div>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">${cards}</div>
-          </section>
-        `;
+        return `<section><div class="flex items-center gap-3 mb-5 pb-3 border-b border-slate-200"><div class="w-10 h-10 rounded-xl bg-nebi-navy text-nebi-gold flex items-center justify-center shrink-0"><i class="fa-solid ${cat.icon}"></i></div><div><h3 class="font-serif text-xl sm:text-2xl font-bold text-nebi-navy">${escapeHtml(cat.name)}</h3><p class="text-xs sm:text-sm text-slate-500">${escapeHtml(cat.subtitle)}</p></div></div><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">${cards}</div></section>`;
       }).join('');
-
-      container.innerHTML = sectionsHtml;
     }
 
     function openCourseBubble(courseId) {
@@ -1488,24 +1322,15 @@
       const assignedTeachers = getCourseTeacherIds(course).map(getTeacherById).filter(Boolean);
       const waListContainer = document.getElementById('bubble-teachers-whatsapp-list');
       const { contacts, usedFallback } = resolveCourseWhatsAppContacts(course, assignedTeachers);
-
       if (contacts.length > 0) {
-        const buttonsHtml = contacts.map(contact => `
-          <a href="${contact.href}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm shadow-sm transition inline-flex items-center gap-2">
-            <i class="fa-brands fa-whatsapp text-base"></i>
-            <span>${escapeHtml(contact.label)}</span>
-          </a>
-        `).join('');
-        const fallbackNote = usedFallback
-          ? `<span class="text-[11px] text-slate-500 ml-1">Sem WhatsApp ativo de professor; contato padrão da Secretaria.</span>`
-          : '';
+        const buttonsHtml = contacts.map(contact => `<a href="${contact.href}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm shadow-sm transition inline-flex items-center gap-2"><i class="fa-brands fa-whatsapp text-base"></i><span>${escapeHtml(contact.label)}</span></a>`).join('');
+        const fallbackNote = usedFallback ? `<span class="text-[11px] text-slate-500 ml-1">Sem WhatsApp ativo de professor; contato padrão da Secretaria.</span>` : '';
         waListContainer.innerHTML = buttonsHtml + fallbackNote;
         waListContainer.classList.remove('hidden');
       } else {
         waListContainer.innerHTML = '';
         waListContainer.classList.add('hidden');
       }
-
       document.getElementById('bubble-cover').src = course.cover;
       document.getElementById('bubble-category').textContent = course.category;
       document.getElementById('bubble-modality').textContent = course.modality || 'Presencial';
@@ -1516,7 +1341,6 @@
       document.getElementById('bubble-teacher').textContent = assignedTeachers.length > 0 ? assignedTeachers.map(t => t.name).join(', ') : 'Secretaria do NEBI';
       document.getElementById('bubble-full-description').textContent = course.fullDescription;
       document.getElementById('bubble-register-link').href = course.registrationUrl || '#';
-
       const pdfLink = document.getElementById('bubble-guide-pdf-link');
       if (course.guidePdf) {
         pdfLink.href = course.guidePdf;
@@ -1525,717 +1349,273 @@
       } else {
         pdfLink.classList.add('hidden');
       }
-
       document.getElementById('course-bubble-backdrop').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
     }
 
-    function closeCourseBubble() {
-      document.getElementById('course-bubble-backdrop').classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-
+    function closeCourseBubble() { document.getElementById('course-bubble-backdrop').classList.add('hidden'); document.body.style.overflow = ''; }
     function setCategoryFilter(cat) {
       currentFilter = cat;
       document.querySelectorAll('.filter-btn').forEach(btn => {
-        if (btn.dataset.filter === cat) {
-          btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-nebi-navy text-white shadow-sm';
-        } else {
-          btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200';
-        }
+        btn.className = btn.dataset.filter === cat
+          ? 'filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-nebi-navy text-white shadow-sm'
+          : 'filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200';
       });
       renderCoursesGrid();
     }
+    function handleSearch(val) { currentSearch = val; document.getElementById('clear-search-btn').classList.toggle('hidden', !val); renderCoursesGrid(); }
+    function clearSearch() { document.getElementById('search-input').value = ''; handleSearch(''); }
+    function resetFilters() { clearSearch(); setCategoryFilter('Todos'); }
 
-    function handleSearch(val) {
-      currentSearch = val;
-      document.getElementById('clear-search-btn').classList.toggle('hidden', !val);
-      renderCoursesGrid();
-    }
-
-    function clearSearch() {
-      document.getElementById('search-input').value = '';
-      handleSearch('');
-    }
-
-    function resetFilters() {
-      clearSearch();
-      setCategoryFilter('Todos');
-    }
-
-    // ---- ADMIN AUTH & TABS ----
-    function openAdminGate() {
-      if (isAdminAuthenticated) {
-        openAdminPanel();
-      } else {
-        document.getElementById('admin-login-modal').classList.remove('hidden');
-        document.getElementById('admin-password-input').focus();
-      }
-    }
-    function closeAdminLogin() {
-      document.getElementById('admin-login-modal').classList.add('hidden');
-      document.getElementById('login-error-msg').classList.add('hidden');
-    }
+    function openAdminGate() { if (isAdminAuthenticated) openAdminPanel(); else { document.getElementById('admin-login-modal').classList.remove('hidden'); document.getElementById('admin-password-input').focus(); } }
+    function closeAdminLogin() { document.getElementById('admin-login-modal').classList.add('hidden'); document.getElementById('login-error-msg').classList.add('hidden'); }
     function togglePasswordVisibility() {
       const inp = document.getElementById('admin-password-input');
       const icon = document.getElementById('password-eye-icon');
-      if (inp.type === 'password') {
-        inp.type = 'text';
-        icon.className = 'fa-regular fa-eye-slash';
-      } else {
-        inp.type = 'password';
-        icon.className = 'fa-regular fa-eye';
-      }
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+      icon.className = inp.type === 'password' ? 'fa-regular fa-eye' : 'fa-regular fa-eye-slash';
     }
     function handleAdminLogin(e) {
       e.preventDefault();
-      const pass = document.getElementById('admin-password-input').value;
-      if (pass === (siteSettings.adminPassword || 'nebi2026')) {
-        isAdminAuthenticated = true;
-        document.getElementById('admin-password-input').value = '';
-        closeAdminLogin();
-        openAdminPanel();
+      if (document.getElementById('admin-password-input').value === (siteSettings.adminPassword || 'nebi2026')) {
+        isAdminAuthenticated = true; document.getElementById('admin-password-input').value = ''; closeAdminLogin(); openAdminPanel();
       } else {
         document.getElementById('login-error-msg').classList.remove('hidden');
       }
     }
     function openAdminPanel() {
-      document.getElementById('admin-panel-modal').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-      populateTeacherSelect();
-      renderSelectedSchedules();
-      renderSelectedTeachers();
-      renderAdminCoursesList();
-      renderAdminTeachersList();
-      populateSettingsForm();
+      document.getElementById('admin-panel-modal').classList.remove('hidden'); document.body.style.overflow = 'hidden';
+      populateTeacherSelect(); renderSelectedSchedules(); renderSelectedTeachers(); renderAdminCoursesList(); renderAdminTeachersList(); populateSettingsForm();
     }
-    function closeAdminPanel() {
-      document.getElementById('admin-panel-modal').classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-    function logoutAdmin() {
-      isAdminAuthenticated = false;
-      closeAdminPanel();
-      showToast('Sessão administrativa encerrada.', 'info');
-    }
+    function closeAdminPanel() { document.getElementById('admin-panel-modal').classList.add('hidden'); document.body.style.overflow = ''; }
+    function logoutAdmin() { isAdminAuthenticated = false; closeAdminPanel(); showToast('Sessão administrativa encerrada.', 'info'); }
     function switchAdminTab(tab) {
       document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.add('hidden'));
       document.getElementById(`admin-tab-${tab}`).classList.remove('hidden');
-      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
-        btn.className = 'admin-tab-btn px-3.5 sm:px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-medium text-slate-600 hover:text-nebi-navy cursor-pointer';
-      });
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => btn.className = 'admin-tab-btn px-3.5 sm:px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-medium text-slate-600 hover:text-nebi-navy cursor-pointer');
       document.getElementById(`tab-btn-${tab}`).className = 'admin-tab-btn px-3.5 sm:px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold bg-white text-nebi-navy border-t border-x border-slate-200 -mb-px cursor-pointer';
     }
 
-    // ---- COURSES CRUD ----
-    function updateShortDescCounter() {
-      const len = document.getElementById('course-short-desc').value.length;
-      document.getElementById('short-desc-counter').textContent = `${len} / 1000`;
-    }
+    function updateShortDescCounter() { document.getElementById('short-desc-counter').textContent = `${document.getElementById('course-short-desc').value.length} / 1000`; }
     function addScheduleSlot() {
       const weekday = document.getElementById('schedule-weekday-picker').value;
       const time = document.getElementById('schedule-time-picker').value;
-      if (!selectedCourseSchedules.some(s => s.weekday === weekday && s.time === time)) {
-        selectedCourseSchedules.push({ weekday, time });
-        renderSelectedSchedules();
-      }
+      if (!selectedCourseSchedules.some(s => s.weekday === weekday && s.time === time)) { selectedCourseSchedules.push({ weekday, time }); renderSelectedSchedules(); }
     }
-    function removeScheduleSlot(idx) {
-      selectedCourseSchedules.splice(idx, 1);
-      renderSelectedSchedules();
-    }
+    function removeScheduleSlot(idx) { selectedCourseSchedules.splice(idx, 1); renderSelectedSchedules(); }
     function renderSelectedSchedules() {
       const el = document.getElementById('selected-schedules-list');
-      if (selectedCourseSchedules.length === 0) {
-        el.innerHTML = `<span class="text-[11px] text-slate-400">Nenhum horário adicionado ainda.</span>`;
-        return;
-      }
-      el.innerHTML = selectedCourseSchedules.map((s, idx) => `
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-nebi-navy font-medium">
-          ${escapeHtml(s.weekday)} às ${escapeHtml(s.time)}
-          <button type="button" onclick="removeScheduleSlot(${idx})" class="text-slate-400 hover:text-red-600 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
-        </span>
-      `).join('');
+      el.innerHTML = selectedCourseSchedules.length === 0 ? `<span class="text-[11px] text-slate-400">Nenhum horário adicionado ainda.</span>` : selectedCourseSchedules.map((s, idx) => `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-nebi-navy font-medium">${escapeHtml(s.weekday)} às ${escapeHtml(s.time)} <button type="button" onclick="removeScheduleSlot(${idx})" class="text-slate-400 hover:text-red-600 cursor-pointer"><i class="fa-solid fa-xmark"></i></button></span>`).join('');
     }
     function populateTeacherSelect() {
       const sel = document.getElementById('course-teacher-picker');
       if (!sel) return;
-      const sorted = sortTeachersAlphabetically([...teachers]);
-      sel.innerHTML = `<option value="">Selecione um professor (ordem alfabética)...</option>` +
-        sorted.map(t => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('');
+      sel.innerHTML = `<option value="">Selecione um professor (ordem alfabética)...</option>` + sortTeachersAlphabetically([...teachers]).map(t => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('');
     }
-    function addTeacherToCourse() {
-      const id = document.getElementById('course-teacher-picker').value;
-      if (id && !selectedCourseTeacherIds.includes(id)) {
-        selectedCourseTeacherIds.push(id);
-        renderSelectedTeachers();
-      }
-    }
-    function removeTeacherFromCourse(id) {
-      selectedCourseTeacherIds = selectedCourseTeacherIds.filter(tid => tid !== id);
-      renderSelectedTeachers();
-    }
+    function addTeacherToCourse() { const id = document.getElementById('course-teacher-picker').value; if (id && !selectedCourseTeacherIds.includes(id)) { selectedCourseTeacherIds.push(id); renderSelectedTeachers(); } }
+    function removeTeacherFromCourse(id) { selectedCourseTeacherIds = selectedCourseTeacherIds.filter(tid => tid !== id); renderSelectedTeachers(); }
     function renderSelectedTeachers() {
       const el = document.getElementById('selected-teachers-list');
-      if (selectedCourseTeacherIds.length === 0) {
-        el.innerHTML = `<span class="text-[11px] text-slate-400">Nenhum professor atribuído (a Secretaria será usada como fallback).</span>`;
-        return;
-      }
-      el.innerHTML = selectedCourseTeacherIds.map(id => {
-        const t = getTeacherById(id);
-        if (!t) return '';
-        return `
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-nebi-navy font-medium">
-            ${escapeHtml(t.name)}
-            <button type="button" onclick="removeTeacherFromCourse('${id}')" class="text-slate-400 hover:text-red-600 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
-          </span>
-        `;
-      }).join('');
+      el.innerHTML = selectedCourseTeacherIds.length === 0 ? `<span class="text-[11px] text-slate-400">Nenhum professor atribuído (a Secretaria será usada como fallback).</span>` : selectedCourseTeacherIds.map(id => { const t = getTeacherById(id); return t ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-nebi-navy font-medium">${escapeHtml(t.name)} <button type="button" onclick="removeTeacherFromCourse('${id}')" class="text-slate-400 hover:text-red-600 cursor-pointer"><i class="fa-solid fa-xmark"></i></button></span>` : ''; }).join('');
     }
-    function handleCoverFileUpload(e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
+
+    async function handleCoverFileUpload(e) {
+      const file = e.target.files?.[0]; if (!file) return;
+      const uploaded = await uploadToSupabaseBucket(BUCKET_COVERS, file, "covers");
+      if (uploaded) { currentCoverDataUrl = uploaded.publicUrl; currentCoverStoragePath = uploaded.path; document.getElementById("course-cover-preview").src = currentCoverDataUrl; showToast("Capa enviada para o Supabase Storage!"); return; }
       const reader = new FileReader();
-      reader.onload = () => {
-        currentCoverDataUrl = reader.result;
-        document.getElementById('course-cover-preview').src = currentCoverDataUrl;
-      };
+      reader.onload = () => { currentCoverDataUrl = reader.result; currentCoverStoragePath = ""; document.getElementById("course-cover-preview").src = currentCoverDataUrl; };
       reader.readAsDataURL(file);
     }
-    function handleCoverUrlInput(url) {
-      currentCoverDataUrl = url.trim();
-      document.getElementById('course-cover-preview').src = currentCoverDataUrl || createIllustratedCover('Prévia da Capa', 'NEBI', '#0F2537', '#1E3A5F', '#C8963E', '📘');
-    }
-    function handleCoursePdfUpload(e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
+    function handleCoverUrlInput(url) { currentCoverDataUrl = url.trim(); currentCoverStoragePath = ""; document.getElementById('course-cover-preview').src = currentCoverDataUrl || createIllustratedCover('Prévia da Capa', 'NEBI', '#0F2537', '#1E3A5F', '#C8963E', '📘'); }
+
+    async function handleCoursePdfUpload(e) {
+      const file = e.target.files?.[0]; if (!file) return;
+      const uploaded = await uploadToSupabaseBucket(BUCKET_GUIDES, file, "guides");
+      if (uploaded) { currentGuidePdfDataUrl = uploaded.publicUrl; currentGuidePdfName = file.name; currentGuidePdfStoragePath = uploaded.path; document.getElementById("course-pdf-status").textContent = `Enviado: ${file.name}`; document.getElementById("remove-pdf-btn").classList.remove("hidden"); showToast("Guia PDF enviado para o Supabase Storage!"); return; }
       const reader = new FileReader();
-      reader.onload = () => {
-        currentGuidePdfDataUrl = reader.result;
-        currentGuidePdfName = file.name;
-        document.getElementById('course-pdf-status').textContent = `Anexado: ${file.name}`;
-        document.getElementById('remove-pdf-btn').classList.remove('hidden');
-      };
+      reader.onload = () => { currentGuidePdfDataUrl = reader.result; currentGuidePdfName = file.name; currentGuidePdfStoragePath = ""; document.getElementById("course-pdf-status").textContent = `Anexado (local): ${file.name}`; document.getElementById("remove-pdf-btn").classList.remove("hidden"); };
       reader.readAsDataURL(file);
     }
-    function handleCoursePdfUrlInput(url) {
-      currentGuidePdfDataUrl = url.trim();
-      currentGuidePdfName = currentGuidePdfDataUrl ? 'guia-curso-nebi.pdf' : '';
-      document.getElementById('course-pdf-status').textContent = currentGuidePdfDataUrl ? 'Link PDF informado' : 'Nenhum PDF anexado';
-      document.getElementById('remove-pdf-btn').classList.toggle('hidden', !currentGuidePdfDataUrl);
-    }
-    function clearCoursePdf() {
-      currentGuidePdfDataUrl = '';
-      currentGuidePdfName = '';
-      document.getElementById('course-pdf-file').value = '';
-      document.getElementById('course-pdf-url').value = '';
-      document.getElementById('course-pdf-status').textContent = 'Nenhum PDF anexado';
-      document.getElementById('remove-pdf-btn').classList.add('hidden');
-    }
+    function handleCoursePdfUrlInput(url) { currentGuidePdfDataUrl = url.trim(); currentGuidePdfStoragePath = ""; currentGuidePdfName = currentGuidePdfDataUrl ? 'guia-curso-nebi.pdf' : ''; document.getElementById('course-pdf-status').textContent = currentGuidePdfDataUrl ? 'Link PDF informado' : 'Nenhum PDF anexado'; document.getElementById('remove-pdf-btn').classList.toggle('hidden', !currentGuidePdfDataUrl); }
+    function clearCoursePdf() { currentGuidePdfDataUrl = ''; currentGuidePdfName = ''; currentGuidePdfStoragePath = ''; document.getElementById('course-pdf-file').value = ''; document.getElementById('course-pdf-url').value = ''; document.getElementById('course-pdf-status').textContent = 'Nenhum PDF anexado'; document.getElementById('remove-pdf-btn').classList.add('hidden'); }
+
     function resetCourseForm() {
-      document.getElementById('course-admin-form').reset();
-      document.getElementById('course-id').value = '';
-      document.getElementById('form-course-heading').textContent = 'Adicionar Novo Curso / Clube do Livro';
-      document.getElementById('save-course-btn-text').textContent = 'Salvar Curso no Portfólio';
-      document.getElementById('cancel-edit-btn').classList.add('hidden');
-      selectedCourseSchedules = [];
-      selectedCourseTeacherIds = [];
-      currentCoverDataUrl = '';
+      document.getElementById('course-admin-form').reset(); document.getElementById('course-id').value = '';
+      document.getElementById('form-course-heading').textContent = 'Adicionar Novo Curso / Clube do Livro'; document.getElementById('save-course-btn-text').textContent = 'Salvar Curso no Portfólio';
+      document.getElementById('cancel-edit-btn').classList.add('hidden'); selectedCourseSchedules = []; selectedCourseTeacherIds = [];
+      currentCoverDataUrl = ''; currentCoverStoragePath = '';
       document.getElementById('course-cover-preview').src = createIllustratedCover('Novo Curso', 'NEBI • 16:9', '#0F2537', '#1E3A5F', '#C8963E', '📘');
-      document.getElementById('course-use-secretariat-wa').checked = false;
-      clearCoursePdf();
-      renderSelectedSchedules();
-      renderSelectedTeachers();
-      updateShortDescCounter();
+      document.getElementById('course-use-secretariat-wa').checked = false; clearCoursePdf(); renderSelectedSchedules(); renderSelectedTeachers(); updateShortDescCounter();
     }
+
     function saveCourse(e) {
       e.preventDefault();
-      if (selectedCourseSchedules.length === 0) {
-        addScheduleSlot();
-      }
+      if (selectedCourseSchedules.length === 0) addScheduleSlot();
       const existingId = document.getElementById('course-id').value;
       const id = existingId || 'curso-' + Date.now();
       const title = document.getElementById('course-title').value.trim();
       const category = document.getElementById('course-category').value;
       const courseObj = {
-        id,
-        title,
-        category,
-        modality: document.getElementById('course-modality').value,
-        accessType: document.getElementById('course-access-type').value,
-        lessonsCount: Number(document.getElementById('course-lessons').value),
-        schedules: [...selectedCourseSchedules],
-        teacherIds: [...selectedCourseTeacherIds],
-        useSecretariatWhatsapp: document.getElementById('course-use-secretariat-wa').checked,
-        active: document.getElementById('course-active').value === 'true',
-        shortDescription: document.getElementById('course-short-desc').value.trim(),
-        fullDescription: document.getElementById('course-full-desc').value.trim(),
-        registrationUrl: document.getElementById('course-link').value.trim(),
-        guidePdf: currentGuidePdfDataUrl,
-        guidePdfName: currentGuidePdfName,
-        cover: currentCoverDataUrl || createIllustratedCover(title, category, '#0F2537', '#1E3A5F', '#C8963E', '📘')
+        id, title, category, modality: document.getElementById('course-modality').value, accessType: document.getElementById('course-access-type').value,
+        lessonsCount: Number(document.getElementById('course-lessons').value), schedules: [...selectedCourseSchedules], teacherIds: [...selectedCourseTeacherIds],
+        useSecretariatWhatsapp: document.getElementById('course-use-secretariat-wa').checked, active: document.getElementById('course-active').value === 'true',
+        shortDescription: document.getElementById('course-short-desc').value.trim(), fullDescription: document.getElementById('course-full-desc').value.trim(),
+        registrationUrl: document.getElementById('course-link').value.trim(), guidePdf: currentGuidePdfDataUrl, guidePdfName: currentGuidePdfName, guidePdfPath: currentGuidePdfStoragePath,
+        cover: currentCoverDataUrl || createIllustratedCover(title, category, '#0F2537', '#1E3A5F', '#C8963E', '📘'), coverPath: currentCoverStoragePath
       };
-
       const idx = courses.findIndex(c => c.id === id);
-      if (idx >= 0) courses[idx] = courseObj;
-      else courses.unshift(courseObj);
-
-      saveCourseToCloud(courseObj);
-      renderCoursesGrid();
-      renderAdminCoursesList();
-      resetCourseForm();
+      if (idx >= 0) courses[idx] = courseObj; else courses.unshift(courseObj);
+      syncCourseToSupabase(courseObj); renderCoursesGrid(); renderAdminCoursesList(); resetCourseForm();
       showToast(existingId ? 'Curso atualizado com sucesso!' : 'Curso cadastrado com sucesso!');
     }
+
     function editCourse(id) {
-      const c = courses.find(x => x.id === id);
-      if (!c) return;
-      document.getElementById('course-id').value = c.id;
-      document.getElementById('course-title').value = c.title;
-      document.getElementById('course-category').value = c.category;
-      document.getElementById('course-modality').value = c.modality || 'Presencial';
-      document.getElementById('course-access-type').value = c.accessType || 'Aberto a todos';
-      document.getElementById('course-lessons').value = String(c.lessonsCount || 8);
-      document.getElementById('course-active').value = c.active !== false ? 'true' : 'false';
-      document.getElementById('course-use-secretariat-wa').checked = c.useSecretariatWhatsapp === true;
-      document.getElementById('course-short-desc').value = c.shortDescription || '';
-      document.getElementById('course-full-desc').value = c.fullDescription || '';
-      document.getElementById('course-link').value = c.registrationUrl || '';
-      selectedCourseSchedules = structuredClone(getCourseSchedules(c));
-      selectedCourseTeacherIds = [...getCourseTeacherIds(c)];
-      currentCoverDataUrl = c.cover || '';
-      document.getElementById('course-cover-preview').src = currentCoverDataUrl;
-      currentGuidePdfDataUrl = c.guidePdf || '';
-      currentGuidePdfName = c.guidePdfName || '';
+      const c = courses.find(x => x.id === id); if (!c) return;
+      document.getElementById('course-id').value = c.id; document.getElementById('course-title').value = c.title; document.getElementById('course-category').value = c.category;
+      document.getElementById('course-modality').value = c.modality || 'Presencial'; document.getElementById('course-access-type').value = c.accessType || 'Aberto a todos';
+      document.getElementById('course-lessons').value = String(c.lessonsCount || 8); document.getElementById('course-active').value = c.active !== false ? 'true' : 'false';
+      document.getElementById('course-use-secretariat-wa').checked = c.useSecretariatWhatsapp === true; document.getElementById('course-short-desc').value = c.shortDescription || '';
+      document.getElementById('course-full-desc').value = c.fullDescription || ''; document.getElementById('course-link').value = c.registrationUrl || '';
+      selectedCourseSchedules = structuredClone(getCourseSchedules(c)); selectedCourseTeacherIds = [...getCourseTeacherIds(c)];
+      currentCoverDataUrl = c.cover || ''; currentCoverStoragePath = c.coverPath || ''; document.getElementById('course-cover-preview').src = currentCoverDataUrl;
+      currentGuidePdfDataUrl = c.guidePdf || ''; currentGuidePdfName = c.guidePdfName || ''; currentGuidePdfStoragePath = c.guidePdfPath || '';
       document.getElementById('course-pdf-status').textContent = currentGuidePdfName ? `Anexado: ${currentGuidePdfName}` : 'Nenhum PDF anexado';
       document.getElementById('remove-pdf-btn').classList.toggle('hidden', !currentGuidePdfDataUrl);
-      document.getElementById('form-course-heading').textContent = 'Editar Curso';
-      document.getElementById('save-course-btn-text').textContent = 'Salvar Alterações';
-      document.getElementById('cancel-edit-btn').classList.remove('hidden');
-      renderSelectedSchedules();
-      renderSelectedTeachers();
-      updateShortDescCounter();
-      document.getElementById('course-title').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-    function toggleCourseActive(id) {
-      const c = courses.find(x => x.id === id);
-      if (!c) return;
-      c.active = c.active === false;
-      saveCourseToCloud(c);
-      renderCoursesGrid();
-      renderAdminCoursesList();
-      showToast(c.active ? 'Curso ativado no semestre!' : 'Curso desativado no semestre.', 'info');
-    }
-    function deleteCourse(id) {
-      if (!confirm('Deseja realmente excluir este curso?')) return;
-      courses = courses.filter(c => c.id !== id);
-      deleteCourseFromCloud(id);
-      renderCoursesGrid();
-      renderAdminCoursesList();
-      showToast('Curso excluído.', 'info');
+      document.getElementById('form-course-heading').textContent = 'Editar Curso'; document.getElementById('save-course-btn-text').textContent = 'Salvar Alterações';
+      document.getElementById('cancel-edit-btn').classList.remove('hidden'); renderSelectedSchedules(); renderSelectedTeachers(); updateShortDescCounter();
     }
 
+    function toggleCourseActive(id) { const c = courses.find(x => x.id === id); if (!c) return; c.active = c.active === false; syncCourseToSupabase(c); renderCoursesGrid(); renderAdminCoursesList(); showToast(c.active ? 'Curso ativado!' : 'Curso desativado.', 'info'); }
+    function deleteCourse(id) { if (!confirm('Deseja realmente excluir este curso?')) return; const t = courses.find(c => c.id === id); courses = courses.filter(c => c.id !== id); deleteCourseFromSupabase(t || { id }); renderCoursesGrid(); renderAdminCoursesList(); showToast('Curso excluído.', 'info'); }
+
     function renderAdminCoursesList() {
-      const container = document.getElementById('admin-courses-list');
-      document.getElementById('admin-courses-total').textContent = courses.length;
-      if (courses.length === 0) {
-        container.innerHTML = `<div class="text-center py-8 text-sm text-slate-500">Nenhum curso cadastrado ainda.</div>`;
-        return;
-      }
+      const container = document.getElementById('admin-courses-list'); document.getElementById('admin-courses-total').textContent = courses.length;
+      if (courses.length === 0) { container.innerHTML = `<div class="text-center py-8 text-sm text-slate-500">Nenhum curso cadastrado ainda.</div>`; return; }
       container.innerHTML = courses.map(course => {
         const isActive = course.active !== false;
         const assignedTeachers = getCourseTeacherIds(course).map(getTeacherById).filter(Boolean);
-        const teacherNames = assignedTeachers.map(t => t.name).join(', ');
-        const waResolution = resolveCourseWhatsAppContacts(course, assignedTeachers);
-
-        let waBadge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">WhatsApp: Professor(es)</span>`;
-        if (waResolution.forcedSecretariat && !waResolution.missingSecretariat) {
-          waBadge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300"><i class="fa-brands fa-whatsapp mr-0.5"></i>Secretaria Selecionada</span>`;
-        } else if (waResolution.usedFallback) {
-          waBadge = waResolution.missingSecretariat
-            ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800" title="Configure o WhatsApp da Secretaria na aba Contato">Sem WhatsApp (Secretaria vazia)</span>`
-            : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900" title="Nenhum professor ativo; usando WhatsApp da Secretaria">Fallback: Secretaria</span>`;
-        }
-
         return `
           <div class="p-3 rounded-2xl border ${isActive ? 'border-slate-200 bg-slate-50/70' : 'border-slate-200 bg-slate-100/80 opacity-75'} hover:bg-white transition space-y-2.5">
             <div class="flex items-center gap-3">
-              <div class="w-20 aspect-video rounded-lg overflow-hidden border border-slate-200 shrink-0 bg-nebi-navy">
-                <img src="${course.cover}" alt="" class="w-full h-full object-cover" />
-              </div>
+              <div class="w-20 aspect-video rounded-lg overflow-hidden border border-slate-200 shrink-0 bg-nebi-navy"><img src="${course.cover}" alt="" class="w-full h-full object-cover" /></div>
               <div class="min-w-0 flex-grow">
                 <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${course.category === 'Clube do Livro' ? 'bg-amber-100 text-amber-800' : 'bg-sky-100 text-nebi-navy'}">${escapeHtml(course.category)}</span>
+                  <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-100 text-nebi-navy">${escapeHtml(course.category)}</span>
                   <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${isActive ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}">${isActive ? 'Ativo' : 'Desativado'}</span>
-                  ${waBadge}
                 </div>
                 <h4 class="font-bold text-sm text-nebi-navy truncate mt-1">${escapeHtml(course.title)}</h4>
-                <p class="text-[11px] text-slate-500 truncate">${escapeHtml(formatScheduleSummary(course))} • ${teacherNames ? escapeHtml(teacherNames) : 'Sem professor'}</p>
+                <p class="text-[11px] text-slate-500 truncate">${escapeHtml(formatScheduleSummary(course))} • ${assignedTeachers.map(t => t.name).join(', ') || 'Sem professor'}</p>
               </div>
             </div>
             <div class="flex items-center justify-between pt-2 border-t border-slate-200/70">
-              <button type="button" onclick="toggleCourseActive('${course.id}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition cursor-pointer inline-flex items-center gap-1.5 ${isActive ? 'bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100' : 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100'}">
-                <i class="fa-solid ${isActive ? 'fa-toggle-on text-emerald-600' : 'fa-toggle-off text-slate-400'} text-sm"></i>
-                <span>${isActive ? 'Desativar no semestre' : 'Ativar no semestre'}</span>
+              <button type="button" onclick="toggleCourseActive('${course.id}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition cursor-pointer inline-flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200">
+                <i class="fa-solid ${isActive ? 'fa-toggle-on text-emerald-600' : 'fa-toggle-off text-slate-400'} text-sm"></i><span>${isActive ? 'Desativar' : 'Ativar'}</span>
               </button>
               <div class="flex items-center gap-1.5">
-                <button type="button" onclick="editCourse('${course.id}')" title="Editar curso" class="p-2 rounded-xl bg-white border border-slate-200 text-nebi-navy hover:bg-nebi-navy hover:text-white transition cursor-pointer text-xs"><i class="fa-solid fa-pen"></i></button>
-                <button type="button" onclick="deleteCourse('${course.id}')" title="Excluir curso" class="p-2 rounded-xl bg-red-50 border border-red-200 text-red-600 hover:bg-red-600 hover:text-white transition cursor-pointer text-xs"><i class="fa-regular fa-trash-can"></i></button>
+                <button type="button" onclick="editCourse('${course.id}')" class="p-2 rounded-xl bg-white border border-slate-200 text-nebi-navy hover:bg-nebi-navy hover:text-white transition cursor-pointer text-xs"><i class="fa-solid fa-pen"></i></button>
+                <button type="button" onclick="deleteCourse('${course.id}')" class="p-2 rounded-xl bg-red-50 border border-red-200 text-red-600 hover:bg-red-600 hover:text-white transition cursor-pointer text-xs"><i class="fa-regular fa-trash-can"></i></button>
               </div>
             </div>
-          </div>
-        `;
+          </div>`;
       }).join('');
     }
 
-    // ---- CARGA EM MASSA DE CURSOS (.CSV) ----
     function downloadCoursesTemplateCSV() {
-      const header = 'titulo;categoria;modalidade;acesso;aulas;dias_horarios;professores;descricao_curta;descricao_completa;link_inscricao;contato_secretaria;ativo\n';
-      const sample = 'Hermenêutica Bíblica;Teológico;Presencial;Aberto a todos;8;Domingo às 09h00 | Quarta-feira às 19h30;Pr. Carlos Eduardo Mendes;Princípios de interpretação fiel das Escrituras.;Curso prático sobre contexto histórico, literário e teológico na leitura bíblica.;https://docs.google.com/forms;sim;sim\n';
-      const blob = new Blob(['\uFEFF' + header + sample], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'modelo-carga-cursos-nebi.csv';
-      a.click();
-      URL.revokeObjectURL(url);
+      const csv = '\uFEFFtitulo;categoria;modalidade;acesso;aulas;dias_horarios;professores;descricao_curta;descricao_completa;link_inscricao;contato_secretaria;ativo\nHermenêutica Bíblica;Teológico;Presencial;Aberto a todos;8;Domingo às 09h00;Pr. Carlos Eduardo Mendes;Resumo;Ementa;https://docs.google.com/forms;sim;sim\n';
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'modelo-carga-cursos-nebi.csv'; a.click(); URL.revokeObjectURL(url);
     }
-
     function parseCSVLine(line, delimiter) {
-      const result = [];
-      let current = '';
-      let inQuotes = false;
-      for (let i = 0; i < line.length; i++) {
-        const ch = line[i];
-        if (ch === '"') {
-          inQuotes = !inQuotes;
-        } else if (ch === delimiter && !inQuotes) {
-          result.push(current.trim());
-          current = '';
-        } else {
-          current += ch;
-        }
-      }
-      result.push(current.trim());
-      return result;
+      const result = []; let current = ''; let inQuotes = false;
+      for (let i = 0; i < line.length; i++) { const ch = line[i]; if (ch === '"') inQuotes = !inQuotes; else if (ch === delimiter && !inQuotes) { result.push(current.trim()); current = ''; } else current += ch; }
+      result.push(current.trim()); return result;
     }
-
     function handleCoursesBulkUpload(e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
+      const file = e.target.files?.[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
-        const text = String(reader.result || '').replace(/^\uFEFF/, '');
-        const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
-        if (lines.length < 2) {
-          showToast('Arquivo CSV vazio ou sem linhas de dados.', 'error');
-          return;
-        }
-        const delimiter = lines[0].includes(';') ? ';' : ',';
-        let imported = 0;
+        const lines = String(reader.result || '').replace(/^\uFEFF/, '').split(/\r?\n/).filter(l => l.trim().length > 0);
+        if (lines.length < 2) { showToast('CSV vazio.', 'error'); return; }
+        const delimiter = lines[0].includes(';') ? ';' : ','; let imported = 0;
         for (let i = 1; i < lines.length; i++) {
-          const cols = parseCSVLine(lines[i], delimiter);
-          const title = cols[0];
-          if (!title) continue;
+          const cols = parseCSVLine(lines[i], delimiter); const title = cols[0]; if (!title) continue;
           const category = COURSE_CATEGORIES.some(c => c.name === cols[1]) ? cols[1] : 'Teológico';
-          const modality = cols[2] || 'Presencial';
-          const accessType = cols[3] || 'Aberto a todos';
-          const lessonsCount = Number(cols[4]) || 8;
-          const rawSchedules = (cols[5] || 'Domingo às 09h00').split('|').map(s => s.trim()).filter(Boolean);
-          const schedules = rawSchedules.map(s => {
-            const parts = s.split(/ às | - |,/i);
-            return { weekday: (parts[0] || 'Domingo').trim(), time: (parts[1] || '09h00').trim() };
-          });
-          const rawTeachers = (cols[6] || '').split('|').map(s => s.trim().toLowerCase()).filter(Boolean);
-          const matchedTeacherIds = teachers.filter(t => rawTeachers.some(rt => t.name.toLowerCase().includes(rt))).map(t => t.id);
-          const shortDescription = cols[7] || title;
-          const fullDescription = cols[8] || shortDescription;
-          const registrationUrl = cols[9] || 'https://docs.google.com/forms';
-          const useSecretariatWhatsapp = ['sim', 'true', '1', 's', 'yes'].includes((cols[10] || '').toLowerCase());
-          const active = !['nao', 'não', 'false', '0', 'n', 'no'].includes((cols[11] || 'sim').toLowerCase());
-
           const newCourse = {
-            id: 'curso-' + Date.now() + '-' + i,
-            title,
-            category,
-            modality,
-            accessType,
-            lessonsCount,
-            schedules,
-            teacherIds: matchedTeacherIds,
-            useSecretariatWhatsapp,
-            active,
-            shortDescription,
-            fullDescription,
-            registrationUrl,
-            guidePdf: '',
-            guidePdfName: '',
-            cover: createIllustratedCover(title, category, '#0F2537', '#1E3A5F', '#C8963E', '📘')
+            id: 'curso-' + Date.now() + '-' + i, title, category, modality: cols[2] || 'Presencial', accessType: cols[3] || 'Aberto a todos',
+            lessonsCount: Number(cols[4]) || 8, schedules: [{ weekday: 'Domingo', time: '09h00' }], teacherIds: [],
+            useSecretariatWhatsapp: ['sim', 'true', '1'].includes((cols[10] || '').toLowerCase()), active: !['nao', 'não', 'false', '0'].includes((cols[11] || 'sim').toLowerCase()),
+            shortDescription: cols[7] || title, fullDescription: cols[8] || cols[7] || title, registrationUrl: cols[9] || 'https://docs.google.com/forms',
+            guidePdf: '', guidePdfName: '', guidePdfPath: '', cover: createIllustratedCover(title, category, '#0F2537', '#1E3A5F', '#C8963E', '📘'), coverPath: ''
           };
-          courses.unshift(newCourse);
-          saveCourseToCloud(newCourse);
-          imported++;
+          courses.unshift(newCourse); syncCourseToSupabase(newCourse); imported++;
         }
-        renderCoursesGrid();
-        renderAdminCoursesList();
-        showToast(`${imported} curso(s) importado(s) por carga em massa!`);
-        e.target.value = '';
+        renderCoursesGrid(); renderAdminCoursesList(); showToast(`${imported} curso(s) importado(s)!`); e.target.value = '';
       };
       reader.readAsText(file, 'UTF-8');
     }
 
-    // ---- TEACHERS CRUD & CARGA EM MASSA ----
-    function resetTeacherForm() {
-      document.getElementById('teacher-form').reset();
-      document.getElementById('teacher-id').value = '';
-      document.getElementById('teacher-show-whatsapp').checked = true;
-      document.getElementById('teacher-form-heading').textContent = 'Cadastrar Professor Individual';
-      document.getElementById('cancel-teacher-edit-btn').classList.add('hidden');
-    }
+    function resetTeacherForm() { document.getElementById('teacher-form').reset(); document.getElementById('teacher-id').value = ''; document.getElementById('teacher-show-whatsapp').checked = true; document.getElementById('teacher-form-heading').textContent = 'Cadastrar Professor Individual'; document.getElementById('cancel-teacher-edit-btn').classList.add('hidden'); }
     function saveTeacher(e) {
-      e.preventDefault();
-      const existingId = document.getElementById('teacher-id').value;
-      const id = existingId || 'prof-' + Date.now();
-      const teacherObj = {
-        id,
-        name: document.getElementById('teacher-name').value.trim(),
-        whatsapp: document.getElementById('teacher-whatsapp').value.trim(),
-        showWhatsapp: document.getElementById('teacher-show-whatsapp').checked,
-        email: document.getElementById('teacher-email').value.trim(),
-        coursesTaught: document.getElementById('teacher-courses-text').value.trim()
-      };
-      const idx = teachers.findIndex(t => t.id === id);
-      if (idx >= 0) teachers[idx] = teacherObj;
-      else teachers.push(teacherObj);
-      sortTeachersAlphabetically(teachers);
-      saveTeacherToCloud(teacherObj);
-      populateTeacherSelect();
-      renderAdminTeachersList();
-      renderAdminCoursesList();
-      renderCoursesGrid();
-      resetTeacherForm();
-      showToast(existingId ? 'Professor atualizado!' : 'Professor cadastrado!');
+      e.preventDefault(); const existingId = document.getElementById('teacher-id').value; const id = existingId || 'prof-' + Date.now();
+      const teacherObj = { id, name: document.getElementById('teacher-name').value.trim(), whatsapp: document.getElementById('teacher-whatsapp').value.trim(), showWhatsapp: document.getElementById('teacher-show-whatsapp').checked, email: document.getElementById('teacher-email').value.trim(), coursesTaught: document.getElementById('teacher-courses-text').value.trim() };
+      const idx = teachers.findIndex(t => t.id === id); if (idx >= 0) teachers[idx] = teacherObj; else teachers.push(teacherObj);
+      sortTeachersAlphabetically(teachers); syncTeacherToSupabase(teacherObj); populateTeacherSelect(); renderAdminTeachersList(); renderAdminCoursesList(); renderCoursesGrid(); resetTeacherForm(); showToast('Professor salvo!');
     }
-    function editTeacher(id) {
-      const t = getTeacherById(id);
-      if (!t) return;
-      document.getElementById('teacher-id').value = t.id;
-      document.getElementById('teacher-name').value = t.name;
-      document.getElementById('teacher-whatsapp').value = t.whatsapp || '';
-      document.getElementById('teacher-show-whatsapp').checked = t.showWhatsapp !== false;
-      document.getElementById('teacher-email').value = t.email || '';
-      document.getElementById('teacher-courses-text').value = t.coursesTaught || '';
-      document.getElementById('teacher-form-heading').textContent = 'Editar Professor';
-      document.getElementById('cancel-teacher-edit-btn').classList.remove('hidden');
-    }
-    function deleteTeacher(id) {
-      if (!confirm('Deseja excluir este professor?')) return;
-      teachers = teachers.filter(t => t.id !== id);
-      deleteTeacherFromCloud(id);
-      populateTeacherSelect();
-      renderAdminTeachersList();
-      renderAdminCoursesList();
-      renderCoursesGrid();
-      showToast('Professor removido.', 'info');
-    }
+    function editTeacher(id) { const t = getTeacherById(id); if (!t) return; document.getElementById('teacher-id').value = t.id; document.getElementById('teacher-name').value = t.name; document.getElementById('teacher-whatsapp').value = t.whatsapp || ''; document.getElementById('teacher-show-whatsapp').checked = t.showWhatsapp !== false; document.getElementById('teacher-email').value = t.email || ''; document.getElementById('teacher-courses-text').value = t.coursesTaught || ''; document.getElementById('teacher-form-heading').textContent = 'Editar Professor'; document.getElementById('cancel-teacher-edit-btn').classList.remove('hidden'); }
+    function deleteTeacher(id) { if (!confirm('Deseja excluir este professor?')) return; teachers = teachers.filter(t => t.id !== id); deleteTeacherFromSupabase(id); populateTeacherSelect(); renderAdminTeachersList(); renderAdminCoursesList(); renderCoursesGrid(); showToast('Professor removido.', 'info'); }
     function renderAdminTeachersList() {
-      const container = document.getElementById('admin-teachers-list');
-      sortTeachersAlphabetically(teachers);
-      document.getElementById('admin-teachers-total').textContent = teachers.length;
-      if (teachers.length === 0) {
-        container.innerHTML = `<div class="text-center py-8 text-sm text-slate-500">Nenhum professor cadastrado.</div>`;
-        return;
-      }
-      container.innerHTML = teachers.map(t => {
-        const hasWa = normalizePhone(t.whatsapp) && t.showWhatsapp !== false;
-        return `
-          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 flex items-center justify-between gap-3">
-            <div class="min-w-0">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <h4 class="font-bold text-sm text-nebi-navy truncate">${escapeHtml(t.name)}</h4>
-                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${hasWa ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}">
-                  ${hasWa ? 'WhatsApp ativo' : 'Sem WhatsApp ativo'}
-                </span>
-              </div>
-              <p class="text-[11px] text-slate-500 truncate">${escapeHtml(t.email)} ${t.coursesTaught ? '• ' + escapeHtml(t.coursesTaught) : ''}</p>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" onclick="editTeacher('${t.id}')" class="p-2 rounded-lg bg-white border border-slate-200 text-nebi-navy hover:bg-nebi-navy hover:text-white transition cursor-pointer text-xs"><i class="fa-solid fa-pen"></i></button>
-              <button type="button" onclick="deleteTeacher('${t.id}')" class="p-2 rounded-lg bg-red-50 border border-red-200 text-red-600 hover:bg-red-600 hover:text-white transition cursor-pointer text-xs"><i class="fa-regular fa-trash-can"></i></button>
-            </div>
-          </div>
-        `;
-      }).join('');
+      const container = document.getElementById('admin-teachers-list'); sortTeachersAlphabetically(teachers); document.getElementById('admin-teachers-total').textContent = teachers.length;
+      container.innerHTML = teachers.length === 0 ? `<div class="text-center py-8 text-sm text-slate-500">Nenhum professor cadastrado.</div>` : teachers.map(t => `<div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 flex items-center justify-between gap-3"><div class="min-w-0"><h4 class="font-bold text-sm text-nebi-navy truncate">${escapeHtml(t.name)}</h4><p class="text-[11px] text-slate-500 truncate">${escapeHtml(t.email)}</p></div><div class="flex items-center gap-1.5 shrink-0"><button type="button" onclick="editTeacher('${t.id}')" class="p-2 rounded-lg bg-white border border-slate-200 text-nebi-navy hover:bg-nebi-navy hover:text-white transition cursor-pointer text-xs"><i class="fa-solid fa-pen"></i></button><button type="button" onclick="deleteTeacher('${t.id}')" class="p-2 rounded-lg bg-red-50 border border-red-200 text-red-600 hover:bg-red-600 hover:text-white transition cursor-pointer text-xs"><i class="fa-regular fa-trash-can"></i></button></div></div>`).join('');
     }
-    function downloadTeachersTemplateCSV() {
-      const csv = '\uFEFFnome do professor;número whatsapp;e-mail;cursos que leciona\nPr. Carlos Eduardo Mendes;5511999991111;carlos.mendes@primeiraigrejamogi.org.br;Panorama do Antigo Testamento\n';
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'modelo-carga-professores-nebi.csv';
-      a.click();
-      URL.revokeObjectURL(url);
-    }
+    function downloadTeachersTemplateCSV() { const csv = '\uFEFFnome do professor;número whatsapp;e-mail;cursos que leciona\nPr. Carlos Eduardo Mendes;5511999991111;carlos@email.com;Panorama do AT\n'; const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'modelo-carga-professores-nebi.csv'; a.click(); URL.revokeObjectURL(url); }
     function handleTeachersBulkUpload(e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
+      const file = e.target.files?.[0]; if (!file) return; const reader = new FileReader();
       reader.onload = () => {
-        const text = String(reader.result || '').replace(/^\uFEFF/, '');
-        const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
-        if (lines.length < 2) {
-          showToast('Arquivo CSV vazio ou inválido.', 'error');
-          return;
-        }
-        const delimiter = lines[0].includes(';') ? ';' : ',';
-        let imported = 0;
+        const lines = String(reader.result || '').replace(/^\uFEFF/, '').split(/\r?\n/).filter(l => l.trim().length > 0);
+        const delimiter = lines[0].includes(';') ? ';' : ','; let imported = 0;
         for (let i = 1; i < lines.length; i++) {
-          const cols = parseCSVLine(lines[i], delimiter);
-          const name = cols[0];
-          if (!name) continue;
-          const whatsapp = cols[1] || '';
-          const email = cols[2] || '';
-          const coursesTaught = cols[3] || '';
-          const tObj = {
-            id: 'prof-' + Date.now() + '-' + i,
-            name,
-            whatsapp,
-            showWhatsapp: Boolean(normalizePhone(whatsapp)),
-            email,
-            coursesTaught
-          };
-          teachers.push(tObj);
-          saveTeacherToCloud(tObj);
-          imported++;
+          const cols = parseCSVLine(lines[i], delimiter); if (!cols[0]) continue;
+          const tObj = { id: 'prof-' + Date.now() + '-' + i, name: cols[0], whatsapp: cols[1] || '', showWhatsapp: Boolean(normalizePhone(cols[1] || '')), email: cols[2] || '', coursesTaught: cols[3] || '' };
+          teachers.push(tObj); syncTeacherToSupabase(tObj); imported++;
         }
-        sortTeachersAlphabetically(teachers);
-        populateTeacherSelect();
-        renderAdminTeachersList();
-        renderAdminCoursesList();
-        showToast(`${imported} professor(es) importado(s) com sucesso!`);
-        e.target.value = '';
+        sortTeachersAlphabetically(teachers); populateTeacherSelect(); renderAdminTeachersList(); renderAdminCoursesList(); showToast(`${imported} professor(es) importado(s)!`); e.target.value = '';
       };
       reader.readAsText(file, 'UTF-8');
     }
 
-    // ---- SETTINGS & BACKUP ----
-    function populateSettingsForm() {
-      document.getElementById('set-welcome').value = siteSettings.welcomeText || '';
-      document.getElementById('set-phone').value = siteSettings.phone || '';
-      document.getElementById('set-whatsapp').value = siteSettings.whatsapp || '';
-      document.getElementById('set-show-whatsapp').checked = siteSettings.showWhatsapp !== false;
-      document.getElementById('set-email').value = siteSettings.email || '';
-      document.getElementById('set-hours').value = siteSettings.hours || '';
-      document.getElementById('set-address').value = siteSettings.address || '';
-      document.getElementById('set-instagram').value = siteSettings.instagram || '';
-      document.getElementById('set-youtube').value = siteSettings.youtube || '';
-    }
-    function saveSiteSettings(e) {
-      e.preventDefault();
-      siteSettings = {
-        ...siteSettings,
-        welcomeText: document.getElementById('set-welcome').value.trim(),
-        phone: document.getElementById('set-phone').value.trim(),
-        whatsapp: document.getElementById('set-whatsapp').value.trim(),
-        showWhatsapp: document.getElementById('set-show-whatsapp').checked,
-        email: document.getElementById('set-email').value.trim(),
-        hours: document.getElementById('set-hours').value.trim(),
-        address: document.getElementById('set-address').value.trim(),
-        instagram: document.getElementById('set-instagram').value.trim(),
-        youtube: document.getElementById('set-youtube').value.trim()
-      };
-      saveSettingsToCloud(siteSettings);
-      applySettingsToUI();
-      renderAdminCoursesList();
-      showToast('Informações institucionais atualizadas!');
-    }
-    function changeAdminPassword(e) {
-      e.preventDefault();
-      const p1 = document.getElementById('new-admin-pass').value;
-      const p2 = document.getElementById('confirm-admin-pass').value;
-      if (p1 !== p2) {
-        showToast('As senhas não coincidem.', 'error');
-        return;
-      }
-      siteSettings.adminPassword = p1;
-      saveSettingsToCloud(siteSettings);
-      document.getElementById('new-admin-pass').value = '';
-      document.getElementById('confirm-admin-pass').value = '';
-      showToast('Senha administrativa atualizada!');
-    }
-    function exportBackupJSON() {
-      const payload = { version: APP_VERSION, exportedAt: new Date().toISOString(), courses, teachers, siteSettings };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `backup-portfolionebi-${APP_VERSION}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
+    function populateSettingsForm() { document.getElementById('set-welcome').value = siteSettings.welcomeText || ''; document.getElementById('set-phone').value = siteSettings.phone || ''; document.getElementById('set-whatsapp').value = siteSettings.whatsapp || ''; document.getElementById('set-show-whatsapp').checked = siteSettings.showWhatsapp !== false; document.getElementById('set-email').value = siteSettings.email || ''; document.getElementById('set-hours').value = siteSettings.hours || ''; document.getElementById('set-address').value = siteSettings.address || ''; document.getElementById('set-instagram').value = siteSettings.instagram || ''; document.getElementById('set-youtube').value = siteSettings.youtube || ''; }
+    function saveSiteSettings(e) { e.preventDefault(); siteSettings = { ...siteSettings, welcomeText: document.getElementById('set-welcome').value.trim(), phone: document.getElementById('set-phone').value.trim(), whatsapp: document.getElementById('set-whatsapp').value.trim(), showWhatsapp: document.getElementById('set-show-whatsapp').checked, email: document.getElementById('set-email').value.trim(), hours: document.getElementById('set-hours').value.trim(), address: document.getElementById('set-address').value.trim(), instagram: document.getElementById('set-instagram').value.trim(), youtube: document.getElementById('set-youtube').value.trim() }; syncSettingsToSupabase(siteSettings); applySettingsToUI(); renderAdminCoursesList(); showToast('Informações atualizadas!'); }
+    function changeAdminPassword(e) { e.preventDefault(); const p1 = document.getElementById('new-admin-pass').value; const p2 = document.getElementById('confirm-admin-pass').value; if (p1 !== p2) { showToast('As senhas não coincidem.', 'error'); return; } siteSettings.adminPassword = p1; syncSettingsToSupabase(siteSettings); document.getElementById('new-admin-pass').value = ''; document.getElementById('confirm-admin-pass').value = ''; showToast('Senha atualizada!'); }
+    function exportBackupJSON() { const blob = new Blob([JSON.stringify({ version: APP_VERSION, exportedAt: new Date().toISOString(), courses, teachers, siteSettings }, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `backup-portfolionebi-${APP_VERSION}.json`; a.click(); URL.revokeObjectURL(url); }
     function importBackupJSON(e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
+      const file = e.target.files?.[0]; if (!file) return; const reader = new FileReader();
       reader.onload = () => {
         try {
           const data = JSON.parse(String(reader.result || '{}'));
-          if (Array.isArray(data.courses)) courses = data.courses;
-          if (Array.isArray(data.teachers)) teachers = data.teachers;
-          if (data.siteSettings) siteSettings = { ...DEFAULT_SETTINGS, ...data.siteSettings };
-          persistLocal();
-          applySettingsToUI();
-          renderCoursesGrid();
-          populateTeacherSelect();
-          renderAdminCoursesList();
-          renderAdminTeachersList();
-          populateSettingsForm();
-          showToast('Backup importado com sucesso!');
-        } catch {
-          showToast('Arquivo JSON inválido.', 'error');
-        }
+          if (Array.isArray(data.courses)) courses = data.courses; if (Array.isArray(data.teachers)) teachers = data.teachers; if (data.siteSettings) siteSettings = { ...DEFAULT_SETTINGS, ...data.siteSettings };
+          persistLocal(); applySettingsToUI(); renderCoursesGrid(); populateTeacherSelect(); renderAdminCoursesList(); renderAdminTeachersList(); populateSettingsForm(); showToast('Backup importado!');
+        } catch { showToast('JSON inválido.', 'error'); }
         e.target.value = '';
       };
       reader.readAsText(file, 'UTF-8');
     }
-    function restoreDefaultDemoData() {
-      if (!confirm('Restaurar os dados iniciais de demonstração?')) return;
-      courses = structuredClone(DEFAULT_COURSES);
-      teachers = structuredClone(DEFAULT_TEACHERS);
-      siteSettings = structuredClone(DEFAULT_SETTINGS);
-      persistLocal();
-      applySettingsToUI();
-      renderCoursesGrid();
-      populateTeacherSelect();
-      renderAdminCoursesList();
-      renderAdminTeachersList();
-      populateSettingsForm();
-      showToast('Dados iniciais restaurados.', 'info');
-    }
+    function restoreDefaultDemoData() { if (!confirm('Restaurar dados iniciais?')) return; courses = structuredClone(DEFAULT_COURSES); teachers = structuredClone(DEFAULT_TEACHERS); siteSettings = structuredClone(DEFAULT_SETTINGS); persistLocal(); applySettingsToUI(); renderCoursesGrid(); populateTeacherSelect(); renderAdminCoursesList(); renderAdminTeachersList(); populateSettingsForm(); showToast('Dados restaurados.', 'info'); }
 
-    // Expor funções no escopo global para os eventos HTML inline
     Object.assign(window, {
-      setCategoryFilter, handleSearch, clearSearch, resetFilters,
-      openCourseBubble, closeCourseBubble,
-      openAdminGate, closeAdminLogin, togglePasswordVisibility, handleAdminLogin,
-      openAdminPanel, closeAdminPanel, logoutAdmin, switchAdminTab,
-      updateShortDescCounter, addScheduleSlot, removeScheduleSlot,
-      addTeacherToCourse, removeTeacherFromCourse,
-      handleCoverFileUpload, handleCoverUrlInput,
-      handleCoursePdfUpload, handleCoursePdfUrlInput, clearCoursePdf,
-      resetCourseForm, saveCourse, editCourse, toggleCourseActive, deleteCourse,
-      downloadCoursesTemplateCSV, handleCoursesBulkUpload,
-      resetTeacherForm, saveTeacher, editTeacher, deleteTeacher,
-      downloadTeachersTemplateCSV, handleTeachersBulkUpload,
+      setCategoryFilter, handleSearch, clearSearch, resetFilters, openCourseBubble, closeCourseBubble,
+      openAdminGate, closeAdminLogin, togglePasswordVisibility, handleAdminLogin, openAdminPanel, closeAdminPanel, logoutAdmin, switchAdminTab,
+      updateShortDescCounter, addScheduleSlot, removeScheduleSlot, addTeacherToCourse, removeTeacherFromCourse,
+      handleCoverFileUpload, handleCoverUrlInput, handleCoursePdfUpload, handleCoursePdfUrlInput, clearCoursePdf,
+      resetCourseForm, saveCourse, editCourse, toggleCourseActive, deleteCourse, downloadCoursesTemplateCSV, handleCoursesBulkUpload,
+      resetTeacherForm, saveTeacher, editTeacher, deleteTeacher, downloadTeachersTemplateCSV, handleTeachersBulkUpload,
       saveSiteSettings, changeAdminPassword, exportBackupJSON, importBackupJSON, restoreDefaultDemoData
     });
 
-    // Inicialização
     document.getElementById('current-year').textContent = new Date().getFullYear();
     applySettingsToUI();
     renderCoursesGrid();
     resetCourseForm();
-    initCloudDatabase();
+    initSupabaseDatabase();
   </script>
 </body>
 </html>
